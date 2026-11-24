@@ -15,6 +15,8 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: "Choose a new password for the recipe dashboard." },
       { property: "og:title", content: "Set a New Password — Fazle Rabbi" },
       { property: "og:description", content: "Choose a new password for the recipe dashboard." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

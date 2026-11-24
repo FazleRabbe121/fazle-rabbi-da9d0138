@@ -81,3 +81,11 @@ ZENVIK-AGENT is the owner's separate career/personal app (formerly "CCD — A Be
 - **Builds and tests:** `bun run build:zenvik` makes the standalone/Android build in `dist-zenvik/`. `bun run test:zenvik` runs the engine tests.
 - **What needs a backend:** job search and applications, AI tools, the AI assistant, interviews, recipe sync, the Python job hunter, finance sync and Gmail sending. On the static site these show "Backend not connected". Data saved on the device still works, and **Export my data** downloads a backup.
 - **Migration to Lovable Cloud:** in progress. Phase 1 tables (`zen_*`) exist, are private to each account, and are still empty. See `.lovable/plan/`.
+
+## Agent integrations
+
+- Remote MCP on Lovable hosting: `/mcp`, protected with account OAuth authorization at `/.lovable/oauth/consent`. Republish after changing tools. The normal passcode/login flow preserves the consent request; signup confirmation returns to consent. Ensure the consent URL is permitted in the account email redirect settings before testing signup.
+- Read-only tools: `list_recipes`, `get_recipe`, `list_recipe_categories`. Existing owner-only RLS remains in force. No editing, sending, deleting, personal notes, contact messages, Gmail, finances or ZENVIK data are exposed. Device-only ZENVIK localStorage cannot be read by the remote server.
+- Browser tools in the signed-in Recipe Book: `list_visible_recipes` and `open_visible_recipe`, respecting current filters and the existing UI.
+- GitHub Pages remains a static SPA: `STATIC_SPA=true` disables MCP route generation. GitHub Pages cannot host the remote MCP endpoint; connect assistants to the Lovable-hosted app instead. The browser tools and existing app UI remain available in the static build.
+- Cloud authentication was already present; OAuth authorization/client registration was enabled for agent integrations. No database schema or user data changes are needed.

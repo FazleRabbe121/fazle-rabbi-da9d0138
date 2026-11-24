@@ -8,6 +8,7 @@
 // hosting already compresses at the edge.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { zenvikAgentPlugin } from "./src/zenvik-agent/vite-plugin";
+import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 // VITE_BASE_PATH: "/" on Lovable, "/<repo>/" on GitHub Pages project sites.
 const rawBase = process.env["VITE_BASE_PATH"] || "/";
@@ -17,11 +18,12 @@ const staticSpa = process.env["STATIC_SPA"] === "true";
 
 export default defineConfig({
   // Resolves the lazy-loaded ZENVIK-AGENT app used by /zenvik-agent.
-  plugins: [zenvikAgentPlugin()],
+  // GitHub Pages serves only the SPA; remote MCP runs on Lovable hosting.
+  plugins: [zenvikAgentPlugin(), ...(staticSpa ? [] : [mcpPlugin()])],
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     server: { entry: "server" },
-    ...(staticSpa ? { spa: { enabled: true } } : {}),
+    ...(staticSpa ? { spa: { enabled: true }, router: { routeFileIgnorePattern: "mcp\\.ts$|oauth-protected-resource\\.ts$" } } : {}),
   },
   vite: { base },
 });

@@ -5,8 +5,11 @@ import { Button } from "@/components/ui/button";
 import { AuthShell } from "./login";
 import { checkPasscode, isUnlocked, markUnlocked } from "@/lib/passcode";
 import { getReturnTo } from "@/lib/return-to";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
+import { publicAsset } from "@/lib/media";
 
 export const Route = createFileRoute("/unlock")({
+  validateSearch: (s: Record<string, unknown>): { next?: string } => typeof s["next"] === "string" ? { next: oauthReturnPath(s["next"]) } : {},
   head: () => ({
     meta: [
       { title: "Private Recipe Book — Fazle Rabbi" },
@@ -23,17 +26,19 @@ export const Route = createFileRoute("/unlock")({
 
 function UnlockPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const continueTo = () => { if (next) window.location.assign(publicAsset(next.slice(1))); else navigate({ to: getReturnTo(), replace: true }); };
   const [digits, setDigits] = useState(["", "", "", ""]);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
-  useEffect(() => { if (isUnlocked()) navigate({ to: getReturnTo(), replace: true }); else refs.current[0]?.focus(); }, [navigate]);
+  useEffect(() => { if (isUnlocked()) { if (next) window.location.replace(publicAsset(next.slice(1))); else navigate({ to: getReturnTo(), replace: true }); } else refs.current[0]?.focus(); }, [navigate, next]);
 
   async function submit(code: string) {
     setBusy(true); setErr("");
     const ok = await checkPasscode(code);
     setBusy(false);
-    if (ok) { markUnlocked(); navigate({ to: getReturnTo(), replace: true }); }
+    if (ok) { markUnlocked(); continueTo(); }
     else { setErr("Incorrect passcode. Please try again."); setDigits(["", "", "", ""]); refs.current[0]?.focus(); }
   }
   function setAt(i: number, v: string) {

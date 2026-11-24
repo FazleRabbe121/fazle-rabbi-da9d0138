@@ -19,6 +19,8 @@ import { selectCls } from "@/components/dashboard/fields";
 import { scaleIngredients } from "@/lib/measure";
 import { createRecipe, deleteRecipe, listCategories, listRecipes, setFavorite, signedUrls, toInput, updateRecipe, type Recipe, type RecipeInput } from "@/lib/recipes";
 import { exportCSV, exportJSON, exportRecipePDF, parseImport, type ImportPlan } from "@/lib/backup";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -27,6 +29,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { name: "description", content: "Private cocktail recipe management dashboard." },
       { property: "og:title", content: "Recipe Dashboard — Fazle Rabbi" },
       { property: "og:description", content: "Private cocktail recipe management dashboard." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -78,6 +82,30 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
     return [...list].sort((a, b) => sort === "name-asc" ? a.name.localeCompare(b.name) : sort === "name-desc" ? b.name.localeCompare(a.name)
       : sort === "date-asc" ? a.created_at.localeCompare(b.created_at) : b.created_at.localeCompare(a.created_at));
   }, [recipes, q, cat, favOnly, sort, cats]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function openVisibleRecipe(id: string) {
+    if (typeof id !== "string") throw new Error("Recipe ID must be a string.");
+    if (!filtered.some((r) => r.id === id)) throw new Error("Recipe is not in the current view.");
+    setViewId(id);
+    return "Recipe opened.";
+  }
+  useWebMCP({
+    name: "list_visible_recipes",
+    description: "Read the recipes currently shown in the Recipe Book, respecting search and filters. IDs can be used to open a recipe.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("list_visible_recipes", () => {
+      if (recipesQ.isLoading) return "Recipes are loading.";
+      if (recipesQ.error) throw new Error("Recipes could not be loaded. Use Retry first.");
+      return filtered.length ? filtered.map((r) => `${r.id}: ${r.name}${r.is_favorite ? " (favourite)" : ""}`).join("\n") : "No recipes shown.";
+    }),
+  });
+  useWebMCP({
+    name: "open_visible_recipe",
+    description: "Open a recipe shown in the current Recipe Book view, using an ID from list_visible_recipes.",
+    inputSchema: { type: "object", properties: { recipe_id: { type: "string", description: "ID of a recipe in the current view." } }, required: ["recipe_id"], additionalProperties: false },
+    execute: ({ recipe_id }: { recipe_id: string }) => runWebMCPTool("open_visible_recipe", () => openVisibleRecipe(recipe_id)),
+  });
 
   const refresh = () => qc.invalidateQueries({ queryKey: ["recipes"] });
   const save = async (v: RecipeInput) => {
@@ -171,7 +199,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {filtered.map((r) => (
                   <li key={r.id} className="group relative overflow-hidden border border-border bg-card transition-colors hover:border-primary/60">
-                    <button className="block w-full text-left" onClick={() => setViewId(r.id)} aria-label={`Open ${r.name}`}>
+                    <button className="block w-full text-left" onClick={() => openVisibleRecipe(r.id)} aria-label={`Open ${r.name}`}>
                       <div className="relative aspect-[4/3] bg-muted">{r.image_path && urls[r.image_path] ? <><img src={urls[r.image_path]} alt="" loading="lazy" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-background/80 p-1 text-primary backdrop-blur"><DrinkPicture recipe={r} className="h-14 w-12" /></span></> : <div className="grid h-full place-items-center p-3 text-primary"><DrinkPicture recipe={r} className="h-full w-auto" /></div>}</div>
                       <div className="p-4">
                         <p className="eyebrow truncate">{catName(r.category_id) ?? "Uncategorised"}</p>

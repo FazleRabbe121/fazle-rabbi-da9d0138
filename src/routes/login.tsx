@@ -11,8 +11,10 @@ import { Monogram } from "@/components/site/Monogram";
 import { publicAsset } from "@/lib/media";
 import { isUnlocked } from "@/lib/passcode";
 import { getReturnTo } from "@/lib/return-to";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (s: Record<string, unknown>): { next?: string } => typeof s["next"] === "string" ? { next: oauthReturnPath(s["next"]) } : {},
   head: () => ({
     meta: [
       { title: "Recipe Book Sign In — Fazle Rabbi" },
@@ -43,15 +45,18 @@ export function AuthShell({ title, children }: { title: string; children: React.
 
 function LoginPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const destination = () => next || getReturnTo();
+  const finishLogin = () => { window.location.assign(publicAsset(destination().slice(1))); };
   const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [sent, setSent] = useState("");
 
   useEffect(() => {
-    if (!isUnlocked()) { navigate({ to: "/unlock", replace: true }); return; }
-    supabase.auth.getUser().then(({ data }) => { if (data.user) navigate({ to: getReturnTo(), replace: true }); });
-  }, [navigate]);
+    if (!isUnlocked()) { navigate({ to: "/unlock", search: { next: next ? `/login?next=${encodeURIComponent(next)}` : "" }, replace: true }); return; }
+    supabase.auth.getUser().then(({ data }) => { if (data.user) window.location.replace(publicAsset((next || getReturnTo()).slice(1))); });
+  }, [navigate, next]);
 
   async function onSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErr("");
@@ -60,10 +65,11 @@ function LoginPage() {
     if (!p.success) return setErr(p.error.issues[0]?.message ?? "Invalid input");
     if (fd["confirm"] !== p.data.password) return setErr("Passwords do not match.");
     setBusy(true);
-    const { data, error } = await supabase.auth.signUp({ ...p.data, options: { emailRedirectTo: window.location.origin + publicAsset("") } });
+    const redirectPath = next ? publicAsset(next.slice(1)) : publicAsset("");
+    const { data, error } = await supabase.auth.signUp({ ...p.data, options: { emailRedirectTo: new URL(redirectPath, window.location.origin).href } });
     setBusy(false);
     if (error) return setErr(error.message);
-    if (data.session) return navigate({ to: getReturnTo(), replace: true });
+    if (data.session) return finishLogin();
     setSent(p.data.email); setMode("login");
   }
 
@@ -75,7 +81,7 @@ function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword(p.data);
     setBusy(false);
     if (error) return setErr(error.message === "Invalid login credentials" ? "Incorrect email or password." : error.message);
-    navigate({ to: getReturnTo(), replace: true });
+    finishLogin();
   }
 
   async function onForgot(e: React.FormEvent<HTMLFormElement>) {

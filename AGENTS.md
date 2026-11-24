@@ -42,3 +42,6 @@ use the editor.
 - ZENVIK-AGENT CSS is injected only while `/zenvik-agent` is mounted, and `/api/*` calls go through `src/zenvik-agent/backend.ts` — never import its server code into the browser.
 - The Express server file must not be named `server.ts` at the root (Nitro treats it as the site's server entry); it is `zenvik-server.ts`.
 - ZENVIK Cloud tables use the `zen_*` shape (user_id, source, source_id, jsonb data) with owner-only RLS, so imports can be re-run without duplicates; Gmail tokens and the queue are service-role only.
+- The static SPA rule excludes SDK-generated MCP transport routes: enable the MCP plugin only outside STATIC_SPA builds; remote integrations run on Lovable, never GitHub Pages.
+- MCP uses verified OAuth client tokens and a shared caller-scoped publishable client with existing RLS; expose read-only Recipe Book fields, never admin clients or ZENVIK device data.
+- Canonical OAuth return paths preserve consent IDs through the passcode, login and signup flow; browser recipe tools mount only inside the signed-in dashboard and use shared visible-record actions with fail-open telemetry.

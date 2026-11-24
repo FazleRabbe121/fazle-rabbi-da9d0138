@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://ofvbpebqxxkddeiadghq.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "fazle-rabbi",
+      "version": "0.1.0",
+      "title": "Fazle Rabbi"
+    },
+    "tools": [
+      {
+        "name": "list_recipes",
+        "title": "List my recipes",
+        "description": "List up to 100 of the connected user's private Recipe Book recipes, optionally favourites only; excludes ZENVIK device data.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "favorites_only": {
+              "type": "boolean",
+              "description": "Return only favourite recipes."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50,
+              "description": "Maximum recipes to return, from 1 to 100."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_recipe",
+        "title": "Read my recipe",
+        "description": "Read ingredients, method and serving details for one of the connected user's recipes, using an ID from list_recipes. Does not return photos or personal notes.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "recipe_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Recipe ID returned by list_recipes."
+            }
+          },
+          "required": [
+            "recipe_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_recipe_categories",
+        "title": "List recipe categories",
+        "description": "List the Recipe Book categories available to the connected signed-in user.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
