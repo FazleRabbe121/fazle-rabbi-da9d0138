@@ -1,0 +1,93 @@
+[
+  {
+    "capability": "source",
+    "source": "uploaded ZIP",
+    "outcome": "integrate",
+    "status": "inspected",
+    "next_action": "Import ZENVIK changes without replacing portfolio configuration"
+  },
+  {
+    "capability": "database",
+    "source": "Cloud zen_* tables",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Verify schema and persist account-scoped data"
+  },
+  {
+    "capability": "records",
+    "source": "local JSON/SQLite and external Firebase",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Sanitize exports and determine verified ownership before import"
+  },
+  {
+    "capability": "auth identities",
+    "source": "existing Cloud accounts and external source accounts",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Preserve Cloud auth; external user export needed"
+  },
+  {
+    "capability": "authorization",
+    "source": "Cloud RLS and user_roles",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Test owner isolation and admin boundaries"
+  },
+  {
+    "capability": "storage bytes",
+    "source": "device PDFs/photos and external Drive",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Private Cloud upload and device export needed"
+  },
+  {
+    "capability": "providers",
+    "source": "Gemini/OpenAI/Grok/Gmail/Sheets",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify available models and request secure credentials"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Express and Android APIs",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Port authenticated routes; preserve exact contracts where implemented"
+  },
+  {
+    "capability": "oauth callbacks",
+    "source": "Gmail/Android",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Deploy verified state callback; provider authorization required"
+  },
+  {
+    "capability": "schedules",
+    "source": "in-process timers/Python daemon",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Replace supported operations with durable Cloud jobs"
+  },
+  {
+    "capability": "secrets",
+    "source": "provider configuration",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Use secure forms; never import values"
+  },
+  {
+    "capability": "cutover",
+    "source": "existing website",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Publish only after critical verification"
+  },
+  {
+    "capability": "verification",
+    "source": "all detected source capabilities",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Per-capability integration checks"
+  }
+]
