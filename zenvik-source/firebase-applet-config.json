@@ -1,0 +1,11 @@
+{
+  "projectId": "ace-mission-353410",
+  "appId": "1:15585254957:web:05995ad3942b3523bde2a4",
+  "apiKey": "REPLACE_WITH_YOUR_FIREBASE_WEB_API_KEY",
+  "authDomain": "ace-mission-353410.firebaseapp.com",
+  "storageBucket": "ace-mission-353410.firebasestorage.app",
+  "messagingSenderId": "15585254957",
+  "measurementId": "",
+  "oAuthClientId": "15585254957-gc5h65gmofgs76m59rteh3klrfsbmv1e.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

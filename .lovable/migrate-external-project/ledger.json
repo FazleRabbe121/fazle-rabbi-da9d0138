@@ -1,93 +1,100 @@
 [
   {
     "capability": "source",
-    "source": "uploaded ZIP",
-    "outcome": "integrate",
-    "status": "inspected",
-    "next_action": "Import ZENVIK changes without replacing portfolio configuration"
-  },
-  {
-    "capability": "database",
-    "source": "Cloud zen_* tables",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Verify schema and persist account-scoped data"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+  },
+  {
+    "capability": "schema",
+    "source": "Uploaded ZENVIK export and existing website",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "records",
-    "source": "local JSON/SQLite and external Firebase",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Sanitize exports and determine verified ownership before import"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "auth identities",
-    "source": "existing Cloud accounts and external source accounts",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Preserve Cloud auth; external user export needed"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "authorization",
-    "source": "Cloud RLS and user_roles",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Test owner isolation and admin boundaries"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "storage bytes",
-    "source": "device PDFs/photos and external Drive",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Private Cloud upload and device export needed"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "providers",
-    "source": "Gemini/OpenAI/Grok/Gmail/Sheets",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Verify available models and request secure credentials"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "public endpoints",
-    "source": "Express and Android APIs",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Port authenticated routes; preserve exact contracts where implemented"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "oauth callbacks",
-    "source": "Gmail/Android",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Deploy verified state callback; provider authorization required"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+  },
+  {
+    "capability": "webhooks",
+    "source": "Uploaded ZENVIK export and existing website",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "schedules",
-    "source": "in-process timers/Python daemon",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Replace supported operations with durable Cloud jobs"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "secrets",
-    "source": "provider configuration",
+    "source": "Uploaded ZENVIK export and existing website",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Use secure forms; never import values"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "cutover",
-    "source": "existing website",
-    "outcome": "preserve",
+    "source": "Uploaded ZENVIK export and existing website",
+    "outcome": "migrate",
     "status": "pending",
-    "next_action": "Publish only after critical verification"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   },
   {
     "capability": "verification",
-    "source": "all detected source capabilities",
-    "outcome": "verify",
+    "source": "Uploaded ZENVIK export and existing website",
+    "outcome": "migrate",
     "status": "pending",
-    "next_action": "Per-capability integration checks"
+    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
   }
 ]

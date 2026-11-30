@@ -700,6 +700,30 @@ export type Database = {
         }
         Relationships: []
       }
+      zen_oauth_states: {
+        Row: {
+          created_at: string
+          data: Json
+          expires_at: string
+          state_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data: Json
+          expires_at?: string
+          state_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          expires_at?: string
+          state_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       zen_outbox: {
         Row: {
           created_at: string
@@ -905,6 +929,36 @@ export type Database = {
           id?: string
           source?: string
           source_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zen_workspace_documents: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          source: string
+          source_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+          source?: string
+          source_id: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          source?: string
+          source_id?: string
           updated_at?: string
           user_id?: string
         }

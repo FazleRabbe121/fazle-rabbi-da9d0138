@@ -1,0 +1,1631 @@
+{
+  "copied": [
+    {
+      "path": ".dockerignore",
+      "sha256": "87418a2cea8127d90a8dd1e20426e6df0e7657d8e04d98a99cdfe561c5daa39c"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "20a6fbc514e5910c279a110048e17c78514e6287c05e821ba486bc2a1710e644"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "4843bae150d7a02c08a130f038f270860fb76af9e7e8acd302c3e31699f5c317"
+    },
+    {
+      "path": ".prettierignore",
+      "sha256": "52c7c767ff0615eec4eb64cc71265877f7f423eb597d665b5e439f337c661a5a"
+    },
+    {
+      "path": ".prettierrc",
+      "sha256": "1ed88d3b99eced8dc3b6f58f26645466dd1ceaca6c5a9b818531c941ac28e55b"
+    },
+    {
+      "path": "BUILD_AND_INSTALL.bat",
+      "sha256": "601f620291e43d11bafe859a5b38ce3de0c362105001eac6f0d91922a7847abf"
+    },
+    {
+      "path": "BUILD_RELEASE.bat",
+      "sha256": "6057976960caf0c3e528468731babed1aa2f136ecb5c7a90a7a2a625e60d7e5b"
+    },
+    {
+      "path": "CHECK_ANDROID_DEVICE.bat",
+      "sha256": "b6b53b4b2964c96237f0b44c9bcc84f49ec1adc7aac67397822951f253f7807f"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "8f39218a9d84e6a33a680318d44fae127bddcb44396584ee137a6257c269e2ec"
+    },
+    {
+      "path": "README-BN.txt",
+      "sha256": "b42c9ea52b844b5cd6b35df828e079c1aad383bfdc4805ae44642770fb8b7538"
+    },
+    {
+      "path": "README.md",
+      "sha256": "281973e273c3e7f39178a94726abc888abe1c88c077d2cc9fcd3991429c7e7aa"
+    },
+    {
+      "path": "SETUP_ANDROID_ENVIRONMENT.bat",
+      "sha256": "6ed9d147a7034a7bee109ce98428d3b46776c461a649c32eba185aba23358d66"
+    },
+    {
+      "path": "build-android-apk.yml",
+      "sha256": "591cfde887729cf7ee8da03fdc4691635ab80ec53c1a2dfc077dca93b56a21a4"
+    },
+    {
+      "path": "bun.lock",
+      "sha256": "070b5f28f86268307fcbbc47b4918760f6a8a3bef80463bf32c31e1eae76cdb3"
+    },
+    {
+      "path": "bunfig.toml",
+      "sha256": "1ed9b1fc5131fd50c2e0975635c3e98a8362362103f4061910b56eac510b748e"
+    },
+    {
+      "path": "capacitor.config.ts",
+      "sha256": "87fd17d275df59ba8c65a567c15a593dbc40cf42fa73928147a1df37f778e86e"
+    },
+    {
+      "path": "components.json",
+      "sha256": "37c484818824d2521eee3367e7aa2c2abbd19635d8103d19734b6e24603d0292"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "sha256": "091bb5bda4b36dcbc2ef729cdc65afd67163149c221e8a5b0c6f38ebc542da2c"
+    },
+    {
+      "path": "eslint.config.js",
+      "sha256": "3266245a1ff610a0b37dbb8b8c77b93a125e0d8758b9838cfd04b2e0a1397d56"
+    },
+    {
+      "path": "firebase-applet-config.json",
+      "sha256": "be40b7164d7fb963bfe33e7dd0487e9d0ec11dfd0401f387f7c8dbdc2542a7c8"
+    },
+    {
+      "path": "firebase-blueprint.json",
+      "sha256": "139e29b0bcd59342c50f4ca41aa7f6a648baf5792696f7903fc0a0eb4e65d11b"
+    },
+    {
+      "path": "firestore.indexes.json",
+      "sha256": "129b95f6685dfb4317c0206366046298dbabeb24b3e2ccf39b717cd73c4f8362"
+    },
+    {
+      "path": "firestore.rules",
+      "sha256": "d26d1f4875c74a251add752fcba27755af19157a4974d2a8975164cbfc2c3b4d"
+    },
+    {
+      "path": "index.html",
+      "sha256": "a4bfd1a299d9c0d8020c3d4011eda30fd778bbc1daad60479922c2cac887ec39"
+    },
+    {
+      "path": "metadata.json",
+      "sha256": "a5ebcc3b3978789b04382002f11e620a3e777420759df53b140c2704b7a015a6"
+    },
+    {
+      "path": "package.json",
+      "sha256": "51ce0680aa73afaf555c7a88b692cb826810c28c0297b1d3c84a1285ed1d1358"
+    },
+    {
+      "path": "server.ts",
+      "sha256": "2ba2b667c3519367687895aec4b3db2a7b6000e3c2e006ca75b9df6150e3a199"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "444037e98509116e9e0f0fdd5c5a5b585f0814abf3366c8d72485b95c9152f4d"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "02ed41c3fe1820166e715bc566cdfb10734237c84e470f4d34b0b2ef1b695b73"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "0158325852b8c6c2c4c9e2ae02196430b432a7f40772eb546e227ce16b9da97b"
+    },
+    {
+      "path": "DIRECTORY_STRUCTURE.txt",
+      "sha256": "848665fffe459bc919fb901397799424e0bbd36d53a549ed407a69560f6d18cb"
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "sha256": "9510ca72ae589ac609ff6cc69524a15d9c446b9d8914eb7d7247d0640fa903f0"
+    },
+    {
+      "path": "android/gradle.properties",
+      "sha256": "d9585b88ff42ca2bf42d8689bfefc0df130ac003256bdbaf64ee2350bf1a8cb5"
+    },
+    {
+      "path": "android/gradlew",
+      "sha256": "2a7850c385c15027e3227e0323b44bbc561b294210d6891a1e219d155bbad837"
+    },
+    {
+      "path": "android/gradlew.bat",
+      "sha256": "f3ced54307e66c66bcd785631a28ba343afb06662a7a3f86d53ce5e1a142d718"
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "sha256": "5c6cee3ed856b5af993cfc4eec3a795ac50aba79fab28f246a286a9e53a1d4ae"
+    },
+    {
+      "path": "docs/API.md",
+      "sha256": "217dd223eafe6052e19cb9b51a3e2512bde6d0b4d4cb97b9bb14ef22f3b96a0e"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "b61cac3b0c11f2fcb0d7f565004c00dfac21f218f9bc1a9023de54fa8238009c"
+    },
+    {
+      "path": "docs/CLOUD-RUN-DEPLOYMENT-BN.md",
+      "sha256": "110be188a031d721dfc8ad86e70d2e0f3b53a7c1bd796198b9dc154f48af7d28"
+    },
+    {
+      "path": "docs/COMPLETE_EXPORT_GUIDE.md",
+      "sha256": "9dbc5a046efafce3ba21c009c81c47cd29fb28f3046fe61628f1c514dee8b78a"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "sha256": "bb27576a816d94e85d4f767f5a17dfef9068ed5e69e5c5e9afc2d42d29b3d284"
+    },
+    {
+      "path": "docs/INSTALLATION-BN.md",
+      "sha256": "94b38ad5ba3d535391a88a7a5cd7e4b628df80a7a19ec98816957387d5fa42a0"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "0e2030bbaf7cf9a4b88aa1771f4fa9cce6b907d4503cf4a18f9f24c5646fb727"
+    },
+    {
+      "path": "docs/RELEASES.md",
+      "sha256": "0b355a7bf121738715e285aa408553216c515dfcbdc7e2cf90989f52409ea727"
+    },
+    {
+      "path": "jobhunter-agent/.env.example",
+      "sha256": "a8521b1c910953067bdc7c5905e1bc85d155c2c20b9a2238d4f46590c3a0b66a"
+    },
+    {
+      "path": "jobhunter-agent/.gitignore",
+      "sha256": "09e1031a65fb24eb91aa9e6ac9be9abedf24cbdea0207575208e410be539f92f"
+    },
+    {
+      "path": "jobhunter-agent/Dockerfile",
+      "sha256": "991f76a20e18e7dc33b72663e684e5507955506d42bbdb4bfd7cb5e3b7fca55b"
+    },
+    {
+      "path": "jobhunter-agent/README.md",
+      "sha256": "9fb0e11e8a5e317490b2a8c964210e2d048753d61eaf743af41805c68c8b71e6"
+    },
+    {
+      "path": "jobhunter-agent/bridge.py",
+      "sha256": "e8cbc7e1925c44ca17bf3048c06bf3559b8500f80ff0f7debadf226fe733df83"
+    },
+    {
+      "path": "jobhunter-agent/docker-compose.yml",
+      "sha256": "5fb29cc04acdda9ed4181c722c0911fb929aa575bfc671829e72343417c0baad"
+    },
+    {
+      "path": "jobhunter-agent/httpx.py",
+      "sha256": "800f94ae06a5da3bc11fe23f14101f77567d88fd59565b6c6cd7fe5e70738863"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter.service",
+      "sha256": "b2b7cbee95a80e4d192aae2718a382fe0d91914f60dc7e40ee13837885fec023"
+    },
+    {
+      "path": "jobhunter-agent/profile.example.json",
+      "sha256": "377445957ca4e7a1b3ac4b53cb21bd4b3de501f86c3f6412880f95161457de2b"
+    },
+    {
+      "path": "jobhunter-agent/profile.json",
+      "sha256": "4a6406bdc85dec8c9a504127702c489237c98be11ae53c279a08f12f0bc288d8"
+    },
+    {
+      "path": "jobhunter-agent/requirements.txt",
+      "sha256": "e4d735a54db02be38c9191fd48ded44d96e8f50bc3af61c535dd8640adad9258"
+    },
+    {
+      "path": "jobhunter-agent/run.py",
+      "sha256": "96910d1e2ac8bf629fb253bfd078ae808ed51d25e933cb05f18252e99d730031"
+    },
+    {
+      "path": "migrations/001_agent_engine_reference.sql",
+      "sha256": "c12560be16118ed7861358bd3c174d8a6b5ce79c0215288ab57313a753a1677b"
+    },
+    {
+      "path": "migrations/002_multiuser_saas_postgres_schema.sql",
+      "sha256": "1b0c0561c467fee35445da8a2824d2bec218d2832fa74ee70da0893f5d8694de"
+    },
+    {
+      "path": "public/Fazle-Rabbi-CV.pdf",
+      "sha256": "a9635fe9c27e41e23e651cc4051c1ed0eba5539f8a45b5b7f2a16ce4ccf982e5"
+    },
+    {
+      "path": "public/favicon.svg",
+      "sha256": "3f6ce4a12b6e073cec1ab6dd6e6ef85123047d774b9548650e77fb36d889ac3f"
+    },
+    {
+      "path": "public/hero.mp4",
+      "sha256": "d4b8a26d91ad872461b7822ae3582af0be902b7bd971886357c867471c4a5d8b"
+    },
+    {
+      "path": "public/icon.svg",
+      "sha256": "fcee19d617a74c13e79fbe12c45e1fb8118658c6ea6e0ce78c620c573e9d8349"
+    },
+    {
+      "path": "public/manifest.json",
+      "sha256": "efe3cb9c33d2f58001dfebf39fccc37798b1b96201e81dadb4042cf9ec7181e5"
+    },
+    {
+      "path": "public/robots.txt",
+      "sha256": "a7469ade71d61b08170cc0ac77b723dbd41dfa8e2d831d5be5cbfc25b8cffd4e"
+    },
+    {
+      "path": "public/sitemap.xml",
+      "sha256": "653886acdbf13957e92e13703ef8e96784eb18313c4ba52da5e0602a9b3b42d1"
+    },
+    {
+      "path": "scripts/BUILD_AND_INSTALL.bat",
+      "sha256": "cc196d7fe367d9ca4da28e52a150877d2f8352d6c1e818e744e4fa894b8ed4f8"
+    },
+    {
+      "path": "scripts/BUILD_RELEASE.bat",
+      "sha256": "4bafb19a697e820936163787da90e57a8ee8ef5b7def1070ae82fb95a1fd795a"
+    },
+    {
+      "path": "scripts/CHECK_ANDROID_DEVICE.bat",
+      "sha256": "b251233cdf95c0a74325ec15f340a471cc89fa631c9ab7a8b8601d9118da9042"
+    },
+    {
+      "path": "scripts/SETUP_ANDROID_ENVIRONMENT.bat",
+      "sha256": "daa4a2703d1b8a593a703dec913d4d42cd8a97795e197a59151cd7660a699c5a"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "665d3609568c7f187a80ec0995f038ce0f653212995857a585ea0842df6c9067"
+    },
+    {
+      "path": "src/index.css",
+      "sha256": "b471cf7236f2116bc37229cf7a39ac9a4c648cca0925f424e81c44415badb0bb"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "8be4857a8d994c50c8e1f6c480752db7e5372c8c8e1513b0fa3e88f06e25abb5"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "sha256": "ef519541922b09e5ec52e0480846c29cb7aac05bff91bc49a6f5b6c5667c3bc9"
+    },
+    {
+      "path": "src/router.tsx",
+      "sha256": "4871821b18c83e8f063e1fe2239f391f7d4412292c6dca9cedf46ef6a14b558d"
+    },
+    {
+      "path": "src/server.ts",
+      "sha256": "09ef10e6695043f59778240f9ac813ae80c9826474a47a120cd14074a7ca5e10"
+    },
+    {
+      "path": "src/start.ts",
+      "sha256": "f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "923c2f57c41277709ad89b296006d500537ac057c689487c438579b74efb9a99"
+    },
+    {
+      "path": "tests/backend-audit.test.mjs",
+      "sha256": "8c4214215b50a807bad67b2284700215679374963a1a8db148fdda2160482bf4"
+    },
+    {
+      "path": "tests/multiuser-gmail.test.mjs",
+      "sha256": "aa306c5d331c324ba39eb3b2005b2c10a9835b6bac600c5a3db2e0a36188b79f"
+    },
+    {
+      "path": "tests/zenvik-audit.test.mjs",
+      "sha256": "197c92b469579ef947ccbe894f33994c05367287b77fe1338fa2ecd60c1a4432"
+    },
+    {
+      "path": "tests/zenvik-complete-multiuser.test.mjs",
+      "sha256": "f7a26d2179b7e806d6ece041cc36e0690c2cba55060b0fe33f2a606bd59f5bd9"
+    },
+    {
+      "path": "tests/personal-ai/application-workflow.test.mjs",
+      "sha256": "f4f76284426b44e5e4df770807087d0a6c91317b5809d7617614fcbdf5da53c8"
+    },
+    {
+      "path": "tests/personal-ai/approvals.test.mjs",
+      "sha256": "75f15ef6c5419d15c56e299c235fd29b85f17efe8c33d07f3dde87a8dee598e1"
+    },
+    {
+      "path": "tests/personal-ai/connectors.test.mjs",
+      "sha256": "a7c958e11ccc79408c70b054503a063f25887b108c2a6f4d0a5229368cea9c87"
+    },
+    {
+      "path": "tests/personal-ai/daily-cycle.test.mjs",
+      "sha256": "b7c1986b0c0c7153e825b0251c7402f048a7b9588a7f526cd1af7f4579ecdc86"
+    },
+    {
+      "path": "tests/personal-ai/discovery.test.mjs",
+      "sha256": "0ec65451fe2b69c27ca89917e7f846156cd73f18d7bfafd407e7de6a22b3fb65"
+    },
+    {
+      "path": "tests/personal-ai/document-quality.test.mjs",
+      "sha256": "75a0553b2d3a192ab3c325314cf6b76e340ff9a06aedc41cdbbd746397f6e31f"
+    },
+    {
+      "path": "tests/personal-ai/document-service.test.mjs",
+      "sha256": "ac5443812ceacf5a4cf6e0bcf4677aeab5ff01fa5ff8f9386b446758c3f30e88"
+    },
+    {
+      "path": "tests/personal-ai/http-handler.test.mjs",
+      "sha256": "afd5eb9143c6c75436611a5dc2527c10c3d9a04778c3a9ca25a4213e1fb84127"
+    },
+    {
+      "path": "tests/personal-ai/integration-pdf-and-host.test.mjs",
+      "sha256": "2367a16a5db87f616080f94468bac3d13e39a169e7da0dea0023c0fbbffe730e"
+    },
+    {
+      "path": "tests/personal-ai/interview.test.mjs",
+      "sha256": "43c5754b687a023c2e6b4216376abf8da57822048716938046ae97baedb9c511"
+    },
+    {
+      "path": "tests/personal-ai/ollama-client.test.mjs",
+      "sha256": "f142b9fcf6aa856ad397bf1a4511880d402c6aa0bef69fba3acef00990c19e1c"
+    },
+    {
+      "path": "tests/personal-ai/orchestrator.test.mjs",
+      "sha256": "00b9d93d58fca3a281c20cd6742d545ad43abeb09de58157e1349abcbf51e63e"
+    },
+    {
+      "path": "tests/personal-ai/scheduler.test.mjs",
+      "sha256": "f12aecfa3d6f000cd5e5fe7683cc39a8986d567cb9cba64fdc07d9f205b73249"
+    },
+    {
+      "path": "tests/personal-ai/sponsorship-evidence.test.mjs",
+      "sha256": "9d042bc36eff04cb9c538c0bbdd67a1f5c43d7d6bee40b101475ce9cd313caf4"
+    },
+    {
+      "path": "src/assets/cocktail-1.jpg",
+      "sha256": "44affd338a6632f0fddfbb02a79a8c006e87bf85d77f6fda7d48dff585de94b2"
+    },
+    {
+      "path": "src/assets/cocktail-2.jpg",
+      "sha256": "2ac9eaf8e7303b1056897e8c0c56ae065dd9d6cae73fcb6f6cea9e4ce54164d6"
+    },
+    {
+      "path": "src/assets/cocktail-3.jpg",
+      "sha256": "8555c67f462df44b54d6dec1235ce74eb90494901a98c882163048b260405093"
+    },
+    {
+      "path": "src/assets/cocktail-4.jpg",
+      "sha256": "a9f7b795b2cc9e336bf07156c9fd5e05bc02a283950d0bfe1b69291e80aa92da"
+    },
+    {
+      "path": "src/assets/coffee-1.jpg",
+      "sha256": "034f5fec49ca6b7d4bfb9c8c51e7dec8c79af22692850ca8ef9aa6c2e1459414"
+    },
+    {
+      "path": "src/assets/coffee-2.jpg",
+      "sha256": "002b03fd2388203c4530fa618739bb642efe7c83ba8fd1608cd2a1b1648aa9d5"
+    },
+    {
+      "path": "src/assets/fazle-rabbi-portrait.jpg.asset.json",
+      "sha256": "1e3012d0b7ad6e196da856aefb6f1d344b445ddca6292481276890e8e3ff2671"
+    },
+    {
+      "path": "src/assets/hero-poster.jpg",
+      "sha256": "7d9df79570e0bd2cb37ead82aae14a683577ff829866a0aa0234f28c1437cf24"
+    },
+    {
+      "path": "src/components/AIAutomatedJobEngine.tsx",
+      "sha256": "2e303d22f4e540e8add277dd83b3b57685d03fadf2fd6a0079e565183b97ca2f"
+    },
+    {
+      "path": "src/components/AIReportModal.tsx",
+      "sha256": "405bbae02b5bbe597bb1bd9c2a12694c467263e7b3de069819d3c3e8691ce21a"
+    },
+    {
+      "path": "src/components/AndroidExportModal.tsx",
+      "sha256": "6a4adfd2e0dcc876c9af29df69d2c81c53aea1731856a35c65d2b84dbb2101d9"
+    },
+    {
+      "path": "src/components/ApplicationTrackingModal.tsx",
+      "sha256": "ca5f23c3de08f19206a7ac32cec645cc8b9fe00df633385dbcea375627b781a2"
+    },
+    {
+      "path": "src/components/AuthModal.tsx",
+      "sha256": "765ea50ce484259b1b70c24881918a04fea26556528a64309e8db34ed57ef49d"
+    },
+    {
+      "path": "src/components/BelvorineCertificateCanvas.tsx",
+      "sha256": "95ff3cd86d9262d7670e3665f1c1c32916f3785a49adaf78ee30fbea4c285bd8"
+    },
+    {
+      "path": "src/components/BottomNav.tsx",
+      "sha256": "adc64cd7e559fb9ceaa49d628af0008272ddb8724251e8341bcfdff435a43f03"
+    },
+    {
+      "path": "src/components/CCDLogo.tsx",
+      "sha256": "700ec55512163e76ad110e706433923e81c621bde9eedfd47a66cfc26ae52a4c"
+    },
+    {
+      "path": "src/components/CVDocument.tsx",
+      "sha256": "b6c1ac126f4fe55cfca11908c0f194941023c17e8f9159a5a058d092ab682bcd"
+    },
+    {
+      "path": "src/components/CVEditor.tsx",
+      "sha256": "a132549a14d4c339d238cf2e246617e673a173e01b42768d6cfeb879812171c4"
+    },
+    {
+      "path": "src/components/CVLibraryDashboard.tsx",
+      "sha256": "df90d7da42cedfdac37bd1c65034fe58f108305f6f83de7d9d5f7be980abb734"
+    },
+    {
+      "path": "src/components/CVTemplateSelectorSection.tsx",
+      "sha256": "4f0d4c5a2af7d39d8a45b704efdfbcad6f529d961bb84fcc47a5fe0ccbbe6743"
+    },
+    {
+      "path": "src/components/CountryPriorityManagerModal.tsx",
+      "sha256": "96780c565c4739b09ac3d9268afa37f0fc1557d155fe64969ab6027a802e0f66"
+    },
+    {
+      "path": "src/components/DeveloperGateModal.tsx",
+      "sha256": "f7d704be19e13521209544de00586fb7023e14b7a97e7944f19297e054a9a2f9"
+    },
+    {
+      "path": "src/components/EducationalUrgeGuide.tsx",
+      "sha256": "dd00832df93d97ae9f107608bf1395485b909b268a2da7dbb5c1ae423ef77115"
+    },
+    {
+      "path": "src/components/EnglishLevelExamModule.tsx",
+      "sha256": "dc2f27b2d0176399115043bfe383214afc7241605cdb1a3c4e64f7b08c297fec"
+    },
+    {
+      "path": "src/components/FamilyMoneyModal.tsx",
+      "sha256": "427e615fc9e3a4b1e5df67be5a813e2df5dc1bb380fb7e9f447888036a77bbab"
+    },
+    {
+      "path": "src/components/FinanceModal.tsx",
+      "sha256": "70b0d2054c4d6de365147151b1ebb33cfe2f59ffc0e13d3b1b66963838de3292"
+    },
+    {
+      "path": "src/components/FirstTimeSetupWizard.tsx",
+      "sha256": "cbbaaca6425d93d88b56996b1839aedadf9caf08bd54a1a25dd576730c154f84"
+    },
+    {
+      "path": "src/components/GmailDispatchModal.tsx",
+      "sha256": "b2b239362e1da7c248756e4e09e172daa0179debd67ea4fb7484ba21a884b52c"
+    },
+    {
+      "path": "src/components/JobCard.tsx",
+      "sha256": "06746ce1a59a9fcfc0336423b91f29c2580ead1bc353fbb5b3f154fc8efe5db6"
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "sha256": "f550c939410f273abc93ca5539e6f4c270b8f6bfa2b9e75a2a36136ff262b87a"
+    },
+    {
+      "path": "src/components/PythonHybridAgentPanel.tsx",
+      "sha256": "548c0ebabefe4d85482e75b41968c9648d414496ccc0baa9fbcf962c67c8128f"
+    },
+    {
+      "path": "src/components/RecipeModal.tsx",
+      "sha256": "c464bf4b7b3650e8862a487f738e932203bc11a1a94df4fe3fb10da695e6ca7e"
+    },
+    {
+      "path": "src/components/RelapseModal.tsx",
+      "sha256": "f6200c3731433bbc778a0e5fc9ba61bdb9371164cbfafea9719faef9336119fa"
+    },
+    {
+      "path": "src/components/SidebarNav.tsx",
+      "sha256": "df35f493a66ff98bfcc621ad7efd4eb5ae1162d0cde5d0335fa123ae4256c498"
+    },
+    {
+      "path": "src/components/TopHeader.tsx",
+      "sha256": "474c1da8c99ad6da48a82f4fa3454092ed9bee0f558cac65514a48fbef02372b"
+    },
+    {
+      "path": "src/content/site.ts",
+      "sha256": "637da9526db3cfdb70fb34e2d127d7b9e701761838d719488248748da1251629"
+    },
+    {
+      "path": "src/context/ThemeContext.tsx",
+      "sha256": "2677bb68a2cd56e13a1c0bd43b2ca1bbff17f1de25b22b8c01df2abdb2035ab2"
+    },
+    {
+      "path": "src/hooks/use-mobile.tsx",
+      "sha256": "21eff740f9e5c965c7f0782925a7e8f67ddfcdf0f58b6613550f99c3e1c454e9"
+    },
+    {
+      "path": "src/hooks/use-reveal.ts",
+      "sha256": "c1a6208f93dfbfd05522b7c8bc5ae59b9277126fa29170ac6da4964a9c1fbb74"
+    },
+    {
+      "path": "src/lib/backup.ts",
+      "sha256": "eb2316693028fd202eb86c7340b72e0c6e0e063a010978a07aa0939b8c098c3b"
+    },
+    {
+      "path": "src/lib/drink.test.ts",
+      "sha256": "52f9d50e060bf7f0fbf148ec7ebfec7004879baa7b44c718fa28ea8c70ee60fb"
+    },
+    {
+      "path": "src/lib/drink.ts",
+      "sha256": "3bb1ce8b5d6eb9a28004ec2adb448be0f46e49a37c7c528cbfaaa5f8446aecb8"
+    },
+    {
+      "path": "src/lib/error-capture.ts",
+      "sha256": "d6fa7756cbc4c399f4e891b174c2dce8160e2354972c2ae68413dfd1db843088"
+    },
+    {
+      "path": "src/lib/error-page.ts",
+      "sha256": "635915886f5d44a18b6add2a53959dbe2e8ba1bb3f7e597fc714650e74157bb6"
+    },
+    {
+      "path": "src/lib/lovable-error-reporting.ts",
+      "sha256": "0a2e8b5f3ffd2dd682ab78be1a9b0998b73284a6525080e4960f85827cd608d3"
+    },
+    {
+      "path": "src/lib/measure.test.ts",
+      "sha256": "ff77fc87497d61260cd09e38cfe5a02eae13b9a557150d473131043652a4a9b3"
+    },
+    {
+      "path": "src/lib/measure.ts",
+      "sha256": "ac153a6ff65d156a381058ad08860ea3f86937ea42d08bda0717dd3793c7642f"
+    },
+    {
+      "path": "src/lib/media.ts",
+      "sha256": "d20411ace0b13c88b2acfe5532edf2bb92071a1cf8de0e44b159d1f13c05fdcd"
+    },
+    {
+      "path": "src/lib/passcode.ts",
+      "sha256": "b6a56aa49d0fa95f0a8a80eb36ba6e8050f0c67bae70ac3dfd38ca97146ecf17"
+    },
+    {
+      "path": "src/lib/recipes.ts",
+      "sha256": "913c08b2aad40badf4150274f3ebdeb1b652a577c5206a21d6e5fb1f1396d509"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    {
+      "path": "src/personal-ai-engine/index.mjs",
+      "sha256": "542c981e3650d3bcbd0b2dfcf6cbe84b34ec12851b78aced01a556b151391bbc"
+    },
+    {
+      "path": "src/routes/README.md",
+      "sha256": "5c8187dbe79dac7a3c494f2600585508f5d15e75f04f21ea364d0de14de10575"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "90b15c9b6d73e5763924018c1a3aae48aab09c51d6dd6f9c03235ccaed99919e"
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "sha256": "59390a56a0217c81e7a7a6f83165553471010c3a3b222156c6e47ef2a2d56149"
+    },
+    {
+      "path": "src/routes/login.tsx",
+      "sha256": "f0e6f9be66ff895ca8f682c13432652c91dcc4c2be40d38178a5f6cca9bacc53"
+    },
+    {
+      "path": "src/routes/reset-password.tsx",
+      "sha256": "9e87d6d706bbe992e5aa82682fb880a07f8f82cd1d4666777ece4f83399738e7"
+    },
+    {
+      "path": "src/routes/unlock.tsx",
+      "sha256": "23a36c9d5aebca8bf0637cb2ff3c77bb8b697ff5d78ae6fff0a55502f8ac5922"
+    },
+    {
+      "path": "src/server/aiCooperativeEngine.ts",
+      "sha256": "ef060377aa75dfb11985e9d2b2d83916a09cb2815732033004f8f25aabb4bf32"
+    },
+    {
+      "path": "src/server/englishLearningServer.ts",
+      "sha256": "5503da23027694d58eb1f91690b15096af61d1a55f64137567262810bbae5a67"
+    },
+    {
+      "path": "src/server/interviewAutomatedEngine.ts",
+      "sha256": "82d397ebc0e601fc372682639ffeb7dc6a8522357a0dd473824fe991cb107449"
+    },
+    {
+      "path": "src/server/interviewCenterServer.ts",
+      "sha256": "655473016131e65bea9f69f314669cae1f344f6b383d2c38be64ba5a4b1d7eba"
+    },
+    {
+      "path": "src/server/jobDatabase.ts",
+      "sha256": "53f3833f4b8fd0072a29b4b290cda63e8e17a211d6657a6c60972148cfb5e52e"
+    },
+    {
+      "path": "src/server/multiUserSaaSServer.ts",
+      "sha256": "d3076cc192941f753e12557d10e6c0cb701baa11b28d6ac09a216e1956abd256"
+    },
+    {
+      "path": "src/server/personalAIChatEngine.ts",
+      "sha256": "498a3e1e82646c97eced8ca1cf162790dbf0b1ce9016005ec5a102b20ffa11b4"
+    },
+    {
+      "path": "src/server/personalAIServer.ts",
+      "sha256": "28448601ca51d4c7c12b32a14a0c6f7d8e68070bce985c95e40091f7bdbe243f"
+    },
+    {
+      "path": "src/server/pythonJobHunterBridge.ts",
+      "sha256": "e2a42ffbce32661ac62ba264155b708558144774775014bf39db958c77742523"
+    },
+    {
+      "path": "src/server/recipeBookServer.ts",
+      "sha256": "6fe07e3c188e52a9e2ffc4365dfbe3dbda96706dcc1989d39b15d5001e1c8c2b"
+    },
+    {
+      "path": "src/services/aiService.ts",
+      "sha256": "87cd2726572e512f110c4afb4779ac7af2627d98489863f0e416496a29134e0f"
+    },
+    {
+      "path": "src/services/centralProfileService.ts",
+      "sha256": "f4466f9b3fa5eba8ba4ce2aff67ef5973db5f1711edc6e0660c0df4cb05d903a"
+    },
+    {
+      "path": "src/services/certificateService.ts",
+      "sha256": "68c0cbe6a9e9c09818039f6953b03f18bfbdb9430310b2dedb1cb71c31dc6de3"
+    },
+    {
+      "path": "src/services/countryDatabase.ts",
+      "sha256": "2f1d3c6ea32e20954351868a8f7296ec30f2de51add9c9fc83558724a56114ee"
+    },
+    {
+      "path": "src/services/countryPriorityService.ts",
+      "sha256": "4232174de260719a47e8856b5d4c16b5990d087d8dee58b29b032b1ae550c9fa"
+    },
+    {
+      "path": "src/services/cvStorage.ts",
+      "sha256": "4ef6c8f1996ec45fed21624e99fb8cc2e8562c1e3b708a40d5176fbadb0b7539"
+    },
+    {
+      "path": "src/services/cvTemplates.ts",
+      "sha256": "086c985c7ef64e2943dee8a73125f40da8ffaab662b94feccd80f18f7e4dff51"
+    },
+    {
+      "path": "src/services/driveService.ts",
+      "sha256": "fa5702521e6e1286b7bf3b91642a7b0139f140dc875b22f9f6cabdcb7fab1adb"
+    },
+    {
+      "path": "src/services/englishLearningService.ts",
+      "sha256": "ba91580fa17cfe98f5f1fae6a99b795f7839ddd574ea4984453e20dc4b3135b8"
+    },
+    {
+      "path": "src/services/englishProgressService.ts",
+      "sha256": "1a30b1cc9ec63f215bdfce62accc19e123b9b0dc605753c749340b7a3f556467"
+    },
+    {
+      "path": "src/services/englishSpeechService.ts",
+      "sha256": "d5a107f1e50e8c26c65ee332081201a2323ff764fdaf3dcaf21c522c2b72b779"
+    },
+    {
+      "path": "src/services/firebase.ts",
+      "sha256": "b7368aa5cd819f15b2a451310ffcd35682a73523cee1b9a0d9ec2b6be447a622"
+    },
+    {
+      "path": "src/services/gmailQueueService.ts",
+      "sha256": "a127f329834338237ed49ea536443956b7aae0806f0ce2922e02912600ef8833"
+    },
+    {
+      "path": "src/services/gmailService.ts",
+      "sha256": "b358bc5f54e383dd3e1a70d4bff125e7d1ced58e1c2e8514034223d3e4cd4dfb"
+    },
+    {
+      "path": "src/services/googleSheetsFinanceService.ts",
+      "sha256": "9aaa59c357c82ba2e5da56302fb1dc02500bdac47f716f92ef762dfc1a862464"
+    },
+    {
+      "path": "src/services/interviewCenterService.ts",
+      "sha256": "a35bfcc39e9d27c5a76d21f555d2af0031991f81d5439b2ef7ad9748aa326a72"
+    },
+    {
+      "path": "src/services/jobDatabaseService.ts",
+      "sha256": "1db2902ac11eda1ab0e724e34fe522d29a54bd88eeb2c1f7f37522f43a5ec42b"
+    },
+    {
+      "path": "src/services/jobMatchingEngine.ts",
+      "sha256": "7adea0c24d4d150a21e1ce06a56b2ef01bdc75e6c17dfc039c1a0f794124c033"
+    },
+    {
+      "path": "src/services/jobSearchService.ts",
+      "sha256": "a4f11bad5125c94501b67cc6239bb2cf7f1bf9e75faab61b6b5c94b55ff30566"
+    },
+    {
+      "path": "src/services/localStore.ts",
+      "sha256": "5e4daa494b35b5788d76883c74ecb376e0aa4cd8c8a1dc69df3be7531537f139"
+    },
+    {
+      "path": "src/services/multiUserService.ts",
+      "sha256": "3695992676382a9dec5aa52b6d293b7158316a829e59f3c6e42e8cdd34e5930a"
+    },
+    {
+      "path": "src/services/pdfExporter.ts",
+      "sha256": "83cd068b02f89ae8cfc9e9cb5fc2acb7ffdde1de9bdbbc55e55e696d42fa26bc"
+    },
+    {
+      "path": "src/services/personalAIService.ts",
+      "sha256": "e0119d4168ab2271a6b04474b72dba5f5caaaf3da8acf3c5f99b6c8116096811"
+    },
+    {
+      "path": "src/services/photoStorageService.ts",
+      "sha256": "1dc8615198f004ba4808defb7511b12329ae20807537a7a6b3acadfdb76713e5"
+    },
+    {
+      "path": "src/services/rejectionTrackingService.ts",
+      "sha256": "89030105872aa0dcaf976440a1e0bdd18804e484e24f8dd52960c9eb089087c3"
+    },
+    {
+      "path": "src/services/resumeExampleTemplates.ts",
+      "sha256": "15c87f76beba3c7a90f1ee80384e5ae18b452b71ee8ee785e59094c79993c150"
+    },
+    {
+      "path": "src/services/sheetsService.ts",
+      "sha256": "5a6c400745900c5a639abc0f9c73d4770a5fcf203ccb7f84e70fbfdcbbb99188"
+    },
+    {
+      "path": "src/services/sponsorshipDetection.ts",
+      "sha256": "6124d7fcd56d309bf419d9adbdcef882a873d6a1413d916654e1888b56bf8069"
+    },
+    {
+      "path": "src/services/sponsorshipEvaluator.ts",
+      "sha256": "de514db57744109be124277a80e89b3a19856f459d6531e191bca5e43a4c7911"
+    },
+    {
+      "path": "src/services/userDataPersistenceService.ts",
+      "sha256": "745af5a64a5b842ea8f9f059ea5799ba252bf4a19ee88b36656cec3ca188ccb2"
+    },
+    {
+      "path": "src/test/app-routing.test.tsx",
+      "sha256": "c817058668430273e00a43620a835f562b8cfe1234ee361c057958c06470cee3"
+    },
+    {
+      "path": "src/test/setup.ts",
+      "sha256": "049fd55d8c3bf8742482f5684ecf15407eadd752bad5e86907032112dc05a558"
+    },
+    {
+      "path": "src/types/careerProfile.ts",
+      "sha256": "a5e002a4bbd1d992eac70c923c2b0464a47fd266a6a383221680d0d2d2087d39"
+    },
+    {
+      "path": "src/types/cv.ts",
+      "sha256": "32f34cff37f9a458978edbe74c1b708284ff14551252afb075103f9c3168ed63"
+    },
+    {
+      "path": "src/types/englishLearning.ts",
+      "sha256": "bfa31a898cbf3c989ffedad3b357b9e91b3a62ecf8cb2d17e6cf8b93358a9fac"
+    },
+    {
+      "path": "src/types/index.ts",
+      "sha256": "2b28946e3614805e3b06af12b0469c8949a7de17e1b98b42495afbe2d852ffa0"
+    },
+    {
+      "path": "src/types/interviewCenter.ts",
+      "sha256": "ab995a99fec3e81103f95fc017d87c45b3f140f0a03f180f3208cc213e25e58f"
+    },
+    {
+      "path": "src/types/jobApplication.ts",
+      "sha256": "d734c87d1bdf32fef56476a9764fa35fcd98033a6f0246df3d88d2b94a654f37"
+    },
+    {
+      "path": "src/types/jobEntities.ts",
+      "sha256": "e2e0a776b73be32338dd98cb6399064cedeec19eaef7e8889c3a03ea615b01f3"
+    },
+    {
+      "path": "src/utils/backendRuntime.ts",
+      "sha256": "e0e1f7402470c24263d8a8ef66fbbe6f48272aed0a63cda275c771b84c804a40"
+    },
+    {
+      "path": "src/utils/belvorineQrLib.js",
+      "sha256": "6c2b7337cbeb46e4ff881c7c2c9336bf776fc1c1334ccf37993381022e1da177"
+    },
+    {
+      "path": "src/utils/verifiedEmployerEmails.ts",
+      "sha256": "bed3c7b27a4c83711416c6bcd73f0208f5a6dfb6fd05bfc6085f5de567e5d585"
+    },
+    {
+      "path": "src/views/AIAssistantView.tsx",
+      "sha256": "e329479825373f0c252b4924d1d2a7dbae9802d059cc7f3dcbd8b4209a8e0fd5"
+    },
+    {
+      "path": "src/views/ApplicationHistoryView.tsx",
+      "sha256": "9947c19261bad0fa0b78a8882bafd35309e178dc241b7a146ae7cca935b86b40"
+    },
+    {
+      "path": "src/views/ApplyByEmailView.tsx",
+      "sha256": "7cb04586eb16a12e73c0fdec4f643491f05c9a97569dda912739b7b621b2b567"
+    },
+    {
+      "path": "src/views/AppsCenterView.tsx",
+      "sha256": "9d80511b4007eb686db69097f51bff1e04ffc2005fc55112849d9774df347183"
+    },
+    {
+      "path": "src/views/BulkQueueView.tsx",
+      "sha256": "08b410a0b94a05251b3fc6418b8acc543eb85d695060c3e24e7b3dc74ec2f160"
+    },
+    {
+      "path": "src/views/CVBuilderView.tsx",
+      "sha256": "60e341ba4567e5f187154b650b776a4bf31808c63a9168b7a1c473551e6b3e32"
+    },
+    {
+      "path": "src/views/CertificateGeneratorView.tsx",
+      "sha256": "989410569edadb4a15da16220f55d5d25ee6cf2b6a0600e8f5ebd1f169bcac81"
+    },
+    {
+      "path": "src/views/ConnectedServicesView.tsx",
+      "sha256": "94df62e1096944ab0352e0cb77c6ad8f99c9a4d466cf22d636438e465aeb1d40"
+    },
+    {
+      "path": "src/views/CoverLetterManagerView.tsx",
+      "sha256": "b7286ec24aed016f786abef3ff8c0a76c53a221bafcaaeefd9724b2e24bb961a"
+    },
+    {
+      "path": "src/views/CyprusJobMarketView.tsx",
+      "sha256": "cecda26288a951fd6b1b202ddfffc93ebc0adc00492401805ac71fafa1ce8b19"
+    },
+    {
+      "path": "src/views/DashboardView.tsx",
+      "sha256": "ee4d3e99f933c162094e5e8a2356c819ba0e7bcf68c7e5079d36c054fb5518e1"
+    },
+    {
+      "path": "src/views/EmployerRepliesView.tsx",
+      "sha256": "6923bd1138dedc2b2fefc721b97b3f7a2b284928d063c656fd64863fda546db6"
+    },
+    {
+      "path": "src/views/EnglishLearningView.tsx",
+      "sha256": "ac78a8d3bc0fa88b5b8628bc0c14faa8ec062abd863e9f3009c2290a7641aef6"
+    },
+    {
+      "path": "src/views/EuropeJobMarketView.tsx",
+      "sha256": "cdcfc3282993d52cf48e8ea3b64c7edc05b721e1d32698175a8c255578ae77f5"
+    },
+    {
+      "path": "src/views/FamilyMoneyView.tsx",
+      "sha256": "acde20a50c17672da695f879c345382636d1c388ac352b77c754328a469a90c1"
+    },
+    {
+      "path": "src/views/FinanceTrackerView.tsx",
+      "sha256": "aff96ca0936ae1bcb0d27695e154373145fdd20786d6733cf3200f169df55fe1"
+    },
+    {
+      "path": "src/views/GlobalSponsorshipView.tsx",
+      "sha256": "80b146fe1f41125a9d780bc267dbd9e6db4bdfb086f937edbda0ccdd9eb19be1"
+    },
+    {
+      "path": "src/views/GmailIntegrationView.tsx",
+      "sha256": "55aaab523711eb0a8bef7427a4ec7db710c2b0ca65ca2532f137dc6d50186dc0"
+    },
+    {
+      "path": "src/views/GoogleSheetsTrackerView.tsx",
+      "sha256": "a40f31d11e0aa72bf6fd47998fd3d0f6264ad74b95f721d8d2903f83b2f34f3d"
+    },
+    {
+      "path": "src/views/InterviewAdminView.tsx",
+      "sha256": "e85d41f0d9a1a75d5ac68649cd97eb13fc64f951f6b6e4381db430bd275d5390"
+    },
+    {
+      "path": "src/views/InterviewPortalView.tsx",
+      "sha256": "a6422e53b0293368f185d993ea8c692b7a2a760140e42b613fbe8078920e8a9f"
+    },
+    {
+      "path": "src/views/JobSearchView.tsx",
+      "sha256": "96c919925f27a9e21442398bbe78687acac2d8728d407620a2d28a7a54e6ee02"
+    },
+    {
+      "path": "src/views/PersonalAIView.tsx",
+      "sha256": "a6994e16f9789bc0cd696c74e01b52a7228f80f89d7ddc3866378ce632cfa479"
+    },
+    {
+      "path": "src/views/ProfessionalPhotosView.tsx",
+      "sha256": "67d9edb8c2a13202498a7c1ba8c0a169cbc6aa001d390e0182759965a1029d8d"
+    },
+    {
+      "path": "src/views/ProgressStatsView.tsx",
+      "sha256": "5bdfe671c313c1a0f5e37620d27b54a7d1a688d43e3e1256bf7798b1d23ed0f5"
+    },
+    {
+      "path": "src/views/RecipeLibraryView.tsx",
+      "sha256": "c5e4021165417b58754c97893604184e7ae655de0d9d99b1d64b019e9cde04e3"
+    },
+    {
+      "path": "src/views/RejectedApplicationsView.tsx",
+      "sha256": "d4aebfa8c7fcf4de251003cb2e2d92b4fe66af996b60c9736ba35a34188e7238"
+    },
+    {
+      "path": "src/views/RelapseTrackerView.tsx",
+      "sha256": "d6fd37bc41a01d26b01d02d8be293878d1a424c7b2d0d4c5e0958ccbf1f9204b"
+    },
+    {
+      "path": "src/views/ReportsView.tsx",
+      "sha256": "238a9b89f0496ea21de45d13ecfeb8688f2dcccd15efdd029167948380c2ad08"
+    },
+    {
+      "path": "src/views/SettingsView.tsx",
+      "sha256": "fa55753b243b639b416a2e7cba1e8f22468863361a3ac071a0f88ba7f4f594c6"
+    },
+    {
+      "path": "src/routes/_authenticated/dashboard.tsx",
+      "sha256": "c6b4a5ae026caf158bcfc446f1de5d26b97130b2368bd1786c55502d41ac1695"
+    },
+    {
+      "path": "src/routes/_authenticated/route.tsx",
+      "sha256": "559b63078ae343d451d52da7cef130b19c92de5f337ef5d288e2def74d550a7d"
+    },
+    {
+      "path": "src/personal-ai-engine/agents/agent-orchestrator.mjs",
+      "sha256": "8ca519b0b7d94602f0ae922c20c0980ceb7c4bd59519c555c9ba81b9d3dd8edf"
+    },
+    {
+      "path": "src/personal-ai-engine/agents/career-agent-platform.mjs",
+      "sha256": "185a5da32cc0e9310ee4d0eda5b1d81729c9bf1b8eee5dbef65bf26487b2cc6b"
+    },
+    {
+      "path": "src/personal-ai-engine/agents/create-agent-registry.mjs",
+      "sha256": "4a0cd35a1362dbffd9d5c987e9df43b0ac08884924e6a7c4e1cf2985bd87b3d3"
+    },
+    {
+      "path": "src/personal-ai-engine/applications/application-draft.mjs",
+      "sha256": "a059ca7bd1ebdb499427a67415200c23812228a3f24eae0036cfe91d59143bbf"
+    },
+    {
+      "path": "src/personal-ai-engine/applications/follow-up-draft.mjs",
+      "sha256": "904380815ccd5f6bf00d7764326af9451c0d893cc6db5c968075e0330c9cd9d0"
+    },
+    {
+      "path": "src/personal-ai-engine/approvals/approval-service.mjs",
+      "sha256": "9298b9ac931284f6cd58680585021ac80fe4cd2d077b54f7066022b6c2c576ea"
+    },
+    {
+      "path": "src/personal-ai-engine/core/errors.mjs",
+      "sha256": "1f07660bc399ab27aba86a4f086d8f5ef0c9fce66455f4960eb6e59e312f57e6"
+    },
+    {
+      "path": "src/personal-ai-engine/core/policy.mjs",
+      "sha256": "ec0e9dfaeddce2f6c9c9d378a4c237eb54aacfb7a26094ee3e971fda85b9e7e7"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/API_CONTRACT.md",
+      "sha256": "2287c90ca2eedd7ba0fda62c05f5a80f11c70324b7ea589a29981737c3d7d378"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/ARCHITECTURE.md",
+      "sha256": "5550c9500430cb80babe167942b4c19d26a4a4c0207b048deff8bddc214fbee1"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/CONFIGURATION.md",
+      "sha256": "31ec5c728f88d718ae8629a3ffadfeace8b9f6e7c6c3bc910dbdb21b40d7cce4"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/DOCUMENT_INTELLIGENCE.md",
+      "sha256": "a95729389971a3044a7606c2f1535c9193e1f77db4bf8a5b8908181f74eb04c1"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/HOST_APP_ADAPTER.md",
+      "sha256": "14c8113bbbe00e87e6d7a2abe37cd3bdae51a59caa8262944fb596feb0c64f4f"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/IMPLEMENTATION_PLAN.md",
+      "sha256": "c347c8f2605e738dd54234dd4e83143f66a3c046768b9465be7b0cd296691b46"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/LOCAL_TEST_REPORT.md",
+      "sha256": "9091aa2b850be6c202695d40bacda1d4ad24ad26a31b34413f1311fb0dc9603a"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/MODEL_HOSTING.md",
+      "sha256": "0636c9b562d745d3fac0f1e7d6af56e020917aea6b7d7460f3855f71a3db6eed"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/SCOPE_AND_LIMITATIONS.md",
+      "sha256": "1c2585a754b15385a38cfc0cc75a764ce940f43d201ff505fcc56ae4edd4e24f"
+    },
+    {
+      "path": "src/personal-ai-engine/docs/SECURITY_AND_OPERATIONS.md",
+      "sha256": "d8333571f8c4ad1ad8c16ec958c9f349d85a7dc2346d8004abafa891c840ea00"
+    },
+    {
+      "path": "src/personal-ai-engine/documents/document-quality.mjs",
+      "sha256": "a30c96c3fd3f802eb8b3ec21d2b43ef0193c35cf14e3682307c591054348f027"
+    },
+    {
+      "path": "src/personal-ai-engine/documents/document-service.mjs",
+      "sha256": "d7833c85150052e0b451c45232b958dc3574794e473a86bbf0104855a0350197"
+    },
+    {
+      "path": "src/personal-ai-engine/documents/pdf-renderer.mjs",
+      "sha256": "fb3e27c253bd2311ca113ee0cf454d110ff772c1831f682241fddbe07109d7d3"
+    },
+    {
+      "path": "src/personal-ai-engine/http/create-agent-handler.mjs",
+      "sha256": "a695eded458322d7fd2436021d9193b04052cdf0698f5679a3a0aff1c64ee082"
+    },
+    {
+      "path": "src/personal-ai-engine/integrations/create-agent-engine.mjs",
+      "sha256": "eeaf92708f23ba1632b29730046e77f33ee9d3c086d8136edb47daa5e7734e8a"
+    },
+    {
+      "path": "src/personal-ai-engine/integrations/host-app-contract.mjs",
+      "sha256": "911d60b075aac4653adfe06ace9fbfa8edbab213c3353f47e96cd6d5dbfb4bdf"
+    },
+    {
+      "path": "src/personal-ai-engine/interviews/interview-service.mjs",
+      "sha256": "778ee69bb7aa1046648208cdb36fe57f09c0481705a5062d20b7dcd04789165e"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/configure-sources.mjs",
+      "sha256": "8f81ec6d7cf6672ea829a65960c45cb9abb873f3c981389277c55ca444824de3"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/discovery-service.mjs",
+      "sha256": "c4a39952a11fcda4bfc155237fe3fe8f4d11a7b6deed05b34670c5588d755ab4"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/opportunity-score.mjs",
+      "sha256": "5bc0dd11038a1d144a8ace683fef3279459a2e1dc0a23ee612ffde1dbaceb3bd"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/sponsorship-evidence.mjs",
+      "sha256": "72e1550ca540e505f7a2b6ddee6ae0bb01c7e623a07fad52ef27364cf9c31ff6"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/text.mjs",
+      "sha256": "e2005b16c9cd82519315301a592b183cf09c641c67a46d451acb28d39036981b"
+    },
+    {
+      "path": "src/personal-ai-engine/llm/ollama-client.mjs",
+      "sha256": "8ddd7602c9a5f8f06dbccdc9b58258a6f40259fcf7e752de96425e68ad13a1c9"
+    },
+    {
+      "path": "src/personal-ai-engine/question-banks/QUESTION_BANKS_EN.md",
+      "sha256": "2e940fc53e980c0157080a0eeb56c8fca46969688d55b794a224ce2226524152"
+    },
+    {
+      "path": "src/personal-ai-engine/scheduler/daily-run.mjs",
+      "sha256": "8c054fa77f9b6d449765f78f6c678ab1ffd580249b12eba08b2693538821ff32"
+    },
+    {
+      "path": "src/personal-ai-engine/storage/in-memory-repository.mjs",
+      "sha256": "b1769450f3d1f896ed8a569e9778c7b76fae3dc19b74d55d92be1ff2eb1fa571"
+    },
+    {
+      "path": "src/personal-ai-engine/ui/AgentMissionControl.tsx",
+      "sha256": "e534e8fda4e198d3f2c0819ba99610b09ebecfd59890579fef6262e37c3b044b"
+    },
+    {
+      "path": "src/personal-ai-engine/ui/agent-mission-control.css",
+      "sha256": "a6803c26a34b990948d5406972a293212cef6524559dd7fe8604ffebae55c914"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/connectors/greenhouse.mjs",
+      "sha256": "6174e751d6c7076a801381b6efa180e889ff23ad7aa346e504fbe3d8952ffecb"
+    },
+    {
+      "path": "src/personal-ai-engine/jobs/connectors/lever.mjs",
+      "sha256": "64aa366d2b20886ce84f576d5148cf701295295225c0b74ff417761bc0295a2e"
+    },
+    {
+      "path": "src/components/dashboard/Calculators.tsx",
+      "sha256": "627263762c5fa7abb5149986a605109c9572cb3ed1ae7e2347babb74337f37c5"
+    },
+    {
+      "path": "src/components/dashboard/RecipeDetail.tsx",
+      "sha256": "1f8031c43683b2692afc8656807aa3653be5da3952b7229f3d31b7ffda47cee3"
+    },
+    {
+      "path": "src/components/dashboard/RecipeForm.tsx",
+      "sha256": "1aa29e7d79389bfbc5929fee7555414b5565c2eaa581a553da244d9948382c89"
+    },
+    {
+      "path": "src/components/dashboard/fields.tsx",
+      "sha256": "fd5dfa5381d4de4e3c376ad435d687a68981452735606ce14e6b97544979b87e"
+    },
+    {
+      "path": "src/components/english/AIInterviewStudioPanel.tsx",
+      "sha256": "27689bdaeb3c9641e12b284bf4bf7b06007a3f206f55b5e6062593f3cc9e0c87"
+    },
+    {
+      "path": "src/components/english/CourseHomePanel.tsx",
+      "sha256": "f5d8697047dab329a099d9d5d980003322326b0f13754f10e0ea851c8212498d"
+    },
+    {
+      "path": "src/components/english/LevelLessonPanel.tsx",
+      "sha256": "aa0881b5cfbca5fc8a0d92f5f6cd77c61edfe5486ddd39791013e02d7f1dd8ac"
+    },
+    {
+      "path": "src/components/english/LevelReviewTestPanel.tsx",
+      "sha256": "23c8aff57bd1dfbd7dd60a01e261d6b266c606161f72ddf8719430c81288204c"
+    },
+    {
+      "path": "src/components/english/PlacementTestPanel.tsx",
+      "sha256": "7d9585274ec5b59ba5f7a1501bb03aec72f4b2477702bcad2acec044da0caa8e"
+    },
+    {
+      "path": "src/components/english/ProgressReviewPanel.tsx",
+      "sha256": "150afa0e58efebc8eb11786c99f61a97fa51a4e4ecf8e34deeb4138f55da4b73"
+    },
+    {
+      "path": "src/components/english/VocabMasterClassPanel.tsx",
+      "sha256": "4d4b68d9142b375ee66f7d2152083f7bd9a11a050dd6017e196f186b43fca6e5"
+    },
+    {
+      "path": "src/components/recipes/DrinkPicture.tsx",
+      "sha256": "cbcb3510fcecf664ef0749acf14e3509fb48a2b4ba487449253f67c70544f2b6"
+    },
+    {
+      "path": "src/components/site/BrandLogo.tsx",
+      "sha256": "45c1eadc21b305c2c8ad59fb6e3f3f31ab0bf945a3f84e218903e8f6f040bbde"
+    },
+    {
+      "path": "src/components/site/ContactForm.tsx",
+      "sha256": "d33869d750ba2bd95309f3ae791de8aade32bdd5c66757a2b12550efe6e27d29"
+    },
+    {
+      "path": "src/components/site/Hero.tsx",
+      "sha256": "615bdfbb427a23f944ad1be598d9889f2696607d7c44ec4b4d7a546d1ba5a5b3"
+    },
+    {
+      "path": "src/components/site/Lightbox.tsx",
+      "sha256": "e46596f1f75c2b3f94869a9280a741c820d2e452d167d2455abd97d58356e00e"
+    },
+    {
+      "path": "src/components/site/Monogram.tsx",
+      "sha256": "e8e246179d0f03fe4c8803bbe2ce07e415b9e99f0e98dbdc121adadb62ee31e4"
+    },
+    {
+      "path": "src/components/site/Nav.tsx",
+      "sha256": "f92eee33f90f1d91cc22f412e5b0202a4585f38c78495be8e01efea27fd87dcc"
+    },
+    {
+      "path": "src/components/site/Section.tsx",
+      "sha256": "7cfd0d7e37f618dd67212fd6a294318ef38ef8b1801f341123f8f89d4fd9d742"
+    },
+    {
+      "path": "src/components/site/VenueLogos.tsx",
+      "sha256": "f4c44c4f94ad5d3b9bbb1b9619a50c4421e39bd8a5c9463448a999ba8c36d25f"
+    },
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "sha256": "0903efcd7b746eef0a10c954a541b0dfa7aa1172f3c380a1a88f4e19a317fda3"
+    },
+    {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "sha256": "ee4d7f3341a1e5592787b7dac8e924bd226189492819f6704d8a7faf8fe64d20"
+    },
+    {
+      "path": "src/components/ui/alert.tsx",
+      "sha256": "e7f4c2e6f78c59270905b4152b7d3ef4d5c6b9e3b2d370daa7b301aa7cbd27b3"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "sha256": "d72c73d629e37995a0a71647d851d68d6fdcd7ec120797f36ab83a8ee89f2cab"
+    },
+    {
+      "path": "src/components/ui/avatar.tsx",
+      "sha256": "0326c9041c5a0b1ba31ff29822c51950b6aeac485cd0985e7df714741a54e7f4"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "sha256": "6519775252fe729f21c60b92c7c9feefd1fe7d0a8c2cf16d6f1c2fa7e153fe75"
+    },
+    {
+      "path": "src/components/ui/breadcrumb.tsx",
+      "sha256": "d5224e87344b3ac0f8b002e5dda6a71ff8fee296db8a5fbe6b034d06bd5c2ae1"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "461befbf360d37f7e3a771ff19b133571131944499b2c89572bd29fa86db64c2"
+    },
+    {
+      "path": "src/components/ui/calendar.tsx",
+      "sha256": "e883f2245873fdf360764f77fc8f391426bef5776c6397537012c46970ebd6ee"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "sha256": "f13878a0078a5ef9f3e92af29259fc1e93ea56ea80cb992e0c4dea4e35396459"
+    },
+    {
+      "path": "src/components/ui/carousel.tsx",
+      "sha256": "568e00e8edbfab8af67ee902ca9ef5ceb6d5ed6f3045e7f9b3c15b4f7ef9e974"
+    },
+    {
+      "path": "src/components/ui/chart.tsx",
+      "sha256": "81b1f692f9334ba3030213ff37eeaf2dd762b644e5d96e51ada7072109f07430"
+    },
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "sha256": "c44d02535d5c9c92807576804407dd63d01e7189dbde526e925b53885e645fd4"
+    },
+    {
+      "path": "src/components/ui/collapsible.tsx",
+      "sha256": "5f0a45d8f6ca72d37ed10bf0a85306158b67d7cbc386319186ce013ead9bc0a6"
+    },
+    {
+      "path": "src/components/ui/command.tsx",
+      "sha256": "ba8c0f8b23044ce9a5066e66d7ab7be3a3c79bfc4a0ab7dfae6ffafe439145a3"
+    },
+    {
+      "path": "src/components/ui/context-menu.tsx",
+      "sha256": "b299f50a0a7840b136db5670f2b2e7eec6fc62b3c06bc2ad0015800959cc381b"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "sha256": "e3a6de153fb15597ea95be9c4549211a297c060267787915599e3d680d476bd9"
+    },
+    {
+      "path": "src/components/ui/drawer.tsx",
+      "sha256": "478c487f66245641d5fa0f0d1c53a07d68bd60c4b3c497ec4c41ce08b482e14b"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "sha256": "a6b87c89f5a806225b7f3a81f13a6577289c67e5787c2a56b5a22bd1edea02ce"
+    },
+    {
+      "path": "src/components/ui/form.tsx",
+      "sha256": "1ed53d4ab564a64708938643de590f2bef3718b0b2a309c1019c57e9c1fde23f"
+    },
+    {
+      "path": "src/components/ui/hover-card.tsx",
+      "sha256": "69dc172ece56ac77bf3a044a1cd60ed601b0041945d16b5da4c6cc4f42116988"
+    },
+    {
+      "path": "src/components/ui/input-otp.tsx",
+      "sha256": "45b7c4fd518616f76dd611b9da13bc60bece1352e050878bf943e1cc6a4ed678"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "sha256": "92debb7d6d2d96d9e607a42d5ce8f37b2d63384ae5dd9ffbbf5f047b680ffb85"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "sha256": "9f72e2ecf16206593aa9e3c4fbc14cd8e81aa8488d57d92d4a950b30935a9fa9"
+    },
+    {
+      "path": "src/components/ui/menubar.tsx",
+      "sha256": "5bd157c3a446ea1e451867e63724b2e87ad6bba6251c8b5f1b267d1df7bd4e0e"
+    },
+    {
+      "path": "src/components/ui/navigation-menu.tsx",
+      "sha256": "755aecc77b7911ab61159c9fbb9b25254009eb4c32c95b1430b6b5b7d37ed8f0"
+    },
+    {
+      "path": "src/components/ui/pagination.tsx",
+      "sha256": "cbe8559c578ee2d34c7daef5ee75dc3afeb795851e294b111dec375ba44a9a2d"
+    },
+    {
+      "path": "src/components/ui/popover.tsx",
+      "sha256": "861c18577ea5988c6f5ca00d1c677200319fd427cf8b424e59a5cca6ff24f830"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "sha256": "418f612946a520d1380b7a0d058185bb6a6d09846846dd6d6904a0016152dd4a"
+    },
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "sha256": "8c55aa0496b00a27fc4f609ca8b43a7e82c6802f6bf613998438b7632899fa96"
+    },
+    {
+      "path": "src/components/ui/resizable.tsx",
+      "sha256": "f0399fec7bc334f06433b41b6ebf34255942ce4916b99173898893fa7fcc8281"
+    },
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "sha256": "b607f562455152a079d70a22538c95072b0267e0d59a1a1cf16a905a2e373a6f"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "sha256": "6d4deee18cf7ced0354eb719300833a83caf46400de6ee9c3d1942fa4c579ad4"
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "sha256": "bf5838b692e5f74fde7083280b99492dd402bce6966e912e79f5e23f14bc98eb"
+    },
+    {
+      "path": "src/components/ui/sheet.tsx",
+      "sha256": "a82f9341962e766ee925a2fe883b0a9ab5d5dd8475c402ac8e491ee37dc95fde"
+    },
+    {
+      "path": "src/components/ui/sidebar.tsx",
+      "sha256": "9f44f4523271f965adec608ae1c3b8a2f350f2f45ba1401a2c7ee33bc5eda238"
+    },
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "sha256": "f4c42257d73925b0b856a3500e2cbdd918fe6744fcd6be87ef28bb88e7eb7366"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "sha256": "d307cf3ff05b54be4a04389ef4379f9e8b4dc49720197937991ce843a8d4b5ec"
+    },
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "sha256": "3ad40f66c339e799b1a57c00e10b4627294c7d580d99d8a48ae0d8d4c13cf931"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "sha256": "c3c298df4ffb56695e4a8f0ff3e37eee08437dec542a677153ec16bed0820107"
+    },
+    {
+      "path": "src/components/ui/table.tsx",
+      "sha256": "1e945e564c2cc5ca3ef33019ba7da7a8b94cbc73feb3cbc2b7b33c36ea648d92"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "sha256": "e9b454d2f987c83b36cc8870bba47d9355db4e8f5c733b310dbc1119a7d27654"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "sha256": "35617a2cf053e52c9e56983bde82d556861d38e462f9e578876c8e99a0432687"
+    },
+    {
+      "path": "src/components/ui/toggle-group.tsx",
+      "sha256": "d59cd3937c967a3e221fdfcfe4ea5cd57eb97cbe37e1ac98126664c9c7db49c1"
+    },
+    {
+      "path": "src/components/ui/toggle.tsx",
+      "sha256": "62e6e21993f1ab633b9f830cbbf0c181f3d161bae3a7792dbf2d842d42a2f09c"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "sha256": "9682690fc3755d0f4b8684f2d7b1f77945876d41a45b723d0761b26804ad5010"
+    },
+    {
+      "path": "public/english-exam/README.md",
+      "sha256": "52d877adbf124715738246c9de44f1e6a7c6f3b9a59752ac9bfdbe8f32a2ad8a"
+    },
+    {
+      "path": "public/english-exam/index.html",
+      "sha256": "9ba3be07c5517c46173913723327ace56894af6df70e6be83739188289c9e803"
+    },
+    {
+      "path": "public/logos/epsilon-restro-bar.jpg",
+      "sha256": "bf297f1effc0c4941da6b6b9923e4297a0866916e3b07a96572a18e76992e603"
+    },
+    {
+      "path": "public/logos/flamingo-paradise-beach-hotel.jpg",
+      "sha256": "7d85fc00c0cf38145def697a1a7fa017c698589bf0227518249c7893a4e285ec"
+    },
+    {
+      "path": "public/logos/gazebo-mare.jpg",
+      "sha256": "13df4eb255658b1404be7a54ba268dc6c67e9e685d2c3b3f7e51b89f8b37030c"
+    },
+    {
+      "path": "public/logos/oneills-irish-pub.jpg",
+      "sha256": "66ec08662a345feac8e365b97fe5936079f935596df16ca458df74c3ee37dc6a"
+    },
+    {
+      "path": "public/logos/sea-pearl-beach-resort-spa.jpg",
+      "sha256": "30f09ed1e673cf8457d2f2bfc6db5e62d2faf004ee6e8045f248b16ec5297e47"
+    },
+    {
+      "path": "public/logos/sugar-boulangerie-patisserie.jpg",
+      "sha256": "bbecf26cf808a336f56cb78edc1f6fd64c1307961ee70c3edb33d075555f9f1d"
+    },
+    {
+      "path": "public/logos/the-westin-dhaka-marriott.jpg",
+      "sha256": "8109e04f35be4248d10fc61c47bb1055e56fb44727a419f9d585728cdeefc3b5"
+    },
+    {
+      "path": "public/english-exam/css/style.css",
+      "sha256": "44145a1f6911748055bf4e45f45b4164292db8f0c5484a392fb3b5538eb69af6"
+    },
+    {
+      "path": "public/english-exam/js/app.js",
+      "sha256": "9b92d28e2bc0bfe122c016ac709d06839eb6e261f46817b10fb7829c7701942f"
+    },
+    {
+      "path": "public/english-exam/js/config.js",
+      "sha256": "efbb31c47977958d2a3d5f60db7b56a987ad29602602d8019284c30b38794564"
+    },
+    {
+      "path": "public/english-exam/js/questions.js",
+      "sha256": "4ff5ebd6eaae1c3b77ad9dcc53185e4fb7d9496500fa1dc343b5969ae6f7a304"
+    },
+    {
+      "path": "public/english-exam/assets/audio/q14.wav",
+      "sha256": "f6fea391e9c361169e55a378845f9f5d2c6141db8248ca286df6a85645860937"
+    },
+    {
+      "path": "public/english-exam/assets/audio/q24.wav",
+      "sha256": "5797a9a401507f6d191c88f08abb2288860b2ee52c22aa2c4361c98bb0a65232"
+    },
+    {
+      "path": "public/english-exam/assets/audio/q4.wav",
+      "sha256": "86f80758237da53db1bd587fb4f7c742dcaf9d45387b7552a3082d54973f9bf7"
+    },
+    {
+      "path": "public/english-exam/assets/audio/q9.wav",
+      "sha256": "7781699e6b572fb0c791f312f8b3eee41894a60011d7ac1fb1e223905b1b73f5"
+    },
+    {
+      "path": "public/assets/aistudio/.gitignore",
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "path": "public/assets/aistudio/file_00000000901c820a8cd48a0ef1e8c6a7_2ef7f518.png",
+      "sha256": "2ef7f518fa1423a017efc2d29d919aacdeec7e160a7cd5b924dc02aaf07a42ad"
+    },
+    {
+      "path": "public/assets/aistudio/file_000000009660820abe689a32fc7a6e19_f67e340c.png",
+      "sha256": "f67e340cd1feeac9123e895795c9d336dcd8ef84da86ae7586998d433e176aba"
+    },
+    {
+      "path": "public/assets/aistudio/file_00000000abf8820a8353e92b70669dc5_24b0e7a6.png",
+      "sha256": "24b0e7a6b97b140f62d5da4c7e50932dd94bc61607477b8fbbe98a2f3036775e"
+    },
+    {
+      "path": "jobhunter-agent/cv/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/__init__.py",
+      "sha256": "27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/agent.py",
+      "sha256": "5c05f72baca724bfe6caf1ddf0f9d5f8d2a3b48278f214f93f98105ebee4b688"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/analyzer.py",
+      "sha256": "9d35419e7c8bed3087c43c45bafb9d9e36e7b2c2175c449aaa007c4f3741c0c8"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/check.py",
+      "sha256": "a4d42af9684ef83eba9cc9c4a822d356168b27978c0552ed5bedc5efd594351c"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/commands.py",
+      "sha256": "a9f3fa9a0d6560c96e6b277c92f2a85bf017dbda2ef0c5b228f3adb994171988"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/config.py",
+      "sha256": "11542e4bb898aabd32d788baaacb4e2a1fcf46bf637259c323c8435603575034"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/crawler.py",
+      "sha256": "725388eb15b9b0aa0e207aeb5d5fc6fa6623d42045532691516a63c5b4ab2165"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/data.py",
+      "sha256": "11ab4c6f7b84a60778f7670a713677f19961ebe8a54409414b88723c622c6027"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/db.py",
+      "sha256": "43841118a2e5f6f5ea9eacf8ebed47fcece73a02908670984ddbb601683dc39f"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/drafts.py",
+      "sha256": "e90fd2f6857e6447ff8b4cf963f3b17da120f7dba9c5d5c5fdb5d817cc52922a"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/gemini.py",
+      "sha256": "5ba7571cdbcabf69aa6a10dd3d5b2ee14ddeece715d41160847581dfb71f3dd1"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/inbox.py",
+      "sha256": "d21c8973824b04f5e3d9372c476b49ea79e8b96965d192b74ef146c7788d9d5e"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/mailer.py",
+      "sha256": "ba0472655455d1ee64fd0d93dd8792c4872debe624ba5d44cd370330533c8e85"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/scoring.py",
+      "sha256": "8c9bee26977fcef8e2cbc3870dd094c138ef0f8cb5f648f2ec58a988b5eedf37"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/sources.py",
+      "sha256": "53daaf5caedc8982c0affb3ad962ee51fc4c8f693c3988265efe912938b8c7c6"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/telegram.py",
+      "sha256": "79a410789a07068f25d5ecddc4348b6b289f68f601f9ccb41a3b46c520e2056a"
+    },
+    {
+      "path": "jobhunter-agent/jobhunter/textutil.py",
+      "sha256": "7252e4072a8dbf5779d9029fd81bed02b7cf688919b3fd16c26ff004c6d05d6c"
+    },
+    {
+      "path": "jobhunter-agent/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "jobhunter-agent/tests/test_core.py",
+      "sha256": "c2487b79fa80ccc2dd3bc9bc2e601cdd19d29e79fbd56ca2fb998737c929d9e8"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "a3b289bc5e1bcf6822301c1aeef5847d67e65b8fe6cc10e9fb085a8e53085ad5"
+    },
+    {
+      "path": "android/app/google-services.json",
+      "sha256": "b162dcf81c38d4e6b4612dfbd8771926e8d4ddcc2cb1c32561f7d48a1f8c7d7c"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "23b7b98fa7f086c7310fb49d39084bdb472003a03f3b8508b43098f381d53114"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "34dafe6b83ac39de80d5b026d49c742f8d2c6341fb67d6f7c858430d2d464ba6"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_zenvik_foreground.xml",
+      "sha256": "86c36ddf584d7db0d4be0d17d7e51ef98424daa3be356b841602c660fa3c706d"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi/ic_launcher.xml",
+      "sha256": "b48cd460568d6aec251d30bb39a2ce1af416f0b953f6cb2b4ba3215893c64a10"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml",
+      "sha256": "b48cd460568d6aec251d30bb39a2ce1af416f0b953f6cb2b4ba3215893c64a10"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "44ee6f6f7b9e7aa91a085442f58306c624d2c4b56c9ed4bd82bd4b4c8f48831d"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "sha256": "44ee6f6f7b9e7aa91a085442f58306c624d2c4b56c9ed4bd82bd4b4c8f48831d"
+    },
+    {
+      "path": "android/app/src/main/res/values/colors.xml",
+      "sha256": "010668ac50b406ff5bea4a5b132883f57043a35f5699f17e4549d5fa8a469a0e"
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "sha256": "bb3b22fc17a4a929340caeb6af240a9389f4a8f7635914520121745d079a8ecd"
+    },
+    {
+      "path": "android/app/src/main/res/values/themes.xml",
+      "sha256": "478c06fe04913c0973413c052a3e3b2479ac3cceed3245e6e5f0e05d6b8342a8"
+    },
+    {
+      "path": "android/app/src/main/java/com/ccd/abetteryou/CCDApplication.kt",
+      "sha256": "d1e452bd757409cd5a295de4a3f9030adf427c6b2cee5c12880e6e27845e8d08"
+    },
+    {
+      "path": "android/app/src/main/java/com/ccd/abetteryou/MainActivity.kt",
+      "sha256": "ed84204181064c17a6d8876fe89d3d897e65667a7d3799527f78dbb56ad8fcac"
+    },
+    {
+      "path": ".github/workflows/build-android-apk.yml",
+      "sha256": "287e6d6f3f8908dbfbb7737fb01df6d993ac55f34fa53e1950c4a77c75cf1948"
+    },
+    {
+      "path": ".github/workflows/cloud-run-deploy.yml",
+      "sha256": "9344ce2be3f23fe3f5935e123501a8b60d08ee1e6c010ff6b4b63f7f0c8ac214"
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "sha256": "5d7269dda67ba4c46c4a70c0da07fb0d7da90ffb5a2e32bebaa32b70c5aeeec9"
+    }
+  ],
+  "excluded": [
+    "AGENTS.md",
+    "data/English_Zero_to_C2_Master_Course_v2_SINGLE_FILE.json",
+    "data/interview_center_db.json",
+    "data/job_discovery_database.json",
+    "data/multiuser_saas_db.json",
+    "data/personal_ai_agent_db.json",
+    "data/personal_ai_conversations.json",
+    "data/recipe_book_database.json",
+    "data/scheduler_quota_state.json",
+    "drizzle/schema.ts",
+    "supabase/config.toml",
+    "src/data/interviewQuestionBank.ts",
+    "src/integrations/supabase/auth-attacher.ts",
+    "src/integrations/supabase/auth-middleware.ts",
+    "src/integrations/supabase/client.server.ts",
+    "src/integrations/supabase/client.ts",
+    "src/integrations/supabase/cron-auth.ts",
+    "src/integrations/supabase/previewAuthStorage.ts",
+    "src/integrations/supabase/types.ts",
+    "jobhunter-agent/data/.gitkeep",
+    "drizzle/migrations/0000_fr_core_schema.sql",
+    "drizzle/migrations/0001_per_user_recipes.sql",
+    "drizzle/migrations/0002_contact_event_fields.sql",
+    "drizzle/migrations/0003_tighten_categories_contact_policies.sql",
+    "drizzle/migrations/meta/0000_snapshot.json",
+    "drizzle/migrations/meta/0001_snapshot.json",
+    "drizzle/migrations/meta/0002_snapshot.json",
+    "drizzle/migrations/meta/0003_snapshot.json",
+    "drizzle/migrations/meta/_journal.json"
+  ]
+}

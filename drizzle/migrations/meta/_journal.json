@@ -36,6 +36,20 @@
       "when": 1795123663448,
       "tag": "0004_zenvik_phase1_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796036044616,
+      "tag": "0005_zenvik_cloud_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796036087048,
+      "tag": "0006_zenvik_document_storage_access",
+      "breakpoints": true
     }
   ]
 }

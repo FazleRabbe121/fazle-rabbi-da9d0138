@@ -1,0 +1,58 @@
+{
+  "project_info": {
+    "project_number": "15585254957",
+    "project_id": "ace-mission-353410",
+    "storage_bucket": "ace-mission-353410.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15585254957:android:05995ad3942b3523bde2a4",
+        "android_client_info": {
+          "package_name": "com.ccd.abetteryou"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "15585254957-gc5h65gmofgs76m59rteh3klrfsbmv1e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_YOUR_FIREBASE_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15585254957:android:05995ad3942b3523bde2a4",
+        "android_client_info": {
+          "package_name": "com.ccd.abetteryou.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "15585254957-gc5h65gmofgs76m59rteh3klrfsbmv1e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_YOUR_FIREBASE_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
