@@ -8,10 +8,12 @@
  * and ThemeProvider restores the <html> classes on unmount — so the portfolio is never restyled.
  */
 import React, { Component, useLayoutEffect, useState } from 'react';
-import App from './App';
-import { ThemeProvider } from './context/ThemeContext';
-import ccdCss from './index.css?inline';
+import App from './imported/App';
+import { ThemeProvider } from './imported/context/ThemeContext';
+import ccdCss from './imported/index.css?inline';
 import { BACKEND_MESSAGE, installBackendShim } from './backend';
+import { initializeCloudAuth } from './cloud-auth';
+import { installAccountStorage } from './cloud-storage';
 
 const FONT_HREF =
   'https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Jost:wght@400;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap';
@@ -63,8 +65,16 @@ export default function ZenvikAgentApp() {
     document.head.appendChild(font);
 
     const uninstall = installBackendShim();
-    setReady(true);
+    let active = true;
+    let removeStorage = () => {};
+    void initializeCloudAuth().then(() => {
+      if (!active) return;
+      removeStorage = installAccountStorage();
+      setReady(true);
+    }).catch(error => console.error('Cloud account initialization failed', error));
     return () => {
+      active = false;
+      removeStorage();
       uninstall();
       style.remove();
       font.remove();

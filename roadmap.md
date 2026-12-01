@@ -4,7 +4,14 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 ## Agent integrations (current request)
 - [ ] Configure OAuth, consent/login return flow, read-only recipe MCP and browser tools; verify and save
 
-## Existing migration (not part of this request)
+## Complete source import and Cloud migration (current request)
+- [x] Inspect and preserve complete ZIP source without replacing the portfolio
+- [x] Add private Cloud workspace documents and private CV/document storage
+- [ ] Wire latest exported frontend to existing Cloud accounts, storage and hosted APIs
+- [ ] Verify signed-in create/read/update/delete, account isolation, AI and entry point
+- [ ] Publish supported features; report unsupported routes and required authorizations
+
+## Existing migration
 
 - [x] Restore portfolio build, mount ZENVIK-AGENT at /zenvik-agent behind passcode + sign-in
 - [x] Phase 0: device "Export my data", file backups of data/*.json and jobhunter.db

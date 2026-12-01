@@ -23,7 +23,7 @@ export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     server: { entry: "server" },
-    ...(staticSpa ? { spa: { enabled: true }, router: { routeFileIgnorePattern: "mcp\\.ts$|oauth-protected-resource\\.ts$" } } : {}),
+    ...(staticSpa ? { spa: { enabled: true }, router: { routeFileIgnorePattern: "api/|mcp\\.ts$|oauth-protected-resource\\.ts$" } } : {}),
   },
   vite: { base },
 });

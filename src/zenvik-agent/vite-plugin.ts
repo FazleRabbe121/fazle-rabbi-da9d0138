@@ -10,7 +10,13 @@ export function zenvikAgentPlugin(): Plugin {
   return {
     name: "zenvik-agent-entry",
     enforce: "pre",
-    resolveId(source) {
+    resolveId(source, importer) {
+      if (importer?.includes("/zenvik-agent/")) {
+        if (source === "firebase/auth") return path.join(here, "cloud-auth.ts");
+        if (source === "firebase/firestore") return path.join(here, "cloud-documents.ts");
+        if (source === "./firebase" || source === "../services/firebase" || source === "./services/firebase") return path.join(here, "cloud-firebase.ts");
+        if (source.endsWith("/utils/backendRuntime") || source === "./utils/backendRuntime") return path.join(here, "cloud-runtime.ts");
+      }
       return source === id ? path.join(here, "ZenvikAgentApp.tsx") : null;
     },
   };
