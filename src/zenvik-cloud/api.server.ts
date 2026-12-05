@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { GatewayError } from '@lovable.dev/ai-gateway';
 import { authenticate,ApiError,readDoc,writeDoc,listDocs,deleteDoc,requireAdmin,type Context } from './client.server';
-import { apiBody,isAllowedOrigin,safeId,withoutCredentials } from './security';
+import { apiBody,isAllowedOrigin,safeId,withoutCredentials,conversationId } from './security';
 import { generateText } from './ai.server';
 import { discoverJobs,jobBatch } from './jobs.server';
 const json=(v:unknown,status=200)=>Response.json(v,{status});
@@ -35,7 +35,7 @@ async function chatRoutes(ctx:Context,path:string,method:string,body:Record<stri
  if(part.startsWith('/conversations/')&&id){safeId.parse(id);const conversation=object(await readDoc(ctx,'conversations',id));if(!conversation['id'])throw new ApiError(404,'Conversation not found');if(method==='DELETE'){await deleteDoc(ctx,'conversations',id);return json({success:true});}if(method==='PATCH'){const updates=z.object({title:z.string().max(200).optional(),pinned:z.boolean().optional(),preferredProvider:z.string().max(50).optional()}).parse(body);const updated={...conversation,...updates,updatedAt:now};await writeDoc(ctx,'conversations',id,updated);return json({conversation:updated});}return json({conversation});}
  if(part==='/chat'){
   const content=z.string().min(1).max(20000).parse(body['content']);if(Array.isArray(body['attachments'])&&body['attachments'].length)throw missing('Multimodal attachment analysis');if(body['editMessageId']||body['regenerateFromMessageId'])throw missing('Conversation edit/regeneration');if(body['preferredProvider']==='grok')throw new ApiError(503,'Grok is not configured');
-  const convId=safeId.parse(body['conversationId']??crypto.randomUUID());const conversation=object(await readDoc(ctx,'conversations',convId));const messages=Array.isArray(conversation['messages'])?conversation['messages'].map(object):[];const userMessage={id:crypto.randomUUID(),role:'user',content,createdAt:now};const history=[...messages,userMessage];const provider=body['preferredProvider']==='openai'?'openai':'gemini';
+  const convId=conversationId(body['conversationId']);const conversation=object(await readDoc(ctx,'conversations',convId));const messages=Array.isArray(conversation['messages'])?conversation['messages'].map(object):[];const userMessage={id:crypto.randomUUID(),role:'user',content,createdAt:now};const history=[...messages,userMessage];const provider=body['preferredProvider']==='openai'?'openai':'gemini';
   const text=await generateText(history.slice(-30).map(m=>({role:m['role'],content:m['content']})),provider);const assistantMessage={id:crypto.randomUUID(),role:'assistant',content:text,createdAt:now,providerUsed:provider,modelUsed:provider==='openai'?'openai/gpt-6.1-sol':'google/gemini-4-hydrogen'};const updated={...conversation,id:convId,title:conversation['title']??content.slice(0,52),createdAt:conversation['createdAt']??now,updatedAt:now,messages:[...history,assistantMessage]};await writeDoc(ctx,'conversations',convId,updated);
   if(body['stream']===true)return new Response(`data: ${JSON.stringify({type:'delta',delta:text})}\n\ndata: ${JSON.stringify({type:'done',message:assistantMessage,conversation:updated})}\n\n`,{headers:{'Content-Type':'text/event-stream','Cache-Control':'no-cache'}});
   return json({conversation:updated,assistantMessage,providers:providers()});

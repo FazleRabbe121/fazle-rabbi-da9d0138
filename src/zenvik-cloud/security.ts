@@ -1,6 +1,7 @@
 import { z } from 'zod';
 export const apiBody = z.record(z.unknown());
 export const safeId = z.string().min(1).max(200).regex(/^[A-Za-z0-9_.:-]+$/);
+export function conversationId(value: unknown): string { return safeId.parse(value === '' || value == null ? crypto.randomUUID() : value); }
 export function isAllowedOrigin(origin: string, requestOrigin: string, extras = '') {
  return origin === requestOrigin || origin === 'https://fazle-rabbi.lovable.app' || origin === 'https://appassets.androidplatform.net' || origin === 'capacitor://localhost' || origin === 'https://localhost' || extras.split(',').map(x => x.trim()).filter(Boolean).includes(origin);
 }

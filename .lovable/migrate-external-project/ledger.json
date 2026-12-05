@@ -88,13 +88,13 @@
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Supported subset only; full migration/cutover blocked on records, remaining route groups and external authorization."
+    "next_action": "Publishing requested for supported subset; published API anonymous access returned 401. Full cutover blocked on records, remaining route groups and authorizations; signed-in production acceptance not yet verified."
   },
   {
     "capability": "verification",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "partial",
-    "next_action": "21 regression tests passed; signed-in Cloud conversation CRUD, PDF CRUD, finance fresh-device read and cross-owner isolation verified. Android/full job/Gmail/interview acceptance pending."
+    "next_action": "23 regression tests and 30 preserved engine tests passed across selective runs. Actual Personal AI first-message UI reply, finance fresh-device read, conversation/PDF CRUD, cross-owner isolation and Remotive discovery/batch checked. Test chat/CV/finance removed. Full Gmail/interview/Android acceptance pending."
   }
 ]

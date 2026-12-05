@@ -9,7 +9,8 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 - [x] Add private Cloud workspace documents and private CV/document storage
 - [x] Wire latest exported frontend to existing Cloud accounts, storage and supported hosted APIs
 - [x] Verify signed-in conversation CRUD, private PDF storage, finance save/fresh-device read, account isolation, AI and logo entry point
-- [ ] Publish supported features; report unsupported routes and required authorizations
+- [x] Request publishing for the supported subset; published API rejects anonymous access (401); full migration remains incomplete
+- [x] Verify Personal AI first-message reply through the actual screen and Remotive discovery/batch with a test account
 
 ## Existing migration
 
