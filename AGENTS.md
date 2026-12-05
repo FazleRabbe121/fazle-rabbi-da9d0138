@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - All public-site copy lives in `src/content/site.ts`; components read from it — keeps owner edits in one file.
-- The app must stay deployable as a static SPA (GitHub Pages): no `createServerFn` or server routes; all data access goes through the browser client and RLS.
+- Keep the portfolio deployable as a static SPA; ZENVIK's authenticated HTTP compatibility API lives under `/api/public/zenvik/*` on Lovable hosting and is excluded from STATIC_SPA builds so Android and GitHub Pages can call the same Cloud service.
 - Recipes and `recipe-images` (folder = user id) are per-user via RLS; contact reads stay admin-only via `user_roles` + `has_role()` — never gate data in the UI alone.
 - The recipe passcode gate is client-only (hash in `src/lib/passcode.ts`, sessionStorage) and is UX, not security.
 - Drink pictures are pure code: rules in `src/lib/drink.ts` (tested), drawing in `src/components/recipes/DrinkPicture.tsx`.
@@ -45,3 +45,5 @@ use the editor.
 - The static SPA rule excludes SDK-generated MCP transport routes: enable the MCP plugin only outside STATIC_SPA builds; remote integrations run on Lovable, never GitHub Pages.
 - MCP uses verified OAuth client tokens and a shared caller-scoped publishable client with existing RLS; expose read-only Recipe Book fields, never admin clients or ZENVIK device data.
 - Canonical OAuth return paths preserve consent IDs through the passcode, login and signup flow; browser recipe tools mount only inside the signed-in dashboard and use shared visible-record actions with fail-open telemetry.
+- Preserve uploaded ZENVIK source under `zenvik-source/`; run its isolated frontend under `src/zenvik-agent/imported/` through Cloud auth/document adapters to retain UI contracts without shipping Express, Python or provider credentials.
+- Scope ZENVIK device storage to the verified Cloud account; leave legacy unscoped data untouched for explicit owner-verified import, preventing shared-device data leaks.

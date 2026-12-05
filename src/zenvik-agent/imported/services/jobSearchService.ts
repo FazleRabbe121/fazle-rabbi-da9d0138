@@ -1039,7 +1039,7 @@ export function validateJobQuality(job: Partial<JobEntity>): {
 // Build Full Job Entities with Sponsorship Audit & Match
 // ----------------------------------------------------
 export function buildEnrichedJobEntities(
-  rawList: RawCatalogItem[] = GLOBAL_RAW_JOBS,
+  rawList: RawCatalogItem[] = [],
   profile: CareerProfile = DEFAULT_CAREER_PROFILE
 ): JobEntity[] {
   return rawList.map((item, idx) => {

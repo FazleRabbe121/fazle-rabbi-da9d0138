@@ -9,7 +9,6 @@ import { setReturnTo } from "@/lib/return-to";
 const ZenvikAgentApp = lazy(() => import("virtual:zenvik-agent"));
 
 const BACKEND_EVENT = "zenvik-agent:backend";
-const API_URL = String(import.meta.env["VITE_ZENVIK_API_URL"] ?? "").trim();
 
 const FEATURE_NAMES: [prefix: string, name: string][] = [
   ["/api/jobs", "Job search and applications"],
@@ -54,6 +53,17 @@ export const Route = createFileRoute("/zenvik-agent")({
 
 function ZenvikAgentPage() {
   const [notice, setNotice] = useState<string | null>(null);
+  const [cloudReady, setCloudReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void supabase.auth.getSession().then(async ({ data }) => {
+      if (!data.session) return;
+      const response = await fetch('/api/public/zenvik/healthz', { headers: { Authorization: `Bearer ${data.session.access_token}` } });
+      if (active) setCloudReady(response.ok);
+    }).catch(() => { if (active) setCloudReady(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -82,11 +92,11 @@ function ZenvikAgentPage() {
           <Download className="h-3.5 w-3.5" aria-hidden /> <span className="hidden sm:inline">Export my data</span>
         </button>
         <span
-          className={`hidden items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.2em] sm:inline-flex ${API_URL ? "text-primary" : "text-muted-foreground"}`}
-          title={API_URL ? `Server: ${API_URL}` : "The ZENVIK-AGENT server is not connected to this website."}
+          className={`hidden items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.2em] sm:inline-flex ${cloudReady ? "text-primary" : "text-muted-foreground"}`}
+          title={cloudReady ? "Account and Cloud connection verified" : "Checking Cloud connection"}
         >
-          <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${API_URL ? "bg-primary" : "bg-muted-foreground"}`} />
-          {API_URL ? "Server linked" : "Backend not connected"}
+          <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${cloudReady ? "bg-primary" : "bg-muted-foreground"}`} />
+          {cloudReady ? "Cloud connected" : "Cloud unavailable"}
         </span>
         </div>
       </header>
@@ -95,8 +105,8 @@ function ZenvikAgentPage() {
         <div role="status" className="z-[70] flex shrink-0 items-start gap-3 border-b border-primary/30 bg-card px-4 py-2.5 text-sm text-foreground print:hidden">
           <ServerOff className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
           <p className="flex-1">
-            <strong className="font-semibold text-primary">Backend not connected.</strong>{" "}
-            {notice} needs the ZENVIK-AGENT server, which doesn't run on this website. Everything saved on this device still works.
+            <strong className="font-semibold text-primary">Connection unavailable.</strong>{" "}
+            {notice} could not reach Cloud. Your saved records remain private.
           </p>
           <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss notice" className="rounded-sm p-1 text-muted-foreground hover:text-primary">
             <X className="h-4 w-4" />
