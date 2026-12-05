@@ -8,6 +8,7 @@ interface FinanceModalProps {
   onSave: (record: Omit<FinanceRecord, 'id' | 'userId' | 'createdAt'>, existingId?: string) => Promise<void>;
   currency: string;
   initialRecord?: FinanceRecord | null;
+  initialType?: FinanceType;
 }
 
 export const FinanceModal: React.FC<FinanceModalProps> = ({
@@ -16,8 +17,9 @@ export const FinanceModal: React.FC<FinanceModalProps> = ({
   onSave,
   currency,
   initialRecord,
+  initialType = 'expense',
 }) => {
-  const [type, setType] = useState<FinanceType>(initialRecord?.type || 'expense');
+  const [type, setType] = useState<FinanceType>(initialRecord?.type || initialType);
   const [category, setCategory] = useState<string>(
     initialRecord?.category || (type === 'income' ? 'Salary' : 'Food')
   );
@@ -31,7 +33,7 @@ export const FinanceModal: React.FC<FinanceModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      const currentType = initialRecord?.type || 'expense';
+      const currentType = initialRecord?.type || initialType;
       setType(currentType);
       setCategory(initialRecord?.category || (currentType === 'income' ? 'Salary' : 'Food'));
       setAmount(initialRecord ? String(initialRecord.amount) : '');
@@ -40,7 +42,7 @@ export const FinanceModal: React.FC<FinanceModalProps> = ({
       setError('');
       setIsSubmitting(false);
     }
-  }, [isOpen, initialRecord]);
+  }, [isOpen, initialRecord, initialType]);
 
   if (!isOpen) return null;
 

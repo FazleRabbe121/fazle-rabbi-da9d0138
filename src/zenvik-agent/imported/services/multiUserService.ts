@@ -203,6 +203,9 @@ function handlePotentialGuestExpiry(res: Response, data: any): void {
 }
 
 export async function getAuthHeaders(forceFirebaseSync = false): Promise<Record<string, string>> {
+  if (auth.currentUser) {
+    return { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` };
+  }
   const sessionToken = forceFirebaseSync ? null : getMultiUserSessionToken();
   const activeEmail = (() => {
     try {

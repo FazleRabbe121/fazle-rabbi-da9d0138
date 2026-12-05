@@ -1,11 +1,10 @@
-/** Strict-typed copy of the ZENVIK-AGENT device backup (keeps the portfolio's type boundary). */
-export function downloadZenvikBackup(): number {
-  const items: Record<string, string> = {};
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (!k || k.startsWith("sb-")) continue; // never export sign-in tokens
-    items[k] = localStorage.getItem(k) ?? "";
-  }
+import { supabase } from '@/integrations/supabase/client';
+import { collectZenvikExport } from './zenvik-export';
+/** Account-scoped device backup; unowned legacy caches are not silently assigned to an account. */
+export async function downloadZenvikBackup(): Promise<number> {
+  const { data: account, error } = await supabase.auth.getUser();
+  if (error || !account.user) throw new Error('Sign in before exporting');
+  const items = collectZenvikExport(localStorage, account.user.id);
   const exportedAt = new Date().toISOString();
   const data = { kind: "zenvik-agent-local-backup", version: 1, exportedAt, count: Object.keys(items).length, items };
   const a = document.createElement("a");

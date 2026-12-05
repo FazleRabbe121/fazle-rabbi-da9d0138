@@ -78,7 +78,7 @@ function clean(input: RecipeInput) {
   const v = recipeInputSchema.parse(input);
   const blank = (s: string | null) => (s && s.trim() ? s.trim() : null);
   return { ...v, glassware: blank(v.glassware), ice_type: blank(v.ice_type), garnish: blank(v.garnish), technique: blank(v.technique),
-    notes: blank(v.notes), steps: v.steps.filter(Boolean), ingredients: v.ingredients as unknown as Json };
+    notes: blank(v.notes), steps: v.steps.filter(Boolean), ingredients: v.ingredients as unknown as Json[] };
 }
 
 export async function createRecipe(input: RecipeInput): Promise<Recipe> {

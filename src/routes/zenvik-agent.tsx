@@ -4,6 +4,8 @@ import { ArrowLeft, Download, Loader2, ServerOff, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { isUnlocked } from "@/lib/passcode";
 import { setReturnTo } from "@/lib/return-to";
+import { Button } from '@/components/ui/button';
+import { zenvikCloudOrigin } from '@/lib/zenvik-endpoint';
 
 // The owner's ZENVIK-AGENT software (src/zenvik-agent/) is loaded only when this page opens.
 const ZenvikAgentApp = lazy(() => import("virtual:zenvik-agent"));
@@ -59,7 +61,7 @@ function ZenvikAgentPage() {
     let active = true;
     void supabase.auth.getSession().then(async ({ data }) => {
       if (!data.session) return;
-      const response = await fetch('/api/public/zenvik/healthz', { headers: { Authorization: `Bearer ${data.session.access_token}` } });
+      const response = await fetch(zenvikCloudOrigin() + '/api/public/zenvik/healthz', { headers: { Authorization: `Bearer ${data.session.access_token}` } });
       if (active) setCloudReady(response.ok);
     }).catch(() => { if (active) setCloudReady(false); });
     return () => { active = false; };
@@ -83,14 +85,14 @@ function ZenvikAgentPage() {
         </Link>
         <h1 className="font-display text-sm font-semibold uppercase tracking-[0.35em] text-gold-gradient">ZENVIK-AGENT</h1>
         <div className="flex items-center gap-4">
-        <button
+        <Button variant="ghost" size="sm"
           type="button"
-          onClick={async () => { const m = await import("@/lib/zenvik-backup"); m.downloadZenvikBackup(); }}
+          onClick={async () => { const m = await import("@/lib/zenvik-backup"); await m.downloadZenvikBackup(); }}
           className="inline-flex items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground hover:text-primary"
           title="Download a copy of everything ZENVIK-AGENT has saved on this device"
         >
           <Download className="h-3.5 w-3.5" aria-hidden /> <span className="hidden sm:inline">Export my data</span>
-        </button>
+        </Button>
         <span
           className={`hidden items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.2em] sm:inline-flex ${cloudReady ? "text-primary" : "text-muted-foreground"}`}
           title={cloudReady ? "Account and Cloud connection verified" : "Checking Cloud connection"}
@@ -105,12 +107,12 @@ function ZenvikAgentPage() {
         <div role="status" className="z-[70] flex shrink-0 items-start gap-3 border-b border-primary/30 bg-card px-4 py-2.5 text-sm text-foreground print:hidden">
           <ServerOff className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
           <p className="flex-1">
-            <strong className="font-semibold text-primary">Connection unavailable.</strong>{" "}
-            {notice} could not reach Cloud. Your saved records remain private.
+            <strong className="font-semibold text-primary">Service unavailable.</strong>{" "}
+            {notice} is unavailable or still awaiting connection. Your saved records remain private.
           </p>
-          <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss notice" className="rounded-sm p-1 text-muted-foreground hover:text-primary">
+          <Button variant="ghost" size="icon" type="button" onClick={() => setNotice(null)} aria-label="Dismiss notice" className="rounded-sm p-1 text-muted-foreground hover:text-primary">
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       )}
 

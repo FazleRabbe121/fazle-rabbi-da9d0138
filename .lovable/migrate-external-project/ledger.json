@@ -3,98 +3,98 @@
     "capability": "source",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "verified",
+    "next_action": "Imported source snapshot and isolated frontend; source manifest lists exclusions."
   },
   {
     "capability": "schema",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "Owner-scoped workspace and private CV storage added; original portfolio tables preserved. Domain-specific queue/interview schema remains pending."
   },
   {
     "capability": "records",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "blocked",
+    "next_action": "No Firebase/Firestore records export supplied. Obtain sanitized record exports and reconcile ownership/counts; never assign legacy device cache to another account."
   },
   {
     "capability": "auth identities",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "Existing Cloud accounts used; exported Firebase identity import and first-login verification require user exports."
   },
   {
     "capability": "authorization",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "Verified anonymous 401, non-admin 403, cross-owner write 403, and cross-owner reads empty. Imported roles and all feature permissions still need reconciliation."
   },
   {
     "capability": "storage bytes",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "Private PDF upload/download/delete verified and test file removed. Original CV/file bytes not supplied; imports bucket remains unused and locked."
   },
   {
     "capability": "providers",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "Lovable AI real chat reply verified. Gmail declined; Sheets/Drive and other connectors not active; Grok/Ollama unavailable."
   },
   {
     "capability": "public endpoints",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "Authenticated Android/browser compatibility API tested in preview; unsupported routes explicitly fail. Publish and runtime compatibility verification required."
   },
   {
     "capability": "oauth callbacks",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "blocked",
+    "next_action": "Gmail connector approval declined. Auth Google/Lovable enabled; Gmail consent/deep-link/refresh token flows not verified."
   },
   {
     "capability": "webhooks",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "next_action": "External callers and queue delivery webhooks not migrated or verified."
   },
   {
     "capability": "schedules",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "blocked",
+    "next_action": "Continuous scheduler disabled; durable workers need source connector and outreach authorization prerequisites."
   },
   {
     "capability": "secrets",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "No provider credentials stored in frontend; browser Gmail token headers removed; imported credential fields filtered. External integrations await approved setup."
   },
   {
     "capability": "cutover",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "next_action": "Supported subset only; full migration/cutover blocked on records, remaining route groups and external authorization."
   },
   {
     "capability": "verification",
     "source": "Uploaded ZENVIK export and existing website",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and verify; never claim unsupported capabilities deployed"
+    "status": "partial",
+    "next_action": "21 regression tests passed; signed-in Cloud conversation CRUD, PDF CRUD, finance fresh-device read and cross-owner isolation verified. Android/full job/Gmail/interview acceptance pending."
   }
 ]

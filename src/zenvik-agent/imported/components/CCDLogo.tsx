@@ -40,6 +40,10 @@ export const CCDLogo: React.FC<CCDLogoProps> = ({
       <div
         className={`inline-flex items-center shrink-0 select-none ${className}`}
         title="ZENVIK Agent — AI Career & Employment Platform"
+        role="link"
+        tabIndex={0}
+        onClick={() => window.dispatchEvent(new CustomEvent('zenvik:home'))}
+        onKeyDown={e => { if (e.key === 'Enter') window.dispatchEvent(new CustomEvent('zenvik:home')); }}
       >
         <div
           className="relative overflow-hidden shrink-0"
@@ -72,6 +76,10 @@ export const CCDLogo: React.FC<CCDLogoProps> = ({
     <div
       className={`inline-flex items-center gap-2.5 shrink-0 select-none ${className}`}
       title="ZENVIK Agent — AI Career & Employment Platform"
+      role="link"
+      tabIndex={0}
+      onClick={() => window.dispatchEvent(new CustomEvent('zenvik:home'))}
+      onKeyDown={e => { if (e.key === 'Enter') window.dispatchEvent(new CustomEvent('zenvik:home')); }}
     >
       <div
         className={`relative flex items-center justify-center rounded-xl overflow-hidden shrink-0 transition-all duration-200 ${

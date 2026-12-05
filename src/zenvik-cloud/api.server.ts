@@ -52,7 +52,7 @@ async function dispatch(ctx:Context,path:string,method:string,body:Record<string
  if(path==='/api/multiuser/auth/firebase-sync'||path==='/api/multiuser/auth/google-signin')return json({sessionToken:ctx.token,user:await profile(ctx)});
  if(path==='/api/multiuser/auth/logout'){const {error}=await ctx.client.auth.signOut();if(error)throw error;return json({success:true});}
  if(path.startsWith('/api/gmail/')){if(path.endsWith('/oauth/config'))return json({isBackendOAuthConfigured:false,hasClientId:false,hasClientSecret:false,redirectUri:'',requiredScope:'https://www.googleapis.com/auth/gmail.send',requiredEnvVars:['Google Gmail App User Connector']});if(path.endsWith('/status'))return json(gmailDisconnected());throw new ApiError(503,'Gmail authorization is not configured. Connect the Google Gmail App User Connector; no email has been sent.');}
- if(path==='/api/multiuser/ai/settings')return json({hasPersonalKey:false,keyMasked:null,status:'connected',effectiveSource:'server_default',serverFallbackAvailable:true,selectedModel:'gemini-4-hydrogen',supportedModels:['gemini-4-hydrogen']});
+ if(path==='/api/multiuser/ai/settings'){if(method!=='GET')throw missing('Personal AI key storage; this release uses Lovable AI and does not save provider keys');return json({hasPersonalKey:false,keyMasked:null,status:'connected',effectiveSource:'server_default',serverFallbackAvailable:true,selectedModel:'gemini-4-hydrogen',supportedModels:['gemini-4-hydrogen']});}
  if(path==='/api/multiuser/ai/test'){await generateText([{role:'user',content:'Reply OK'}]);return json({success:true,provider:'gemini'});}
  if(path.startsWith('/api/ai/'))return aiRoutes(ctx,path,body);
  if(path.startsWith('/api/personal-ai/'))return chatRoutes(ctx,path,method,body);

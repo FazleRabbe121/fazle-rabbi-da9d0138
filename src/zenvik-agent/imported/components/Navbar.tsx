@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-white/90 border-slate-200/80 text-slate-900 shadow-[0_2px_15px_-3px_rgba(15,23,42,0.04)]'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-7xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-4">
         {/* Brand Logo & Mobile Menu Toggle */}
         <div className="flex items-center gap-2.5 min-w-0">
           {onToggleMobileMenu && (
@@ -73,12 +73,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             <CCDLogo size={38} showSubtitle={true} />
           </div>
           <div className="flex sm:hidden items-center">
-            <CCDLogo size={30} showSubtitle={true} />
+            <CCDLogo size={30} mode="icon" />
           </div>
         </div>
 
         {/* Action Controls & User Account */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex w-full lg:w-auto flex-wrap items-center gap-2 sm:gap-2.5">
           {/* Light / Dark Mode Toggle */}
           <ThemeToggle compact={true} />
 
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-amber-500/15 border-amber-500/30 text-amber-300'
                 : 'bg-amber-50 border-amber-200 text-amber-700'
             }`}
-            title={isCloudSynced ? 'Connected & Synced with Firebase Cloud' : 'Offline / Local Persistence Active'}
+            title={isCloudSynced ? 'Connected to Lovable Cloud' : 'Offline / Local Persistence Active'}
           >
             {isCloudSynced && isOnline ? (
               <>

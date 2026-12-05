@@ -90,6 +90,8 @@ export default function App() {
     isDedicatedInterviewPortalUrl()
   );
   const [accessLevel, setAccessLevel] = useState<AppAccessLevel | 'none'>(() => {
+    // The portfolio mount already verified this Cloud account; no second login or stored developer PIN.
+    if (auth.currentUser) return 'full';
     if (isDedicatedInterviewPortalUrl()) {
       return 'interview-only';
     }
@@ -143,6 +145,11 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState<NavTab>(() =>
     VerifyCertIdFromUrl ? 'certificate' : 'dashboard'
   );
+  useEffect(() => {
+    const home = () => setCurrentTab('dashboard');
+    window.addEventListener('zenvik:home', home);
+    return () => window.removeEventListener('zenvik:home', home);
+  }, []);
   const [appState, setAppState] = useState<AppStateData>(() => loadLocalState());
   const [user, setUser] = useState<User | null>(null);
   const [isOnline, setIsOnline] = useState<boolean>(navigator.onLine);
@@ -1394,6 +1401,7 @@ export default function App() {
           onSave={handleSaveFinance}
           currency={appState.settings.currency || '$'}
           initialRecord={editingFinance}
+          initialType={financeModalType}
         />
       )}
 

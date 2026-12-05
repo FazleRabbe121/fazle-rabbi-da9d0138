@@ -7,8 +7,8 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 ## Complete source import and Cloud migration (current request)
 - [x] Inspect and preserve complete ZIP source without replacing the portfolio
 - [x] Add private Cloud workspace documents and private CV/document storage
-- [ ] Wire latest exported frontend to existing Cloud accounts, storage and hosted APIs
-- [ ] Verify signed-in create/read/update/delete, account isolation, AI and entry point
+- [x] Wire latest exported frontend to existing Cloud accounts, storage and supported hosted APIs
+- [x] Verify signed-in conversation CRUD, private PDF storage, finance save/fresh-device read, account isolation, AI and logo entry point
 - [ ] Publish supported features; report unsupported routes and required authorizations
 
 ## Existing migration
@@ -16,9 +16,10 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 - [x] Restore portfolio build, mount ZENVIK-AGENT at /zenvik-agent behind passcode + sign-in
 - [x] Phase 0: device "Export my data", file backups of data/*.json and jobhunter.db
 - [x] Phase 1: private zen_* tables (empty), Gmail token + queue tables (backend only)
-- [ ] Phase 2: re-runnable importers for the JSON files and jobhunter.db, with count checks
-- [ ] Phase 3: backend functions per route group; point backend.ts at them
-- [ ] Phase 4: queue + daily timer to replace the in-server scheduler
-- [ ] Phase 5: Gmail server-side sign-in (needs Google OAuth client from owner)
-- [ ] Phase 6: swap Gemini/OpenAI/Grok/Ollama for Lovable AI
-- [ ] Phase 7: run old and new side by side, switch over, keep the old version as a fallback for 14 days
+- [ ] Phase 2: existing users/records import with ownership mapping and count checks — blocked on Firebase/Firestore and device/SQLite record exports
+- [ ] Phase 3: remaining Interview/English/CareerPilot/admin route groups — further implementation and acceptance checks required; unsupported requests are explicit failures
+- [ ] Phase 4: durable queue + timer — blocked on enabled outreach authorization and defined source connectors; never auto-send before consent
+- [ ] Phase 5: Gmail server-side authorization — Google integration approval was declined; read/send disabled
+- [x] Phase 6: implement and verify basic Lovable AI chat; Grok/Ollama and advanced tool workflows remain unavailable
+- [ ] Phase 7: full cutover/reconciliation and fallback window — blocked on exports and remaining integration acceptance
+- [ ] Android APK/deep-link and standalone client acceptance — requires testable Android package and hosted API verification

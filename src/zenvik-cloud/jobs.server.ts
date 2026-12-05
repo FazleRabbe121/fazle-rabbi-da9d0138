@@ -4,7 +4,7 @@ const remoteSchema=z.object({jobs:z.array(z.object({id:z.number(),title:z.string
 export async function discoverJobs(ctx:Context,input:Record<string,unknown>){
  const roles=z.array(z.string().max(100)).max(10).parse(input['roles']??['hospitality']);
  const market=z.enum(['cyprus','europe','sponsorship']).parse(input['market']??'europe');
- const response=await fetch(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(roles.join(' '))}`);
+ const response=await fetch(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(roles.join(' '))}`, { signal: AbortSignal.timeout(15000) });
  if(!response.ok)throw new ApiError(response.status,`Job source unavailable (${response.status})`);
  const source=remoteSchema.parse(await response.json());
  const now=new Date().toISOString();
@@ -12,4 +12,4 @@ export async function discoverJobs(ctx:Context,input:Record<string,unknown>){
  await Promise.all(jobs.map(j=>writeDoc(ctx,'jobs',j.id,j)));
  return {success:true,jobs,discoveredCount:jobs.length,source:'Remotive public feed',limitations:'Remote feed only. Cyprus hotel boards, sponsorship evidence and automated outreach require additional sources and authorization.'};
 }
-export async function jobBatch(ctx:Context,market:string,size:number){const jobs=(await listDocs(ctx,'jobs')).map(x=>x.data).filter(x=>x && typeof x==='object' && !Array.isArray(x) && x['market']===market);return {batch:jobs.slice(0,size),total:jobs.length,batchSize:size,remainingCount:Math.max(0,jobs.length-size),market};}
+export async function jobBatch(ctx:Context,market:string,size:number){const jobs=(await listDocs(ctx,'jobs')).map(x=>x.data).filter(x=>x && typeof x==='object' && !Array.isArray(x) && x['market']===market && !['dismissed','expired','applied'].includes(String(x['status'])));return {batch:jobs.slice(0,size),total:jobs.length,batchSize:size,remainingCount:Math.max(0,jobs.length-size),market,currentBatchIndex:0,totalEligibleRemaining:jobs.length,allBatchCompleted:jobs.length===0,noMoreJobsAvailable:jobs.length===0,totalDiscovered:jobs.length,lastSearchTime:new Date().toISOString()};}
