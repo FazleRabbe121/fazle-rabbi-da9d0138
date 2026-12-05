@@ -21,6 +21,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -49,6 +50,7 @@ export type Database = {
           organisation: string | null
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -91,7 +93,7 @@ export type Database = {
           ice_type: string | null
           id: string
           image_path: string | null
-          ingredients: Json
+          ingredients: NonNullable<Json>
           is_favorite: boolean
           name: string
           notes: string | null
@@ -103,6 +105,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           abv?: number | null
           category_id?: string | null
@@ -116,7 +119,7 @@ export type Database = {
           ice_type?: string | null
           id?: string
           image_path?: string | null
-          ingredients?: Json
+          ingredients?: NonNullable<Json>
           is_favorite?: boolean
           name: string
           notes?: string | null
@@ -141,7 +144,7 @@ export type Database = {
           ice_type?: string | null
           id?: string
           image_path?: string | null
-          ingredients?: Json
+          ingredients?: NonNullable<Json>
           is_favorite?: boolean
           name?: string
           notes?: string | null
@@ -170,6 +173,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -187,16 +191,17 @@ export type Database = {
       zen_agent_state: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -205,7 +210,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -217,16 +222,17 @@ export type Database = {
       zen_ai_cache: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -235,7 +241,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -247,16 +253,17 @@ export type Database = {
       zen_ai_conversations: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -265,7 +272,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -277,16 +284,17 @@ export type Database = {
       zen_ai_messages: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -295,7 +303,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -307,16 +315,17 @@ export type Database = {
       zen_companies: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -325,7 +334,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -337,16 +346,17 @@ export type Database = {
       zen_cover_letters: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -355,7 +365,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -367,16 +377,17 @@ export type Database = {
       zen_cv_documents: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -385,7 +396,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -397,16 +408,17 @@ export type Database = {
       zen_events: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -415,7 +427,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -427,16 +439,17 @@ export type Database = {
       zen_family_money: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -445,7 +458,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -457,16 +470,17 @@ export type Database = {
       zen_finance: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -475,7 +489,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -493,6 +507,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           google_email?: string | null
@@ -514,16 +529,17 @@ export type Database = {
       zen_interview_attempts: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -532,7 +548,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -544,16 +560,17 @@ export type Database = {
       zen_interview_participants: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -562,7 +579,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -574,16 +591,17 @@ export type Database = {
       zen_interview_rubric: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -592,7 +610,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -604,16 +622,17 @@ export type Database = {
       zen_job_applications: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -622,7 +641,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -638,19 +657,20 @@ export type Database = {
           id: string
           kind: string
           last_error: string | null
-          payload: Json
+          payload: NonNullable<Json>
           run_after: string
           status: string
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
           id?: string
           kind: string
           last_error?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           run_after?: string
           status?: string
           updated_at?: string
@@ -662,7 +682,7 @@ export type Database = {
           id?: string
           kind?: string
           last_error?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           run_after?: string
           status?: string
           updated_at?: string
@@ -673,16 +693,17 @@ export type Database = {
       zen_jobs: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -691,7 +712,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -703,21 +724,22 @@ export type Database = {
       zen_oauth_states: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           expires_at: string
           state_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           expires_at?: string
           state_hash: string
           user_id: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           state_hash?: string
           user_id?: string
@@ -727,16 +749,17 @@ export type Database = {
       zen_outbox: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -745,7 +768,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -757,16 +780,17 @@ export type Database = {
       zen_recipes: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -775,7 +799,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -787,16 +811,17 @@ export type Database = {
       zen_rejections: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -805,7 +830,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -817,16 +842,17 @@ export type Database = {
       zen_relapses: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -835,7 +861,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -847,16 +873,17 @@ export type Database = {
       zen_reports: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -865,7 +892,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -877,16 +904,17 @@ export type Database = {
       zen_suppression: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -895,7 +923,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -907,16 +935,17 @@ export type Database = {
       zen_user_settings: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -925,7 +954,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string | null
@@ -937,16 +966,17 @@ export type Database = {
       zen_workspace_documents: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source: string
           source_id: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id: string
@@ -955,7 +985,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source?: string
           source_id?: string
@@ -969,8 +999,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
-      claim_admin: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
