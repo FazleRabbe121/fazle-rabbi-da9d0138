@@ -72,6 +72,7 @@ function build(to){var s=[0,0,0,0,0,0],sk={},wr=[];
  var sp=SP.map(function(p,k){var x=S.sp[k];return x?{prompt:p,seconds:x.dur,transcript:x.text,metrics:met(x.text,x.dur,1)}:{prompt:p,seconds:0,transcript:'',metrics:{words:0,band:'Not attempted'}}});
  var wm=met(S.wr,0,(S.wr.match(/[.!?]+/g)||[]).length||1);
  var R={candidate:{name:S.name,email:S.email,ref:P.get('ref')||''},submittedAt:new Date().toISOString(),timedOut:!!to,durationSec:Math.round((Date.now()-S.t0)/1000),
+  selectedAnswers:Q.map(function(q,n){return S.ans[n]===undefined?null:S.o[n][S.ans[n]].t}),
   objective:{level:lvl,score:tot,total:N,byLevel:byLevel,bySkill:Object.keys(sk).reduce(function(o,k){o[k]=sk[k][0]+'/'+sk[k][1];return o},{})},
   speaking:sp,writing:{text:S.wr,words:wc(S.wr),metrics:wm},examinerReview:'pending'};
  var h='<div class="card"><div class="mu" style="text-align:center">'+esc(S.name)+' · '+new Date().toLocaleDateString()+'</div><div class="big">'+lvl+'</div><p style="text-align:center">'+DESC[lvl]+'</p><p class="mu" style="text-align:center">Objective score: '+tot+' / '+N+(to?' (submitted automatically, time is up)':'')+'</p></div>';

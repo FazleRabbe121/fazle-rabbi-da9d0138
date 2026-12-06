@@ -206,6 +206,7 @@ export interface EnglishExamMetrics {
 }
 
 export interface EnglishExamResultPayload {
+  selectedAnswers?: (string | null)[];
   candidate: {
     name: string;
     email: string;

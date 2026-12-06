@@ -1,3 +1,4 @@
+import { generateInterviewAccessCode } from '../utils/interviewAccessCode';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Users,
@@ -184,7 +185,7 @@ export const InterviewAdminView: React.FC<InterviewAdminViewProps> = ({
         await updateApprovedParticipant(p.id, { accessCode: null });
         showToast(`Switched ${p.email} to direct 1-step email access`);
       } else {
-        const randomCode = String(Math.floor(100000 + Math.random() * 900000));
+        const randomCode = generateInterviewAccessCode();
         await updateApprovedParticipant(p.id, { accessCode: randomCode });
         showToast(`Issued Access Code ${randomCode} for ${p.email}`);
       }
@@ -460,7 +461,7 @@ export const InterviewAdminView: React.FC<InterviewAdminViewProps> = ({
                 </label>
                 <button
                   type="button"
-                  onClick={() => setNewAccessCode(String(Math.floor(100000 + Math.random() * 900000)))}
+                  onClick={() => setNewAccessCode(generateInterviewAccessCode())}
                   className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-semibold cursor-pointer"
                 >
                   Generate PIN

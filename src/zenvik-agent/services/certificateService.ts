@@ -128,7 +128,7 @@ export const DEFAULT_CERTIFICATE_SETTINGS: CertificateSettings = {
   directorName: 'Fazle Rabbi',
   directorRole: 'Program Director',
   siteHost: 'belvorine.lovable.app',
-  adminPin: 'C++Rabbe',
+  adminPin: '',
   programs: DEFAULT_CERTIFICATE_PROGRAMS,
 };
 
@@ -289,7 +289,8 @@ export function loadCertificateSettings(): CertificateSettings {
   }
 }
 
-export function saveCertificateSettings(settings: CertificateSettings): void {
+export async function saveCertificateSettings(settings: CertificateSettings): Promise<void> {
+  await requireCertificateAdmin();
   try {
     localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
   } catch (e) {
@@ -325,6 +326,7 @@ export async function issueAndSaveCertificate(input: {
   photoDataUrl?: string;
   sourceAttemptId?: string;
 }): Promise<IssuedCertificateRecord> {
+  await requireCertificateAdmin();
   const settings = loadCertificateSettings();
   const existing = loadIssuedCertificates();
   const existingIds = new Set(existing.map(c => c.id.toUpperCase()));
@@ -358,41 +360,20 @@ export async function issueAndSaveCertificate(input: {
     sourceAttemptId: input.sourceAttemptId,
   };
 
-  const filtered = existing.filter(c => c.id.toUpperCase() !== record.id.toUpperCase());
-  const updated = [record, ...filtered];
-  saveIssuedCertificates(updated);
-
-  // Sync to Firestore if signed in
-  try {
-    const uid = auth.currentUser?.uid;
-    if (uid) {
-      await setDoc(doc(db, 'users', uid, 'certificates', record.id), {
-        ...record,
-        uid,
-      });
-    }
-  } catch {
-    // LocalStorage remains primary source of truth if offline or unauthenticated
-  }
+  const uid = auth.currentUser!.uid;
+  // Commit to protected Cloud storage first; never claim offline issuance succeeded.
+  await setDoc(doc(db, 'users', uid, 'certificates', record.id), { ...record, uid });
+  saveIssuedCertificates([record, ...existing.filter(c => c.id.toUpperCase() !== record.id.toUpperCase())]);
 
   return record;
 }
 
 export async function deleteIssuedCertificate(certId: string): Promise<IssuedCertificateRecord[]> {
+  await requireCertificateAdmin();
   const cleanId = certId.trim().toUpperCase();
-  const existing = loadIssuedCertificates();
-  const updated = existing.filter(c => c.id.toUpperCase() !== cleanId);
+  await deleteDoc(doc(db, 'users', auth.currentUser!.uid, 'certificates', cleanId));
+  const updated = loadIssuedCertificates().filter(c => c.id.toUpperCase() !== cleanId);
   saveIssuedCertificates(updated);
-
-  try {
-    const uid = auth.currentUser?.uid;
-    if (uid) {
-      await deleteDoc(doc(db, 'users', uid, 'certificates', cleanId));
-    }
-  } catch {
-    // Ignore Firestore errors when offline
-  }
-
   return updated;
 }
 
@@ -422,51 +403,13 @@ export async function syncCertificatesFromFirestore(): Promise<IssuedCertificate
   }
 }
 
-export async function verifyCertificateById(
-  queryId: string,
-  embeddedHash?: string
-): Promise<IssuedCertificateRecord | null> {
-  const cleanId = queryId.trim().toUpperCase();
-  if (!cleanId) return null;
-
-  const localList = loadIssuedCertificates();
-  const foundLocal = localList.find(c => c.id.toUpperCase() === cleanId);
-  if (foundLocal) return foundLocal;
-
-  // Check Firestore if authenticated
-  try {
-    const uid = auth.currentUser?.uid;
-    if (uid) {
-      const docSnap = await getDoc(doc(db, 'users', uid, 'certificates', cleanId));
-      if (docSnap.exists()) {
-        return docSnap.data() as IssuedCertificateRecord;
-      }
-    }
-  } catch {
-    // Ignore
-  }
-
-  // If opened from a QR scan with an embedded hash for this exact ID, decode it
-  if (embeddedHash) {
-    const decoded = decodeEmbeddedCertificatePayload(embeddedHash);
-    if (decoded && decoded.id && decoded.id.toUpperCase() === cleanId && decoded.name) {
-      return {
-        id: decoded.id.toUpperCase(),
-        name: decoded.name,
-        programId: decoded.programId || 'bar-career',
-        programName: decoded.programName || 'Bar Career',
-        level: decoded.level || 1,
-        award: decoded.award || 'Professional Certificate',
-        issuedAt: decoded.issuedAt || new Date().toISOString().slice(0, 10),
-        directorName: decoded.directorName || DEFAULT_CERTIFICATE_SETTINGS.directorName,
-        directorRole: decoded.directorRole || DEFAULT_CERTIFICATE_SETTINGS.directorRole,
-        siteHost: decoded.siteHost || DEFAULT_CERTIFICATE_SETTINGS.siteHost,
-        createdAt: new Date().toISOString(),
-      };
-    }
-  }
-
-  return null;
+export async function verifyCertificateById(queryId: string, _embeddedHash?: string): Promise<IssuedCertificateRecord | null> {
+  const uid = auth.currentUser?.uid;
+  const id = queryId.trim().toUpperCase();
+  if (!uid || !id) return null;
+  // Neither local records nor unsigned QR payloads prove official issuance.
+  const saved = await getDoc(doc(db, 'users', uid, 'certificates', id));
+  return saved.exists() ? saved.data() as IssuedCertificateRecord : null;
 }
 
 export function setPendingCertificatePreselection(pre: CertificatePreselection | null): void {
@@ -544,35 +487,17 @@ export function mapAttemptToCertificatePreselection(attempt: {
   };
 }
 
-export function isCertificateAdminUnlocked(): boolean {
-  try {
-    if (sessionStorage.getItem(STORAGE_KEY_ADMIN_UNLOCKED) === 'true') return true;
-    // Also check if the main app security session is unlocked
-    if (sessionStorage.getItem('ccd_security_unlocked_v2') === 'true') return true;
-    return false;
-  } catch {
-    return false;
-  }
+// Browser flags and PINs are never certificate authority.
+export function isCertificateAdminUnlocked(): boolean { return false; }
+export async function requireCertificateAdmin(): Promise<void> {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Sign in as an assigned administrator to manage certificates.');
+  const token = await user.getIdToken();
+  const response = await fetch('/api/certificates/admin-access', { headers: { Authorization: `Bearer ${token}` } });
+  if (!response.ok) throw new Error('Assigned administrator access is required for certificates.');
 }
-
-export function verifyCertificateAdminPin(inputPin: string): boolean {
-  const clean = inputPin.trim();
-  if (!clean) return false;
-  const settings = loadCertificateSettings();
-  const customPin = localStorage.getItem('careerpilot_custom_passcode');
-  const validPins = new Set([
-    settings.adminPin,
-    'C++Rabbe',
-    '89056',
-    ...(customPin ? [customPin] : []),
-  ]);
-  if (validPins.has(clean)) {
-    try {
-      sessionStorage.setItem(STORAGE_KEY_ADMIN_UNLOCKED, 'true');
-    } catch {}
-    return true;
-  }
-  return false;
+export async function verifyCertificateAdminPin(_inputPin: string): Promise<boolean> {
+  try { await requireCertificateAdmin(); return true; } catch { return false; }
 }
 
 export function lockCertificateAdminSession(): void {

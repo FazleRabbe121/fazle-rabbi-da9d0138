@@ -1,3 +1,4 @@
+import { requireCloudLogin } from './src/zenvik-agent/server/verifiedCloudCaller.server.js';
 import express, { Request, Response } from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -73,8 +74,13 @@ const getAIClient = () => {
   });
 };
 
+app.get('/api/certificates/admin-access', requireCloudLogin, (_req, res) => {
+  if (res.locals['cloudCaller']?.isAdmin !== true) return res.status(403).json({ error: 'Assigned administrator access required.' });
+  return res.json({ authorized: true });
+});
+
 // AI Assistant Chat Route
-app.post('/api/ai/chat', async (req: Request, res: Response) => {
+app.post('/api/ai/chat', requireCloudLogin, async (req: Request, res: Response) => {
   try {
     const { messages, context } = req.body;
     if (!messages || !Array.isArray(messages)) {
@@ -1364,7 +1370,7 @@ export function createApplicationMessage(params: {
 }
 
 // AI Employer Reply Classifier Route using Gemini API
-app.post('/api/ai/classify-reply', async (req: Request, res: Response) => {
+app.post('/api/ai/classify-reply', requireCloudLogin, async (req: Request, res: Response) => {
   try {
     const {
       subject = '',
@@ -2247,7 +2253,7 @@ Confirm no invented or hallucinated companies.`;
 });
 
 // All-in-One 3-AI Pipeline: Search -> Verify (OpenAI + Grok) -> Prepare Tailored Applications
-app.post('/api/ai/jobs/pipeline', async (req: Request, res: Response) => {
+app.post('/api/ai/jobs/pipeline', requireCloudLogin, async (req: Request, res: Response) => {
   try {
     const {
       market = 'cyprus',

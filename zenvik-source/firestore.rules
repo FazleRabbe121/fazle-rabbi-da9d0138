@@ -51,8 +51,10 @@ service cloud.firestore {
       allow read, write: if isOwner(userId) && isValidId(userId);
 
       // All subcollections (workspace, cvLibrary, cvDocuments, savedJobs, applications, gmailQueue, settings, relapses, finance, familyMoney, recipes, reports, interviewAttempts)
-      match /{allSubcollections=**} {
-        allow read, write: if isOwner(userId) && isValidId(userId);
+      match /{subcollection}/{document=**} {
+        allow read: if isOwner(userId) && isValidId(userId);
+        allow write: if isOwner(userId) && isValidId(userId)
+          && (subcollection != 'certificates' || request.auth.token.admin == true);
       }
     }
   }

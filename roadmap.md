@@ -29,3 +29,10 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 - [x] Correct page metadata, crawler files, structured data and image accessibility
 - [x] Remove public CV download and private navigation links
 - [x] Correct experience wording and verify private access/contact/navigation
+
+## Selected security fixes
+- [x] Replace forged administrator tokens and header PIN authorization
+- [x] Require sign-in for the three selected paid AI handlers
+- [x] Disable self-assigned administrators and protect official certificates
+- [x] Use cryptographic interview PINs and server-computed exam scores
+- [x] Verify selected fixes and update only their finding statuses

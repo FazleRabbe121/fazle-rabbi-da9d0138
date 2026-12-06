@@ -1,3 +1,5 @@
+import { gradeEnglishAnswers } from './englishExamGrade.js';
+import { verifiedCloudCaller } from './verifiedCloudCaller.server.js';
 import express, { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import fs from 'fs';
@@ -475,36 +477,6 @@ function sanitizeParticipantForClient(p: ApprovedParticipant, isAdminView = fals
   return copy;
 }
 
-function decodeFirebaseIdTokenPayload(idToken: string): {
-  uid: string;
-  email: string;
-  name: string;
-  emailVerified: boolean;
-  exp?: number;
-} | null {
-  try {
-    const parts = idToken.split('.');
-    if (parts.length !== 3) return null;
-    const payloadJson = Buffer.from(parts[1], 'base64url').toString('utf-8');
-    const payload = JSON.parse(payloadJson);
-    const email = String(payload.email || '').trim().toLowerCase();
-    const uid = String(payload.user_id || payload.sub || '').trim();
-    if (!email || !uid) return null;
-    if (payload.exp && Date.now() / 1000 > payload.exp + 300) {
-      return null; // Expired token
-    }
-    return {
-      uid,
-      email,
-      name: String(payload.name || email.split('@')[0]),
-      emailVerified: Boolean(payload.email_verified),
-      exp: payload.exp,
-    };
-  } catch {
-    return null;
-  }
-}
-
 async function resolveCallerFromRequest(req: Request): Promise<VerifiedCaller | null> {
   // 1. Check Participant Session Token (HttpOnly Cookie or x-interview-session header)
   // Note: If the request has a participant session token, validate it strictly against live allowlist & sessionVersion first
@@ -554,57 +526,8 @@ async function resolveCallerFromRequest(req: Request): Promise<VerifiedCaller | 
     };
   }
 
-  // 2. Check if Authorized Master Admin unlocked via Master Passcode + Admin Header on same origin
-  const adminPasscodeHeader = String(req.headers['x-admin-passcode'] || '').trim();
-  const adminEmailHeader = String(req.headers['x-admin-email'] || '').trim().toLowerCase();
-  if (adminPasscodeHeader === '89056' && isAuthorizedAdminEmail(adminEmailHeader)) {
-    return {
-      uid: 'admin-master-89056',
-      email: adminEmailHeader || AUTHORIZED_ADMIN_EMAIL,
-      name: 'Fazle Rabbi (Admin)',
-      emailVerified: true,
-      isAdmin: true,
-    };
-  }
-
-  // 3. Check Firebase JWT ID Token / Google OAuth2 token (for Admin or signed-in owner)
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-
-  if (token) {
-    const decoded = decodeFirebaseIdTokenPayload(token);
-    if (decoded && decoded.email && decoded.emailVerified) {
-      return {
-        uid: decoded.uid,
-        email: decoded.email,
-        name: decoded.name,
-        emailVerified: decoded.emailVerified,
-        isAdmin: isAuthorizedAdminEmail(decoded.email),
-      };
-    }
-
-    try {
-      const resp = await fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(token)}`);
-      if (resp.ok) {
-        const info: any = await resp.json();
-        const email = String(info.email || '').trim().toLowerCase();
-        const emailVerified = info.email_verified === 'true' || info.email_verified === true;
-        if (email && emailVerified) {
-          return {
-            uid: String(info.sub || email),
-            email,
-            name: email.split('@')[0],
-            emailVerified: true,
-            isAdmin: isAuthorizedAdminEmail(email),
-          };
-        }
-      }
-    } catch {
-      // ignore network error on tokeninfo
-    }
-  }
-
-  return null;
+  // Header PINs, decoded claims and OAuth profile emails never establish authority.
+  return verifiedCloudCaller(req.headers.authorization);
 }
 
 export function evaluateParticipantAccess(email: string): {
@@ -1769,6 +1692,9 @@ interviewCenterRouter.post('/english-exam/submit', requireApprovedParticipant, a
         : req.body.result
       : req.body;
 
+    let graded: ReturnType<typeof gradeEnglishAnswers>;
+    try { graded = gradeEnglishAnswers(rawPayload?.selectedAnswers); }
+    catch { return res.status(400).json({ error: 'Submit one valid answer or null for each exam question.' }); }
     const examResult: EnglishExamResultPayload = {
       candidate: {
         name: String(rawPayload?.candidate?.name || participant.displayName || caller.name),
@@ -1778,23 +1704,18 @@ interviewCenterRouter.post('/english-exam/submit', requireApprovedParticipant, a
       submittedAt: rawPayload?.submittedAt || new Date().toISOString(),
       timedOut: Boolean(rawPayload?.timedOut),
       durationSec: Number(rawPayload?.durationSec) || 600,
-      objective: {
-        level: rawPayload?.objective?.level || 'A1',
-        score: Number(rawPayload?.objective?.score) || 0,
-        total: Number(rawPayload?.objective?.total) || 30,
-        byLevel: rawPayload?.objective?.byLevel || {},
-        bySkill: rawPayload?.objective?.bySkill || {},
-      },
+      selectedAnswers: rawPayload.selectedAnswers,
+      objective: graded.objective,
       speaking: Array.isArray(rawPayload?.speaking) ? rawPayload.speaking : [],
       writing: {
         prompt:
           rawPayload?.writing?.prompt ||
           'Write 100 to 150 words: Describe your job and your goals for the next five years.',
         text: String(rawPayload?.writing?.text || ''),
-        words: Number(rawPayload?.writing?.words) || 0,
+        words: (String(rawPayload?.writing?.text || '').trim().match(/\S+/g) || []).length,
         metrics: rawPayload?.writing?.metrics || { words: 0, band: 'No data' },
       },
-      incorrectAnswers: Array.isArray(rawPayload?.incorrectAnswers) ? rawPayload.incorrectAnswers : [],
+      incorrectAnswers: graded.incorrectAnswers,
       examinerReview: 'pending',
     };
 

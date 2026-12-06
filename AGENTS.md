@@ -50,3 +50,6 @@ use the editor.
 
 - Each content route owns its self-referencing canonical and social URL tags; root metadata never defines a canonical — avoids duplicate or misattributed page URLs.
 - Contact enquiry submission maps the visible event-booking label to the existing stored enum spelling — preserves saved messages and schema compatibility.
+- ZENVIK administrator authority comes only from issuer-verified Cloud tokens and protected user_roles; legacy header PINs and email claims never grant privileges.
+- Official certificate writes require an assigned admin at the API and database boundary; local records and unsigned QR payloads never establish issuance.
+- English exam results are graded server-side from selected answers against the shared canonical question bank; client aggregate scores are ignored.

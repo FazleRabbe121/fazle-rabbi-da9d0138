@@ -43,6 +43,7 @@ async function chatRoutes(ctx:Context,path:string,method:string,body:Record<stri
  throw missing('Personal AI tool integration');
 }
 async function dispatch(ctx:Context,path:string,method:string,body:Record<string,unknown>,url:URL):Promise<Response>{
+ if(path==='/api/certificates/admin-access'){await requireAdmin(ctx);return json({authorized:true});}
  if(path.includes('/admin/')){await requireAdmin(ctx);throw missing('Administrator workflow');}
  if(path==='/api/health'||path==='/healthz'){const {error}=await ctx.client.from('zen_workspace_documents').select('id').limit(1);if(error)throw error;return json({ok:true,success:true,backend:'Lovable Cloud',database:'connected',authentication:'verified',providers:providers(),gmailConfigured:false,pythonProcessSupported:false});}
  if(path==='/api/ai/providers/status')return json(providers());

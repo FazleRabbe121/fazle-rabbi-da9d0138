@@ -35,6 +35,7 @@ import {
   saveCertificateSettings,
   loadIssuedCertificates,
   issueAndSaveCertificate,
+  requireCertificateAdmin,
   deleteIssuedCertificate,
   syncCertificatesFromFirestore,
   verifyCertificateById,
@@ -64,6 +65,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
   const [settings, setSettings] = useState<CertificateSettings>(() => loadCertificateSettings());
   const [history, setHistory] = useState<IssuedCertificateRecord[]>(() => loadIssuedCertificates());
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => isCertificateAdminUnlocked());
+  useEffect(() => { requireCertificateAdmin().then(() => setIsUnlocked(true)).catch(() => setIsUnlocked(false)); }, []);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState<string | null>(null);
 
@@ -176,7 +178,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
       }).then(rec => {
         setCurrentCert(rec);
         setHistory(loadIssuedCertificates());
-      });
+      }).catch(() => showToast("Assigned administrator access required."));
       return;
     }
 
@@ -280,6 +282,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
 
   // Generate a new unique Certificate (new ID BLV-XXXXXXXX-2026 + QR code + save to history)
   const handleGenerateCertificate = async (e?: React.FormEvent) => {
+    try { await requireCertificateAdmin(); } catch { showToast("Assigned administrator access required."); return; }
     if (e) e.preventDefault();
     const cleanName = candidateName.trim();
     if (!cleanName) {
@@ -361,6 +364,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
 
   // Download A4 Landscape PDF (297mm x 210mm, exact colors kept)
   const handleDownloadPdf = async () => {
+    try { await requireCertificateAdmin(); } catch { showToast("Assigned administrator access required."); return; }
     let targetCert = currentCert;
     if (!targetCert || !history.some(h => h.id === targetCert?.id)) {
       targetCert = await issueAndSaveCertificate({
@@ -405,6 +409,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
 
   // Download High-Res PNG
   const handleDownloadPng = async () => {
+    try { await requireCertificateAdmin(); } catch { showToast("Assigned administrator access required."); return; }
     let targetCert = currentCert;
     if (!targetCert || !history.some(h => h.id === targetCert?.id)) {
       targetCert = await issueAndSaveCertificate({
@@ -478,21 +483,21 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
     }
   };
 
-  const handleUnlockAdmin = (e: React.FormEvent) => {
+  const handleUnlockAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (verifyCertificateAdminPin(pinInput)) {
+    if (await verifyCertificateAdminPin(pinInput)) {
       setIsUnlocked(true);
       setPinInput('');
       setPinError(null);
       showToast('Admin Certificate Generator unlocked.');
     } else {
-      setPinError('Invalid Admin PIN / Passcode. Please enter your admin PIN to create or manage certificates.');
+      setPinError('Your signed-in account does not have an assigned administrator role.');
     }
   };
 
-  const handleSaveSettings = (e: React.FormEvent) => {
+  const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
-    saveCertificateSettings(settingsDraft);
+    try { await saveCertificateSettings(settingsDraft); } catch { showToast("Assigned administrator access required."); return; }
     setSettings(settingsDraft);
     if (currentCert) {
       const prog =
@@ -857,7 +862,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
               Admin Authorization Required
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Only the owner / administrator can create, edit, or delete Belvoriné Mixology certificates. Enter your Admin PIN / Passcode to unlock.
+              Only an account with an assigned administrator role can create, edit, or delete certificates. Browser passcodes do not grant this permission.
             </p>
           </div>
 
@@ -870,17 +875,16 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
           <form onSubmit={handleUnlockAdmin} className="space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                Admin PIN / Passcode
+                Administrator access check
               </label>
               <input
                 type="password"
-                required
                 value={pinInput}
                 onChange={e => {
                   setPinInput(e.target.value);
                   if (pinError) setPinError(null);
                 }}
-                placeholder="Enter Admin PIN..."
+                placeholder="Optional note (not a credential)"
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#090c14] border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#c8102e]"
               />
             </div>
@@ -890,7 +894,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
               className="w-full py-3 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer"
             >
               <Unlock className="w-4 h-4" />
-              <span>Unlock Certificate Generator</span>
+              <span>Check Administrator Access</span>
             </button>
           </form>
 
@@ -1130,7 +1134,7 @@ export const CertificateGeneratorView: React.FC<CertificateGeneratorViewProps> =
 
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={async () => { try { await requireCertificateAdmin(); window.print(); } catch { showToast('Assigned administrator access required.'); } }}
                 className="w-full py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
