@@ -47,3 +47,6 @@ use the editor.
 - Canonical OAuth return paths preserve consent IDs through the passcode, login and signup flow; browser recipe tools mount only inside the signed-in dashboard and use shared visible-record actions with fail-open telemetry.
 - Preserve uploaded ZENVIK source under `zenvik-source/`; run its isolated frontend under `src/zenvik-agent/imported/` through Cloud auth/document adapters to retain UI contracts without shipping Express, Python or provider credentials.
 - Scope ZENVIK device storage to the verified Cloud account; leave legacy unscoped data untouched for explicit owner-verified import, preventing shared-device data leaks.
+
+- Each content route owns its self-referencing canonical and social URL tags; root metadata never defines a canonical — avoids duplicate or misattributed page URLs.
+- Contact enquiry submission maps the visible event-booking label to the existing stored enum spelling — preserves saved messages and schema compatibility.

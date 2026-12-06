@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowLeft, Download, Loader2, ServerOff, X } from "lucide-react";
@@ -35,20 +36,20 @@ export const Route = createFileRoute("/zenvik-agent")({
       { property: "og:description", content: "Private ZENVIK-AGENT workspace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: site.siteUrl + "/zenvik-agent" },
+      { name: "twitter:url", content: site.siteUrl + "/zenvik-agent" },
+      { name: "twitter:title", content: 'ZENVIK-AGENT — Fazle Rabbi' },
+      { name: "twitter:description", content: 'Private ZENVIK-AGENT workspace.' },
       { name: "robots", content: "noindex, nofollow" },
     ],
+    links: [{ rel: "canonical", href: site.siteUrl + "/zenvik-agent" }],
   }),
-  // Same gate as the recipe book: 4-digit passcode first, then sign-in.
+  // Require an account before showing the existing passcode gate.
   beforeLoad: async () => {
-    if (!isUnlocked()) {
-      setReturnTo("/zenvik-agent");
-      throw redirect({ to: "/unlock" });
-    }
+    setReturnTo("/zenvik-agent");
     const { data } = await supabase.auth.getUser();
-    if (!data.user) {
-      setReturnTo("/zenvik-agent");
-      throw redirect({ to: "/login" });
-    }
+    if (!data.user) throw redirect({ to: "/login" });
+    if (!isUnlocked()) throw redirect({ to: "/unlock" });
   },
   component: ZenvikAgentPage,
 });

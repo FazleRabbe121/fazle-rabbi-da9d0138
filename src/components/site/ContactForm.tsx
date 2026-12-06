@@ -20,6 +20,8 @@ export const contactSchema = z.object({
   guest_count: z.union([z.literal(""), z.coerce.number().int("Whole number").min(1, "At least 1").max(100000)]).optional(),
 });
 export const BOOK_EVENT = "fr:book-event";
+// Preserve the existing database value while keeping the owner's visible label.
+export const storedEnquiryType = (type: typeof ENQUIRY_TYPES[number]) => type === "Event booking" ? "Event Booking" : type;
 
 const COOLDOWN_KEY = "fr_contact_last";
 
@@ -46,7 +48,7 @@ export function ContactForm() {
     }
     setErrors({}); setServerError(""); setStatus("sending");
     const v = parsed.data;
-    const { error } = await supabase.from("contact_messages").insert({ ...v, phone: v.phone || null, organisation: v.organisation || null,
+    const { error } = await supabase.from("contact_messages").insert({ ...v, enquiry_type: storedEnquiryType(v.enquiry_type), phone: v.phone || null, organisation: v.organisation || null,
       event_date: isEvent && v.event_date ? v.event_date : null, event_venue: isEvent && v.event_venue ? v.event_venue : null, guest_count: isEvent && typeof v.guest_count === "number" ? v.guest_count : null });
     if (error) {
       setStatus("error");

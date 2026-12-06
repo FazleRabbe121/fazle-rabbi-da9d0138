@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { BookLock, Loader2 } from "lucide-react";
@@ -18,8 +19,13 @@ export const Route = createFileRoute("/unlock")({
       { property: "og:description", content: "Passcode-protected cocktail recipe book." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: site.siteUrl + "/unlock" },
+      { name: "twitter:url", content: site.siteUrl + "/unlock" },
+      { name: "twitter:title", content: 'Private Recipe Book — Fazle Rabbi' },
+      { name: "twitter:description", content: "Enter the passcode to open Fazle Rabbi's private recipe book." },
       { name: "robots", content: "noindex, nofollow" },
     ],
+    links: [{ rel: "canonical", href: site.siteUrl + "/unlock" }],
   }),
   component: UnlockPage,
 });
@@ -31,6 +37,8 @@ function UnlockPage() {
   const [digits, setDigits] = useState(["", "", "", ""]);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [title, setTitle] = useState("Private Recipe Book");
+  useEffect(() => { setTitle(getReturnTo() === "/zenvik-agent" ? "Private Area" : "Private Recipe Book"); }, []);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   useEffect(() => { if (isUnlocked()) { if (next) window.location.replace(publicAsset(next.slice(1))); else navigate({ to: getReturnTo(), replace: true }); } else refs.current[0]?.focus(); }, [navigate, next]);
 
@@ -49,7 +57,7 @@ function UnlockPage() {
   }
 
   return (
-    <AuthShell title={getReturnTo() === "/zenvik-agent" ? "Private Area" : "Private Recipe Book"}>
+    <AuthShell title={title}>
       <BookLock className="mb-4 h-8 w-8 text-primary" aria-hidden />
       <form onSubmit={(e) => { e.preventDefault(); void submit(digits.join("")); }} className="space-y-6">
         <fieldset>

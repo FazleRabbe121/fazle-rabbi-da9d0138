@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /dashboard
+Disallow: /zenvik-agent
 Disallow: /login
 Disallow: /reset-password
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://fazle-rabbi.lovable.app/sitemap.xml

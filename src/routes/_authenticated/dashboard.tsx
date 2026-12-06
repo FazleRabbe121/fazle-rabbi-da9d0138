@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { isUnlocked } from "@/lib/passcode";
 import { setReturnTo } from "@/lib/return-to";
@@ -31,8 +32,13 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { property: "og:description", content: "Private cocktail recipe management dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: site.siteUrl + "/dashboard" },
+      { name: "twitter:url", content: site.siteUrl + "/dashboard" },
+      { name: "twitter:title", content: 'Recipe Dashboard — Fazle Rabbi' },
+      { name: "twitter:description", content: 'Private cocktail recipe management dashboard.' },
       { name: "robots", content: "noindex, nofollow" },
     ],
+    links: [{ rel: "canonical", href: site.siteUrl + "/dashboard" }],
   }),
   beforeLoad: () => { setReturnTo("/dashboard"); if (!isUnlocked()) throw redirect({ to: "/unlock" }); },
   component: DashboardPage,

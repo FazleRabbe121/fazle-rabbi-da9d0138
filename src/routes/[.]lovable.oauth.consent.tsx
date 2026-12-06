@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,8 +13,12 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     { name: "description", content: "Review and approve an assistant's read-only access to your private Recipe Book." },
     { property: "og:title", content: "Connect an Assistant — Fazle Rabbi" },
     { property: "og:description", content: "Secure account authorization for Fazle Rabbi's Recipe Book." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex, nofollow" },
-  ] }),
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { property: "og:url", content: site.siteUrl + "/.lovable/oauth/consent" },
+      { name: "twitter:url", content: site.siteUrl + "/.lovable/oauth/consent" },
+      { name: "twitter:title", content: 'Connect an Assistant — Fazle Rabbi' },
+      { name: "twitter:description", content: "Review and approve an assistant's read-only access to your private Recipe Book." },
+      { name: "robots", content: "noindex, nofollow" },
+  ], links: [{ rel: "canonical", href: site.siteUrl + "/.lovable/oauth/consent" }] }),
   beforeLoad: async ({ search, location }) => {
     if (!search.authorization_id) throw new Error("This connection request is missing its authorization ID. Restart the connection in your assistant.");
     const { data, error } = await supabase.auth.getSession();

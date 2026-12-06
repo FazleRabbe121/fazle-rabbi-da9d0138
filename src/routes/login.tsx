@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
@@ -9,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Monogram } from "@/components/site/Monogram";
 import { publicAsset } from "@/lib/media";
-import { isUnlocked } from "@/lib/passcode";
 import { getReturnTo } from "@/lib/return-to";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 
@@ -23,8 +23,13 @@ export const Route = createFileRoute("/login")({
       { property: "og:description", content: "Sign in to your private cocktail recipe book." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: site.siteUrl + "/login" },
+      { name: "twitter:url", content: site.siteUrl + "/login" },
+      { name: "twitter:title", content: 'Recipe Book Sign In — Fazle Rabbi' },
+      { name: "twitter:description", content: 'Sign in or create an account for the private cocktail recipe book.' },
       { name: "robots", content: "noindex, nofollow" },
     ],
+    links: [{ rel: "canonical", href: site.siteUrl + "/login" }],
   }),
   component: LoginPage,
 });
@@ -54,7 +59,6 @@ function LoginPage() {
   const [sent, setSent] = useState("");
 
   useEffect(() => {
-    if (!isUnlocked()) { navigate({ to: "/unlock", search: { next: next ? `/login?next=${encodeURIComponent(next)}` : "" }, replace: true }); return; }
     supabase.auth.getUser().then(({ data }) => { if (data.user) window.location.replace(publicAsset((next || getReturnTo()).slice(1))); });
   }, [navigate, next]);
 

@@ -14,8 +14,8 @@ import { Monogram } from "@/components/site/Monogram";
 import { Button } from "@/components/ui/button";
 import { useReveal } from "@/hooks/use-reveal";
 
-const TITLE = "Fazle Rabbi — Professional Bartender, Barista & Mixologist";
-const DESC = "Fazle Rabbi — Bartender, Barista and Mixologist based in Limassol Marina, Cyprus. 5+ years across bars, beach resorts and five-star hotels in Cyprus and Bangladesh: classic and signature cocktails, specialty coffee and latte art. Available for events and private bookings across Cyprus.";
+const TITLE = site.seo.title;
+const DESC = site.seo.description;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,6 +25,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "profile" },
+      { property: "og:url", content: site.siteUrl + "/" },
+      { name: "twitter:url", content: site.siteUrl + "/" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
@@ -33,8 +35,9 @@ export const Route = createFileRoute("/")({
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: "Bartender, Barista and Mixologist",
-        description: DESC, url: site.siteUrl, email: `mailto:${site.contact.email}`, telephone: site.contact.phone, sameAs: [site.contact.linkedin],
+        "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: "Bartender / Barista / Mixologist",
+        workLocation: { "@type": "Place", name: "Limassol, Cyprus", address: { "@type": "PostalAddress", addressLocality: "Limassol", addressCountry: "Cyprus" } },
+        description: DESC, url: site.siteUrl + "/", email: `mailto:${site.contact.email}`, telephone: site.contact.phone, sameAs: [site.contact.linkedin],
         address: { "@type": "PostalAddress", addressLocality: "Limassol Marina", addressCountry: "CY" },
         knowsLanguage: site.languages.map((l) => l.name),
         alumniOf: { "@type": "EducationalOrganization", name: "Shariatpur Govt. College" },
@@ -137,7 +140,7 @@ function Experience() {
                   <ul className="flex shrink-0 items-center gap-2">
                     {e.logos.map((l) => (
                       <li key={l}>
-                        <BrandLogo src={l} alt="" size="timeline" />
+                        <BrandLogo src={l} alt={`${e.venue} logo`} size="timeline" />
                       </li>
                     ))}
                   </ul>
@@ -199,7 +202,7 @@ function Signature() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {site.signatureCocktails.map((c) => (
           <article key={c.name} className="reveal group relative overflow-hidden">
-            <img src={c.image} alt={`${c.name} cocktail`} width={1024} height={1280} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+            <img src={c.image} alt={site.cocktailGallery.find((g) => g.src === c.image)?.alt ?? c.name} width={1024} height={1280} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6">
               <p className="eyebrow">{c.spirit}</p>

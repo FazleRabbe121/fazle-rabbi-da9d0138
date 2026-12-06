@@ -24,3 +24,8 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 - [x] Phase 6: implement and verify basic Lovable AI chat; Grok/Ollama and advanced tool workflows remain unavailable
 - [ ] Phase 7: full cutover/reconciliation and fallback window — blocked on exports and remaining integration acceptance
 - [ ] Android APK/deep-link and standalone client acceptance — requires testable Android package and hosted API verification
+
+## Public portfolio corrections
+- [x] Correct page metadata, crawler files, structured data and image accessibility
+- [x] Remove public CV download and private navigation links
+- [x] Correct experience wording and verify private access/contact/navigation

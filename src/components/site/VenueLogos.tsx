@@ -25,13 +25,13 @@ export function VenueLogos() {
   return (
     <section aria-label="Where I have worked and trained" className="border-y border-border bg-background py-8 sm:py-10">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <h3 className="eyebrow text-center">Where I have worked</h3>
+        <h2 className="eyebrow text-center">Where I have worked</h2>
         <span aria-hidden="true" className="gold-rule mx-auto mt-3 block w-full max-w-xs" />
         <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-3 lg:grid-cols-6">
           {site.venues.map((v) => <Tile key={v.name} item={v} />)}
         </ul>
 
-        <h3 className="eyebrow mt-6 text-center">Trained with</h3>
+        <h2 className="eyebrow mt-6 text-center">Trained with</h2>
         <span aria-hidden="true" className="gold-rule mx-auto mt-3 block w-full max-w-xs" />
         <ul className="mt-4 flex flex-wrap items-start justify-center gap-x-6 gap-y-3">
           {site.trainedWith.map((t) => (

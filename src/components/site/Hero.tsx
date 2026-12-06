@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { ChevronDown, Download } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
-import { HERO_VIDEO_SRC, CV_URL } from "@/lib/media";
+import { HERO_VIDEO_SRC } from "@/lib/media";
 
 export function Hero() {
   const [videoFailed, setVideoFailed] = useState(false);
   return (
     <section id="top" aria-label="Introduction" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
-      <img src={site.images.heroPoster} alt="" aria-hidden="true" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 h-full w-full animate-slow-zoom object-cover" />
+      <img src={site.images.heroPoster} alt="Bartender pouring a stirred cocktail into a crystal coupe" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 h-full w-full animate-slow-zoom object-cover" />
       {!videoFailed && (
         <video className="absolute inset-0 h-full w-full object-cover" src={HERO_VIDEO_SRC} poster={site.images.heroPoster}
           autoPlay muted loop playsInline preload="metadata" aria-hidden="true" onError={() => setVideoFailed(true)} />
@@ -34,7 +34,6 @@ export function Hero() {
           <Button asChild variant="gold" size="lg"><a href="#experience">Explore My Portfolio</a></Button>
           <Button asChild variant="goldOutline" size="lg"><a href="#signature">Discover My Cocktails</a></Button>
           <Button asChild variant="goldOutline" size="lg"><a href="#contact">Contact Me</a></Button>
-          <Button asChild variant="ghostGold" size="lg"><a href={CV_URL} download><Download className="h-4 w-4" />Download CV</a></Button>
         </div>
       </div>
       <a href="#about" aria-label="Scroll to About" className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-primary motion-safe:animate-bounce"><ChevronDown /></a>

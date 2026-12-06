@@ -15,19 +15,23 @@ export const site = {
   name: "Fazle Rabbi",
   title: "Professional Bartender | Barista | Mixologist",
   tagline: "Crafting Exceptional Experiences, One Drink at a Time.",
-  siteUrl: "https://example.com", // Set to your live domain (used for SEO canonical link)
+  siteUrl: "https://fazle-rabbi.lovable.app",
   location: "Limassol Marina, Cyprus",
+  seo: {
+    title: "Fazle Rabbi — Professional Bartender, Barista & Mixologist",
+    description: "Fazle Rabbi — Bartender, Barista and Mixologist in Limassol, Cyprus. 7+ years in hospitality across Cyprus and Bangladesh. Available for events and private bookings in Cyprus.",
+  },
   images: { heroPoster, portrait: portraitAsset.url },
 
   about: {
     heading: "Hospitality is a craft. Every guest, a story.",
     paragraphs: [
-      "Customer-focused Bartender and Barista with over five years of hospitality experience across bars, restaurants, beach resorts and five-star hotels in Cyprus and Bangladesh.",
+      "Customer-focused Bartender and Barista with over seven years of hospitality experience across bars, restaurants, beach resorts and hotels in Cyprus and Bangladesh.",
       "Skilled in classic and signature cocktails, specialty coffee, professional latte art, espresso machine operation and calibration, stock control and bar hygiene. Committed to consistent quality, efficient service and memorable guest experiences.",
       "Available for events and private bookings across Cyprus — from private parties and weddings to corporate, hotel, beach and marina events.",
     ],
     stats: [
-      { value: "5+", label: "Years in hospitality" },
+      { value: "7+", label: "Years in hospitality" },
       { value: "6", label: "Venues" },
       { value: "2", label: "Countries" },
       { value: "5", label: "Trainings completed" },
@@ -90,7 +94,7 @@ export const site = {
   mixology: {
     intro: "Classic and signature cocktails prepared to hotel standards across pool, lobby, restaurant, pub and marina bars.",
     items: [
-      { title: "Classic & Signature", text: "Classic and signature cocktails prepared with consistent quality and presentation." },
+      { title: "Classic & Signature", text: "Classic and signature cocktails prepared to hotel standards." },
       { title: "Mocktails & Beverages", text: "Mocktails, wines, beers, draught and spirits served efficiently during busy service." },
       { title: "High-Volume Service", text: "Fast, accurate service through busy beach, restaurant, pub and night shifts." },
       { title: "Bar Operations", text: "Bar setup, stock control, glassware, garnishes, cleanliness and hygiene." },
@@ -108,7 +112,7 @@ export const site = {
   },
 
   signatureCocktails: [
-    { name: "Classic Cocktails", spirit: "Classics", description: "Classic cocktails prepared with consistent quality and presentation.", image: cocktail1 },
+    { name: "Classic Cocktails", spirit: "Classics", description: "Classic cocktails prepared with attention to balance and presentation.", image: cocktail1 },
     { name: "Signature Drinks", spirit: "Signature", description: "Signature cocktails crafted to hotel standards.", image: cocktail2 },
     { name: "Spirits & Wines", spirit: "Bar service", description: "Cocktails, wines, beers and spirits served efficiently during busy service.", image: cocktail3 },
     { name: "Mocktails", spirit: "Zero proof", description: "Mocktails and beverages with attention to quality and presentation.", image: cocktail4 },
@@ -128,9 +132,9 @@ export const site = {
   ],
 
   highlights: [
-    { year: "5+", title: "Years of hospitality experience across Cyprus and Bangladesh" },
-    { year: "2026", title: "Promoted to Senior Bartender in Cyprus — Flamingo Paradise Beach Hotel, then Epsilon Restro Bar, Gazebo Mare" },
-    { year: "5★", title: "Worked in five-star hotel environments including The Westin Dhaka (Marriott) and Sea Pearl Beach Resort and Spa" },
+    { year: "7+", title: "Years of hospitality experience across Cyprus and Bangladesh" },
+    { year: "2026", title: "Senior Bartender in Cyprus — Flamingo Paradise Beach Hotel, then Epsilon Restro Bar, Gazebo Mare" },
+    { year: "Hotels", title: "Worked in hotel and resort environments including The Westin Dhaka (Marriott) and Sea Pearl Beach Resort and Spa" },
     { year: "Pro", title: "Professional training with Monin Bangladesh and Northend Coffee Roasters" },
     { year: "Bars", title: "Experience across pool, lobby, restaurant, pub and marina bar formats" },
   ],

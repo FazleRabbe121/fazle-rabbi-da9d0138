@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -17,8 +18,13 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:description", content: "Choose a new password for the recipe dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: site.siteUrl + "/reset-password" },
+      { name: "twitter:url", content: site.siteUrl + "/reset-password" },
+      { name: "twitter:title", content: 'Set a New Password — Fazle Rabbi' },
+      { name: "twitter:description", content: 'Choose a new password for the recipe dashboard.' },
       { name: "robots", content: "noindex, nofollow" },
     ],
+    links: [{ rel: "canonical", href: site.siteUrl + "/reset-password" }],
   }),
   component: ResetPassword,
 });
