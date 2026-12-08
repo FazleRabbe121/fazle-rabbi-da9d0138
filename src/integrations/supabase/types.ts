@@ -1026,6 +1026,837 @@ export type Database = {
         }
         Relationships: []
       }
+      zenvik_admin_settings: {
+        Row: {
+          active_job_sources: NonNullable<Json>
+          default_provider: string
+          fallback_enabled: boolean
+          gemini_enabled: boolean
+          gemini_model: string
+          grok_enabled: boolean
+          grok_model: string
+          id: boolean
+          last_health_check_at: string | null
+          openai_enabled: boolean
+          openai_model: string
+          rate_limit_per_minute: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active_job_sources?: NonNullable<Json>
+          default_provider?: string
+          fallback_enabled?: boolean
+          gemini_enabled?: boolean
+          gemini_model?: string
+          grok_enabled?: boolean
+          grok_model?: string
+          id?: boolean
+          last_health_check_at?: string | null
+          openai_enabled?: boolean
+          openai_model?: string
+          rate_limit_per_minute?: number
+          updated_at?: string
+        }
+        Update: {
+          active_job_sources?: NonNullable<Json>
+          default_provider?: string
+          fallback_enabled?: boolean
+          gemini_enabled?: boolean
+          gemini_model?: string
+          grok_enabled?: boolean
+          grok_model?: string
+          id?: boolean
+          last_health_check_at?: string | null
+          openai_enabled?: boolean
+          openai_model?: string
+          rate_limit_per_minute?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      zenvik_ai_history: {
+        Row: {
+          created_at: string
+          id: string
+          latency_ms: number
+          model: string
+          operation: string
+          prompt_summary: string
+          provider: string
+          response_summary: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          latency_ms?: number
+          model: string
+          operation: string
+          prompt_summary: string
+          provider: string
+          response_summary: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          latency_ms?: number
+          model?: string
+          operation?: string
+          prompt_summary?: string
+          provider?: string
+          response_summary?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_audit_logs: {
+        Row: {
+          actor_user_id: string | null
+          category: string
+          created_at: string
+          id: string
+          level: string
+          message: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_user_id?: string | null
+          category: string
+          created_at?: string
+          id?: string
+          level: string
+          message: string
+        }
+        Update: {
+          actor_user_id?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          level?: string
+          message?: string
+        }
+        Relationships: []
+      }
+      zenvik_discovered_jobs: {
+        Row: {
+          application_url: string
+          category: string
+          city: string
+          country: string
+          data: NonNullable<Json>
+          description: string
+          discovered_at: string
+          employer: string
+          employment_type: string
+          expires_at: string | null
+          external_id: string
+          id: string
+          location: string
+          recipient_email: string | null
+          source: string
+          sponsorship_status: string
+          title: string
+          verification_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_url?: string
+          category?: string
+          city?: string
+          country?: string
+          data?: NonNullable<Json>
+          description?: string
+          discovered_at?: string
+          employer: string
+          employment_type?: string
+          expires_at?: string | null
+          external_id: string
+          id?: string
+          location?: string
+          recipient_email?: string | null
+          source: string
+          sponsorship_status?: string
+          title: string
+          verification_status?: string
+        }
+        Update: {
+          application_url?: string
+          category?: string
+          city?: string
+          country?: string
+          data?: NonNullable<Json>
+          description?: string
+          discovered_at?: string
+          employer?: string
+          employment_type?: string
+          expires_at?: string | null
+          external_id?: string
+          id?: string
+          location?: string
+          recipient_email?: string | null
+          source?: string
+          sponsorship_status?: string
+          title?: string
+          verification_status?: string
+        }
+        Relationships: []
+      }
+      zenvik_email_history: {
+        Row: {
+          application_id: string | null
+          company: string | null
+          cover_letter_snippet: string
+          created_at: string
+          cv_content_hash: string
+          cv_filename: string
+          cv_id: string
+          dedup_key: string
+          error_reason: string | null
+          gmail_message_id: string | null
+          gmail_thread_id: string | null
+          http_status: number | null
+          id: string
+          position: string | null
+          recipient_email: string
+          retry_count: number
+          sender_gmail: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id?: string | null
+          company?: string | null
+          cover_letter_snippet?: string
+          created_at?: string
+          cv_content_hash: string
+          cv_filename: string
+          cv_id: string
+          dedup_key: string
+          error_reason?: string | null
+          gmail_message_id?: string | null
+          gmail_thread_id?: string | null
+          http_status?: number | null
+          id?: string
+          position?: string | null
+          recipient_email: string
+          retry_count?: number
+          sender_gmail: string
+          status: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          application_id?: string | null
+          company?: string | null
+          cover_letter_snippet?: string
+          created_at?: string
+          cv_content_hash?: string
+          cv_filename?: string
+          cv_id?: string
+          dedup_key?: string
+          error_reason?: string | null
+          gmail_message_id?: string | null
+          gmail_thread_id?: string | null
+          http_status?: number | null
+          id?: string
+          position?: string | null
+          recipient_email?: string
+          retry_count?: number
+          sender_gmail?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_guest_sessions: {
+        Row: {
+          ai_requests_count: number
+          client_fingerprint: string
+          cooldown_until: string | null
+          created_at: string
+          duration_seconds: number
+          email_history: NonNullable<Json>
+          emails_sent_count: number
+          expires_at: string
+          guest_id: string
+          last_active_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_requests_count?: number
+          client_fingerprint: string
+          cooldown_until?: string | null
+          created_at?: string
+          duration_seconds?: number
+          email_history?: NonNullable<Json>
+          emails_sent_count?: number
+          expires_at?: string
+          guest_id: string
+          last_active_at?: string
+          status?: string
+        }
+        Update: {
+          ai_requests_count?: number
+          client_fingerprint?: string
+          cooldown_until?: string | null
+          created_at?: string
+          duration_seconds?: number
+          email_history?: NonNullable<Json>
+          emails_sent_count?: number
+          expires_at?: string
+          guest_id?: string
+          last_active_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      zenvik_interview_sessions: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          kind: string
+          score: number | null
+          started_at: string
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          kind?: string
+          score?: number | null
+          started_at?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          kind?: string
+          score?: number | null
+          started_at?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_job_applications: {
+        Row: {
+          company: string
+          cover_letter: string
+          created_at: string
+          cv_id: string | null
+          cv_title: string
+          error_reason: string | null
+          gmail_message_id: string | null
+          gmail_thread_id: string | null
+          id: string
+          job_id: string | null
+          position: string
+          recipient_email: string
+          sender_gmail: string | null
+          sent_at: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company: string
+          cover_letter: string
+          created_at?: string
+          cv_id?: string | null
+          cv_title?: string
+          error_reason?: string | null
+          gmail_message_id?: string | null
+          gmail_thread_id?: string | null
+          id?: string
+          job_id?: string | null
+          position: string
+          recipient_email: string
+          sender_gmail?: string | null
+          sent_at?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          company?: string
+          cover_letter?: string
+          created_at?: string
+          cv_id?: string | null
+          cv_title?: string
+          error_reason?: string | null
+          gmail_message_id?: string | null
+          gmail_thread_id?: string | null
+          id?: string
+          job_id?: string | null
+          position?: string
+          recipient_email?: string
+          sender_gmail?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_job_preferences: {
+        Row: {
+          employment_types: NonNullable<Json>
+          job_categories: NonNullable<Json>
+          preferred_cities: NonNullable<Json>
+          preferred_countries: NonNullable<Json>
+          relocation_support: boolean
+          sponsorship_required: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          employment_types?: NonNullable<Json>
+          job_categories?: NonNullable<Json>
+          preferred_cities?: NonNullable<Json>
+          preferred_countries?: NonNullable<Json>
+          relocation_support?: boolean
+          sponsorship_required?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          employment_types?: NonNullable<Json>
+          job_categories?: NonNullable<Json>
+          preferred_cities?: NonNullable<Json>
+          preferred_countries?: NonNullable<Json>
+          relocation_support?: boolean
+          sponsorship_required?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_notifications: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          read: boolean
+          title: string
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          read?: boolean
+          title: string
+          type?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          read?: boolean
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_oauth_states: {
+        Row: {
+          app_deep_link: string | null
+          created_at: string
+          expires_at: string
+          platform: string
+          redirect_uri: string
+          requested_scopes: NonNullable<Json>
+          state_hash: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          app_deep_link?: string | null
+          created_at?: string
+          expires_at?: string
+          platform?: string
+          redirect_uri: string
+          requested_scopes?: NonNullable<Json>
+          state_hash: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          app_deep_link?: string | null
+          created_at?: string
+          expires_at?: string
+          platform?: string
+          redirect_uri?: string
+          requested_scopes?: NonNullable<Json>
+          state_hash?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_personal_ai_memory: {
+        Row: {
+          content: string
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          kind: string
+          memory_key: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          kind?: string
+          memory_key: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          kind?: string
+          memory_key?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_recipes: {
+        Row: {
+          category: string | null
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          name: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_saved_jobs: {
+        Row: {
+          application_url: string
+          city: string
+          country: string
+          employer: string
+          id: string
+          job_id: string
+          location: string
+          recipient_email: string | null
+          saved_at: string
+          sponsorship_status: string
+          title: string
+          user_id: string
+          verification_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_url?: string
+          city?: string
+          country: string
+          employer: string
+          id?: string
+          job_id: string
+          location?: string
+          recipient_email?: string | null
+          saved_at?: string
+          sponsorship_status?: string
+          title: string
+          user_id?: string
+          verification_status?: string
+        }
+        Update: {
+          application_url?: string
+          city?: string
+          country?: string
+          employer?: string
+          id?: string
+          job_id?: string
+          location?: string
+          recipient_email?: string | null
+          saved_at?: string
+          sponsorship_status?: string
+          title?: string
+          user_id?: string
+          verification_status?: string
+        }
+        Relationships: []
+      }
+      zenvik_user_cvs: {
+        Row: {
+          content_sha256: string | null
+          created_at: string
+          file_name: string
+          file_size_bytes: number
+          id: string
+          is_default: boolean
+          mime_type: string
+          storage_path: string | null
+          target_role: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_sha256?: string | null
+          created_at?: string
+          file_name: string
+          file_size_bytes?: number
+          id?: string
+          is_default?: boolean
+          mime_type?: string
+          storage_path?: string | null
+          target_role?: string | null
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          content_sha256?: string | null
+          created_at?: string
+          file_name?: string
+          file_size_bytes?: number
+          id?: string
+          is_default?: boolean
+          mime_type?: string
+          storage_path?: string | null
+          target_role?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_user_gemini_configs: {
+        Row: {
+          encrypted_api_key: Json | null
+          key_masked: string | null
+          last_error: string | null
+          last_tested_at: string | null
+          last_used_at: string | null
+          last_verified_at: string | null
+          selected_model: string
+          status: string
+          total_errors: number
+          total_requests: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          encrypted_api_key?: Json | null
+          key_masked?: string | null
+          last_error?: string | null
+          last_tested_at?: string | null
+          last_used_at?: string | null
+          last_verified_at?: string | null
+          selected_model?: string
+          status?: string
+          total_errors?: number
+          total_requests?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          encrypted_api_key?: Json | null
+          key_masked?: string | null
+          last_error?: string | null
+          last_tested_at?: string | null
+          last_used_at?: string | null
+          last_verified_at?: string | null
+          selected_model?: string
+          status?: string
+          total_errors?: number
+          total_requests?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_user_gmail_connections: {
+        Row: {
+          access_token_expires_at: number
+          connected_at: string
+          daily_limit: number
+          daily_quota_date: string
+          encrypted_access_token: Json | null
+          encrypted_refresh_token: Json | null
+          gmail_address: string
+          last_error: string | null
+          scopes: NonNullable<Json>
+          sent_today_count: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token_expires_at?: number
+          connected_at?: string
+          daily_limit?: number
+          daily_quota_date?: string
+          encrypted_access_token?: Json | null
+          encrypted_refresh_token?: Json | null
+          gmail_address: string
+          last_error?: string | null
+          scopes?: NonNullable<Json>
+          sent_today_count?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          access_token_expires_at?: number
+          connected_at?: string
+          daily_limit?: number
+          daily_quota_date?: string
+          encrypted_access_token?: Json | null
+          encrypted_refresh_token?: Json | null
+          gmail_address?: string
+          last_error?: string | null
+          scopes?: NonNullable<Json>
+          sent_today_count?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_users: {
+        Row: {
+          auth_provider: string
+          created_at: string
+          current_country: string
+          daily_send_limit: number
+          default_cover_letter: string
+          default_email_subject: string
+          display_name: string
+          email: string
+          email_verified: boolean
+          email_verified_at: string | null
+          headline: string
+          last_login_at: string
+          min_delay_seconds: number
+          nationality: string
+          phone: string
+          setup_completed_at: string | null
+          setup_wizard_completed: boolean
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth_provider?: string
+          created_at?: string
+          current_country?: string
+          daily_send_limit?: number
+          default_cover_letter?: string
+          default_email_subject?: string
+          display_name?: string
+          email: string
+          email_verified?: boolean
+          email_verified_at?: string | null
+          headline?: string
+          last_login_at?: string
+          min_delay_seconds?: number
+          nationality?: string
+          phone?: string
+          setup_completed_at?: string | null
+          setup_wizard_completed?: boolean
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          auth_provider?: string
+          created_at?: string
+          current_country?: string
+          daily_send_limit?: number
+          default_cover_letter?: string
+          default_email_subject?: string
+          display_name?: string
+          email?: string
+          email_verified?: boolean
+          email_verified_at?: string | null
+          headline?: string
+          last_login_at?: string
+          min_delay_seconds?: number
+          nationality?: string
+          phone?: string
+          setup_completed_at?: string | null
+          setup_wizard_completed?: boolean
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -19,6 +19,7 @@ import { Route as ZenvikAgentRouteImport } from './routes/zenvik-agent'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicZenvikHealthRouteImport } from './routes/api/public/zenvik-health'
 import { Route as ApiPublicZenvikSplatRouteImport } from './routes/api/public/zenvik/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -71,6 +72,11 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicZenvikHealthRoute = ApiPublicZenvikHealthRouteImport.update({
+  id: '/api/public/zenvik-health',
+  path: '/api/public/zenvik-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicZenvikSplatRoute = ApiPublicZenvikSplatRouteImport.update({
   id: '/api/public/zenvik/$',
   path: '/api/public/zenvik/$',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/zenvik-health': typeof ApiPublicZenvikHealthRoute
   '/api/public/zenvik/$': typeof ApiPublicZenvikSplatRoute
 }
 export interface FileRoutesByTo {
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/zenvik-health': typeof ApiPublicZenvikHealthRoute
   '/api/public/zenvik/$': typeof ApiPublicZenvikSplatRoute
 }
 export interface FileRoutesById {
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/zenvik-health': typeof ApiPublicZenvikHealthRoute
   '/api/public/zenvik/$': typeof ApiPublicZenvikSplatRoute
 }
 export interface FileRouteTypes {
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/.lovable/oauth/consent'
+    | '/api/public/zenvik-health'
     | '/api/public/zenvik/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/.lovable/oauth/consent'
+    | '/api/public/zenvik-health'
     | '/api/public/zenvik/$'
   id:
     | '__root__'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/dashboard'
     | '/.lovable/oauth/consent'
+    | '/api/public/zenvik-health'
     | '/api/public/zenvik/$'
   fileRoutesById: FileRoutesById
 }
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   ZenvikAgentRoute: typeof ZenvikAgentRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicZenvikHealthRoute: typeof ApiPublicZenvikHealthRoute
   ApiPublicZenvikSplatRoute: typeof ApiPublicZenvikSplatRoute
 }
 
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/zenvik-health': {
+      id: '/api/public/zenvik-health'
+      path: '/api/public/zenvik-health'
+      fullPath: '/api/public/zenvik-health'
+      preLoaderRoute: typeof ApiPublicZenvikHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/zenvik/$': {
       id: '/api/public/zenvik/$'
       path: '/api/public/zenvik/$'
@@ -272,6 +292,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicZenvikHealthRoute: ApiPublicZenvikHealthRoute,
   ApiPublicZenvikSplatRoute: ApiPublicZenvikSplatRoute,
 }
 export const routeTree = rootRouteImport

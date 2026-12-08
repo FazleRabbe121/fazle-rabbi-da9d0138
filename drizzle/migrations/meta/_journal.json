@@ -78,6 +78,13 @@
       "when": 1796731088621,
       "tag": "0010_categories_require_private_area_unlock",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796732662337,
+      "tag": "0011_zenvik_phase1_foundation",
+      "breakpoints": true
     }
   ]
 }
