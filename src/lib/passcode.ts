@@ -1,13 +1,24 @@
-/** Recipe-book passcode gate. Only the SHA-256 of "frabbi:<code>" is stored. This is a soft gate; real data protection is login + RLS. */
-export const PASSCODE_HASH = "a069dec54ebdf0bf3dd969da19c6e5b6b5aae96d43f3ea4f51eca5edc1c473be";
+/**
+ * Private-area passcode gate. The backend verifies the passcode and records the unlock for the
+ * signed-in account; recipe and ZENVIK data rules require that record, so nothing here is a secret.
+ * The session marker only decides whether to ask again in a new browser session.
+ */
+import { supabase } from "@/integrations/supabase/client";
+
 const KEY = "fr-recipe-book-unlocked";
 
-export async function sha256Hex(s: string): Promise<string> {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+/** Asks the backend to verify the 4-digit passcode for the signed-in account. */
 export async function checkPasscode(code: string): Promise<boolean> {
-  return /^\d{4}$/.test(code) && (await sha256Hex(`frabbi:${code}`)) === PASSCODE_HASH;
+  if (!/^\d{4}$/.test(code)) return false;
+  const { data, error } = await supabase.rpc("unlock_private_area", { _code: code });
+  return !error && data === true;
 }
-export const isUnlocked = () => typeof window !== "undefined" && sessionStorage.getItem(KEY) === PASSCODE_HASH;
-export const markUnlocked = () => sessionStorage.setItem(KEY, PASSCODE_HASH);
+
+/** True only when this session entered the passcode and the backend confirms the account's unlock. */
+export async function isUnlocked(): Promise<boolean> {
+  if (typeof window === "undefined" || sessionStorage.getItem(KEY) !== "1") return false;
+  const { data, error } = await supabase.rpc("private_area_unlocked");
+  return !error && data === true;
+}
+
+export const markUnlocked = () => sessionStorage.setItem(KEY, "1");

@@ -171,7 +171,7 @@ GitHub Pages hosts static frontend assets only. Features requiring /api/* routes
     contentPreview: `# ZENVIK-AGENT Architecture & Security Specification
 
 ## 1. Access Tiers
-- Full Workspace (Passcode 89056 + Firebase Google Auth)
+- Full Workspace (signed-in account + backend-verified passcode)
 - CV-Only Workspace (Passcode 00000 — strictly isolated to CV Builder/Library)
 - Participant Interview Portal (Approved Gmail allowlist + optional PIN — isolated to InterviewPortalView)
 

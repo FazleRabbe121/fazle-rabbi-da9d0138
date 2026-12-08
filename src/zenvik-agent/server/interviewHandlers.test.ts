@@ -29,4 +29,15 @@ describe('Actual interview handlers',()=>{
   expect(response.body.attempt.englishExamResult.writing.words).toBe(2);
   expect(response.body.attempt.englishExamResult.objective.level).toBe('Below A1');
  });
+ it('does not open a participant session from an email address alone',async()=>{
+  expect((await request('/auth/email-access',{email:'fazle.rabbe.doc@gmail.com'})).status).toBe(403);
+ });
+ it('rejects a signed-in account that owns a different email address',async()=>{
+  mocks.caller={uid:'other',email:'someone.else@example.invalid',name:'Other',emailVerified:true,isAdmin:false};
+  expect((await request('/auth/email-access',{email:'fazle.rabbe.doc@gmail.com'})).status).toBe(403);
+ });
+ it('opens the session for the verified owner of the approved email address',async()=>{
+  mocks.caller={uid:'owner',email:'fazle.rabbe.doc@gmail.com',name:'Owner',emailVerified:true,isAdmin:false};
+  expect((await request('/auth/email-access',{email:'fazle.rabbe.doc@gmail.com'})).status).toBe(200);
+ });
 });

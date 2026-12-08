@@ -4696,9 +4696,12 @@ export function createMultiUserSaaSRouter(options?: {
   });
 
   router.post('/ai/gemini/generate', requireAuthenticatedOrActiveGuest, async (req: Request, res: Response) => {
-    const prompt = String(req.body?.prompt || '').trim();
+    // Caller-written guidance is ordinary request text: it is folded into the prompt and never becomes the system instruction.
+    const callerGuidance = req.body?.systemInstruction ? String(req.body.systemInstruction).trim().slice(0, 8000) : '';
+    const rawPrompt = String(req.body?.prompt || '').trim();
+    const prompt = callerGuidance && rawPrompt ? `${callerGuidance}\n\n${rawPrompt}` : rawPrompt;
     const operation = String(req.body?.operation || 'career_assistant').trim();
-    const systemInstruction = req.body?.systemInstruction ? String(req.body.systemInstruction).trim() : undefined;
+    const systemInstruction: string | undefined = undefined;
     const requestedModel = typeof req.body?.model === 'string' && req.body.model.trim() ? req.body.model.trim() : null;
 
     if (!prompt) {

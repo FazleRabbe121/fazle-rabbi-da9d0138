@@ -476,7 +476,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               • Full Admin Control Panel, Interview Portal &amp; Self-Test Diagnostics active.
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              • Master Passcode (<code className="font-mono">89056</code>) &amp; CV-Only Passcode (<code className="font-mono">00000</code>) preserved.
+              • Full access is verified by the backend for your signed-in account; CV-Only Passcode (<code className="font-mono">00000</code>) preserved.
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
               • Transition Co-Admin (<code className="font-mono">fazlerabbe905@gmail.com</code>) retained until final verification.

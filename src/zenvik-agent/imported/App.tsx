@@ -101,12 +101,10 @@ export default function App() {
     if (getGuestSessionToken()) {
       return 'guest';
     }
+    // Browser storage can only restore the restricted modes; full access needs the verified account above.
     const stored = localStorage.getItem('app_access_level_auth');
-    if (stored === 'full' || stored === 'cv-only' || stored === 'interview-only') {
+    if (stored === 'cv-only' || stored === 'interview-only') {
       return stored;
-    }
-    if (localStorage.getItem('app_dev_authorized_89056') === 'true') {
-      return 'full';
     }
     return 'none';
   });

@@ -14,7 +14,7 @@ async function runGuard(guard: unknown, args: unknown) {
 describe("Private portfolio page access", () => {
   beforeEach(() => {
     mocks.getUser.mockResolvedValue({ data: { user: null } });
-    mocks.isUnlocked.mockReturnValue(false);
+    mocks.isUnlocked.mockResolvedValue(false);
   });
   it("redirects anonymous /dashboard visitors to /login", async () => {
     await expect(runGuard(AccountGate.options.beforeLoad, { location: { pathname: "/dashboard" } }))

@@ -1,3 +1,4 @@
+import { requireCloudLogin } from './verifiedCloudCaller.server.js';
 import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -1048,7 +1049,7 @@ recipeBookRouter.post('/semantic-search', (req: Request, res: Response) => {
 });
 
 // 6. Section 7: Recipe Photo to Structured Text Conversion (Vision AI OCR)
-recipeBookRouter.post('/extract-from-image', async (req: Request, res: Response) => {
+recipeBookRouter.post('/extract-from-image', requireCloudLogin, async (req: Request, res: Response) => {
   try {
     const { imageDataUrl, generateMissingSuggestions = false } = req.body || {};
     if (!imageDataUrl || typeof imageDataUrl !== 'string') {
@@ -1183,7 +1184,7 @@ STRICT EXTRACTION RULES (SECTION 7):
 });
 
 // 7. Section 8 & 9: Dedicated Recipe AI Assistant with Personal Recipe Memory (Bengali & English)
-recipeBookRouter.post('/ai-assistant', async (req: Request, res: Response) => {
+recipeBookRouter.post('/ai-assistant', requireCloudLogin, async (req: Request, res: Response) => {
   recipeDB = loadRecipeBookDB();
   try {
     const { query = '' } = req.body || {};
@@ -1430,7 +1431,7 @@ Return ONLY valid JSON with this structure:
 });
 
 // 8. Section 10: AI-Generated Recipe Presentation Image (Strictly Matches Glassware, Garnish & Color)
-recipeBookRouter.post('/generate-image', async (req: Request, res: Response) => {
+recipeBookRouter.post('/generate-image', requireCloudLogin, async (req: Request, res: Response) => {
   recipeDB = loadRecipeBookDB();
   try {
     const { recipeId, recipeData, setAsMainImage = false } = req.body || {};

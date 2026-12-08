@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { GatewayError } from '@lovable.dev/ai-gateway';
 import { authenticate,ApiError,readDoc,writeDoc,listDocs,deleteDoc,requireAdmin,type Context } from './client.server';
-import { apiBody,isAllowedOrigin,safeId,withoutCredentials,conversationId } from './security';
+import { apiBody,isAllowedOrigin,safeId,conversationId,jobPreferences,onboarding,savedJob } from './security';
 import { generateText } from './ai.server';
 import { discoverJobs,jobBatch } from './jobs.server';
 const json=(v:unknown,status=200)=>Response.json(v,{status});
@@ -66,10 +66,10 @@ async function dispatch(ctx:Context,path:string,method:string,body:Record<string
  if(path==='/api/jobs/dismiss'||path==='/api/jobs/mark-expired'||path==='/api/jobs/update-state'){const id=safeId.parse(body['jobId']??body['id']);const job=object(await readDoc(ctx,'jobs',id));if(!job['id'])throw new ApiError(404,'Job not found');const next={...job,status:path.endsWith('dismiss')?'dismissed':path.endsWith('mark-expired')?'expired':z.enum(['discovered','saved','dismissed','expired']).parse(body['status'])};await writeDoc(ctx,'jobs',id,next);return json({success:true,job:next});}
  if(path==='/api/python-agent/status')return json({available:false,connected:false,status:'Python cannot run on Lovable Cloud. Public-feed discovery is available; crawling and Telegram require a hosted worker.'});
  if(path==='/api/multiuser/setup-wizard'){const data=object(await readDoc(ctx,'settings','onboarding'));return json({completed: data['completed']===true,steps:[],profile:await profile(ctx)});}
- if(path==='/api/multiuser/setup-wizard/complete'){await writeDoc(ctx,'settings','onboarding',withoutCredentials(body));return json({success:true});}
+ if(path==='/api/multiuser/setup-wizard/complete'){if(method!=='POST')throw new ApiError(405,'Method not allowed');await writeDoc(ctx,'settings','onboarding',{...onboarding.parse(body),completed:true});return json({success:true});}
  if(path==='/api/multiuser/connected-services')return json({gmail:gmailDisconnected(),ai:providers(),cloud:{connected:true},cvVault:{count:(await listDocs(ctx,'cv-vault')).length}});
- if(path==='/api/multiuser/saved-jobs'){if(method==='POST'){const job=object(body['job']??body);const id=safeId.parse(job['id']??crypto.randomUUID());await writeDoc(ctx,'saved-jobs',id,withoutCredentials(job));return json({success:true,job});}return json({jobs:(await listDocs(ctx,'saved-jobs')).map(r=>r.data)});}
- if(path==='/api/multiuser/job-preferences'){if(method==='PUT'){await writeDoc(ctx,'settings','job-preferences',withoutCredentials(body));return json({success:true});}return json({preferences:await readDoc(ctx,'settings','job-preferences')??{}});}
+ if(path==='/api/multiuser/saved-jobs'){if(method==='POST'){const parsed=savedJob.parse(object(body['job']??body));const job={...parsed,id:parsed.id??crypto.randomUUID()};await writeDoc(ctx,'saved-jobs',job.id,job);return json({success:true,job});}return json({jobs:(await listDocs(ctx,'saved-jobs')).map(r=>r.data)});}
+ if(path==='/api/multiuser/job-preferences'){if(method==='PUT'){await writeDoc(ctx,'settings','job-preferences',jobPreferences.parse(body));return json({success:true});}return json({preferences:await readDoc(ctx,'settings','job-preferences')??{}});}
  if(path==='/api/validate-recipient'){const email=z.string().email().max(254).parse(body['email']);return json({email,valid:true,isValid:true,isDeliverable:false,status:'needs_review',reason:'Syntax checked only. Deliverability and hiring ownership have not been verified.'});}
  throw missing(path.startsWith('/api/interview/')?'Interview Center backend':path.startsWith('/api/english-learning/')?'English course backend':path.startsWith('/api/agent/')?'CareerPilot automation':'This endpoint');
 }

@@ -79,6 +79,38 @@ export type Database = {
         }
         Relationships: []
       }
+      private_area_members: {
+        Row: {
+          unlocked_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      private_area_settings: {
+        Row: {
+          id: boolean
+          passcode_sha256: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          passcode_sha256: string
+        }
+        Update: {
+          id?: boolean
+          passcode_sha256?: string
+        }
+        Relationships: []
+      }
       recipes: {
         Row: {
           abv: number | null
@@ -1008,6 +1040,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      private_area_unlocked: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      unlock_private_area: { Args: { _code: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"

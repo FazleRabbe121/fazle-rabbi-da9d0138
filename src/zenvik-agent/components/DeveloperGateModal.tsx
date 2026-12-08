@@ -5,6 +5,7 @@ import {
   checkParticipantEmailAuthMode,
   enterInterviewWithEmail,
 } from '../services/interviewCenterService';
+import { unlockFullWorkspace } from '../private-access';
 
 export type AppAccessLevel = 'full' | 'cv-only' | 'interview-only';
 
@@ -12,7 +13,6 @@ interface DeveloperGateModalProps {
   onAuthorize: (level: AppAccessLevel) => void;
 }
 
-export const FULL_ACCESS_PASSCODE = '89056';
 export const CV_ONLY_PASSCODE = '00000';
 
 export const DeveloperGateModal: React.FC<DeveloperGateModalProps> = ({ onAuthorize }) => {
@@ -54,13 +54,12 @@ export const DeveloperGateModal: React.FC<DeveloperGateModalProps> = ({ onAuthor
     return () => clearTimeout(timer);
   }, [gmailInput]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const clean = passcode.trim();
 
-    if (clean === FULL_ACCESS_PASSCODE) {
-      localStorage.setItem('app_access_level_auth', 'full');
-      localStorage.setItem('app_dev_authorized_89056', 'true');
+    // Full access is granted only when the backend verifies the passcode for the signed-in account.
+    if (clean !== CV_ONLY_PASSCODE && (await unlockFullWorkspace(clean))) {
       setError(false);
       onAuthorize('full');
     } else if (clean === CV_ONLY_PASSCODE) {

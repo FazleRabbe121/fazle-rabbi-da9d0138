@@ -150,16 +150,7 @@ async function buildAdminHeaders(): Promise<Record<string, string>> {
     // fallback if token fetch fails
   }
 
-  try {
-    const accessLevel = localStorage.getItem('app_access_level_auth');
-    const devAuth = localStorage.getItem('app_dev_authorized_89056');
-    if (accessLevel === 'full' || devAuth === 'true') {
-      headers['x-admin-passcode'] = '89056';
-      headers['x-admin-email'] = auth.currentUser?.email || getCachedUserEmail() || 'fazle.rabbe.doc@gmail.com';
-    }
-  } catch {
-    // ignore
-  }
+  // Administrator rights come only from the verified account token above; no passcode headers are sent.
 
   return headers;
 }

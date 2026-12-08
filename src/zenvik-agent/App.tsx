@@ -69,6 +69,7 @@ import { AIReportModal } from './components/AIReportModal';
 import { EducationalUrgeGuide } from './components/EducationalUrgeGuide';
 import { AndroidExportModal } from './components/AndroidExportModal';
 import { DeveloperGateModal, AppAccessLevel } from './components/DeveloperGateModal';
+import { accountHasPrivateAccess } from './private-access';
 import { useTheme } from './context/ThemeContext';
 
 export default function App() {
@@ -80,15 +81,23 @@ export default function App() {
     if (isDedicatedInterviewPortalUrl()) {
       return 'interview-only';
     }
+    // Browser storage can only restore the restricted modes; full access is confirmed by the backend below.
     const stored = localStorage.getItem('app_access_level_auth');
-    if (stored === 'full' || stored === 'cv-only' || stored === 'interview-only') {
+    if (stored === 'cv-only' || stored === 'interview-only') {
       return stored;
-    }
-    if (localStorage.getItem('app_dev_authorized_89056') === 'true') {
-      return 'full';
     }
     return 'none';
   });
+
+  useEffect(() => {
+    let active = true;
+    void accountHasPrivateAccess().then(ok => {
+      if (ok && active) setAccessLevel(level => (level === 'none' ? 'full' : level));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Listen for URL hash or history changes that point to the dedicated Interview Portal
   useEffect(() => {

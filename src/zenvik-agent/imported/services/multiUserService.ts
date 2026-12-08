@@ -773,6 +773,8 @@ export async function connectPersonalGmailViaPopupOrBackend(options?: {
       };
 
       const onMessage = (event: MessageEvent) => {
+        // Only the authorization window opened above may report a result.
+        if (event.source !== popup) return;
         const msg = event.data;
         if (!msg || typeof msg !== 'object') return;
         if (msg.type === 'ZENVIK_GMAIL_OAUTH_SUCCESS') {

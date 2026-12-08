@@ -40,7 +40,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
     ],
     links: [{ rel: "canonical", href: site.siteUrl + "/dashboard" }],
   }),
-  beforeLoad: () => { setReturnTo("/dashboard"); if (!isUnlocked()) throw redirect({ to: "/unlock" }); },
+  beforeLoad: async () => { setReturnTo("/dashboard"); if (!(await isUnlocked())) throw redirect({ to: "/unlock" }); },
   component: DashboardPage,
 });
 

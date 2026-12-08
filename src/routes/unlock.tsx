@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { AuthShell } from "./login";
 import { checkPasscode, isUnlocked, markUnlocked } from "@/lib/passcode";
 import { getReturnTo } from "@/lib/return-to";
+import { supabase } from "@/integrations/supabase/client";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { publicAsset } from "@/lib/media";
 
@@ -40,7 +41,20 @@ function UnlockPage() {
   const [title, setTitle] = useState("Private Recipe Book");
   useEffect(() => { setTitle(getReturnTo() === "/zenvik-agent" ? "Private Area" : "Private Recipe Book"); }, []);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
-  useEffect(() => { if (isUnlocked()) { if (next) window.location.replace(publicAsset(next.slice(1))); else navigate({ to: getReturnTo(), replace: true }); } else refs.current[0]?.focus(); }, [navigate, next]);
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      // The backend verifies the passcode for an account, so sign-in comes first.
+      const { data } = await supabase.auth.getUser();
+      if (!active) return;
+      if (!data.user) { navigate({ to: "/login", search: next ? { next } : {}, replace: true }); return; }
+      const unlocked = await isUnlocked();
+      if (!active) return;
+      if (unlocked) { if (next) window.location.replace(publicAsset(next.slice(1))); else navigate({ to: getReturnTo(), replace: true }); }
+      else refs.current[0]?.focus();
+    })();
+    return () => { active = false; };
+  }, [navigate, next]);
 
   async function submit(code: string) {
     setBusy(true); setErr("");

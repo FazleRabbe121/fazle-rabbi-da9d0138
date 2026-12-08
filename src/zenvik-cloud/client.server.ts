@@ -8,6 +8,8 @@ export async function authenticate(request: Request) {
  if (!url || !key) throw new ApiError(503,'Cloud account connection is unavailable');
  const client = createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{headers:{Authorization:`Bearer ${token}`},fetch:(input,init)=>{ const headers = new Headers(init?.headers);headers.set('apikey',key);return fetch(input,{...init,headers}); }}});
  const { data,error } = await client.auth.getUser(token); if(error || !data.user) throw new ApiError(401,'Sign in required');
+ // The private-area passcode must have been verified by the backend for this account.
+ const { data:unlocked,error:unlockError } = await client.rpc('private_area_unlocked'); if(unlockError || unlocked !== true) throw new ApiError(403,'Enter the private area passcode on the website to use this account here.');
  return { client,user:data.user,token };
 }
 export type Context = Awaited<ReturnType<typeof authenticate>>;

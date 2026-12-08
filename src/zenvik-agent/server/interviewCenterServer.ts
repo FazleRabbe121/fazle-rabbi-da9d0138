@@ -714,7 +714,7 @@ interviewCenterRouter.post('/auth/check-email', (req: Request, res: Response) =>
 });
 
 // 1a. Participant Direct Email + Optional Admin PIN Gate (/api/interview/auth/email-access)
-interviewCenterRouter.post('/auth/email-access', (req: Request, res: Response) => {
+interviewCenterRouter.post('/auth/email-access', async (req: Request, res: Response) => {
   try {
     const rawEmail = String(req.body?.email || '').trim().toLowerCase();
     const rawCode = String(req.body?.accessCode || '').trim();
@@ -760,6 +760,19 @@ interviewCenterRouter.post('/auth/email-access', (req: Request, res: Response) =
           authorized: false,
           requireAccessCode: true,
           error: 'Invalid PIN. Please enter the exact PIN assigned by the administrator.',
+        });
+      }
+    }
+
+    // Without an assigned PIN, an email address alone proves nothing: the caller must be signed in
+    // to a verified account that owns this exact address.
+    if (!(participant.requireAccessCode && participant.accessCodeHash)) {
+      const account = await verifiedCloudCaller(req.headers.authorization);
+      if (!account || !account.emailVerified || account.email.trim().toLowerCase() !== rawEmail) {
+        return res.status(403).json({
+          authenticated: false,
+          authorized: false,
+          error: 'Sign in with this email address, or ask the administrator to assign you a PIN.',
         });
       }
     }

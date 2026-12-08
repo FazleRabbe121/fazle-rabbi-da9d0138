@@ -284,23 +284,30 @@ export const InterviewAdminView: React.FC<InterviewAdminViewProps> = ({
       'Provider Used',
       'Question Bank Version',
     ];
+    // Every cell is quoted, and values a spreadsheet would run as a formula are prefixed with an apostrophe.
+    const csvCell = (value: unknown) => {
+      const text = String(value ?? '');
+      const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
     const rows = filteredAttempts.map(a => [
       a.attemptId,
-      `"${(a.participantName || '').replace(/"/g, '""')}"`,
+      a.participantName || '',
       a.participantEmail,
-      `"${a.roleTitle}"`,
-      `"${a.levelLabel}"`,
+      a.roleTitle,
+      a.levelLabel,
       a.mode,
       a.status,
       a.startedAt,
       a.completedAt || '',
       a.durationSeconds,
       a.totalScore ?? '',
-      `"${a.passFailStatus || 'In Progress'}"`,
+      a.passFailStatus || 'In Progress',
       a.cefrEvaluation?.estimatedLevel || '',
       a.providerUsed,
       a.questionBankVersion,
-    ]);
+    ].map(csvCell));
+
     const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);

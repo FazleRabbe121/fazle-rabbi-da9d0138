@@ -1109,7 +1109,8 @@ personalAIRouter.get('/health', async (_req: Request, res: Response) => {
 personalAIRouter.post('/model/probe', async (req: Request, res: Response) => {
   const userId = getAuthenticatedUserId(req);
   const { config } = buildPersonalAIPlatform();
-  const baseUrl = String(req.body?.baseUrl || config.ollamaBaseUrl || 'http://127.0.0.1:11434/api').trim();
+  // The check only ever contacts the server-configured model host; a request cannot choose the address.
+  const baseUrl = String(config.ollamaBaseUrl || 'http://127.0.0.1:11434/api').trim();
   const modelTag = String(req.body?.model || config.ollamaModel || 'qwen3:8b').trim();
   const startedAt = Date.now();
 
@@ -1139,7 +1140,7 @@ personalAIRouter.post('/model/probe', async (req: Request, res: Response) => {
       structuredJsonTestPassed = sample?.status === 'ok';
     }
   } catch (err: any) {
-    errorDetail = err?.message || 'Ollama server unreachable at configured endpoint.';
+    errorDetail = 'Model server unreachable at the configured endpoint.';
   }
 
   const latencyMs = Date.now() - startedAt;
@@ -1710,7 +1711,6 @@ personalAIRouter.post('/documents/pdf', async (req: Request, res: Response) => {
     return res.status(status).json({
       error: error?.message || 'Document PDF generation failed.',
       code: error?.code || 'DOCUMENT_ERROR',
-      details: error?.details,
     });
   }
 });

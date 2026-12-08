@@ -44,12 +44,12 @@ export const Route = createFileRoute("/zenvik-agent")({
     ],
     links: [{ rel: "canonical", href: site.siteUrl + "/zenvik-agent" }],
   }),
-  // Require an account before showing the existing passcode gate.
+  // Require an account, then the backend-verified passcode unlock for that account.
   beforeLoad: async () => {
     setReturnTo("/zenvik-agent");
     const { data } = await supabase.auth.getUser();
     if (!data.user) throw redirect({ to: "/login" });
-    if (!isUnlocked()) throw redirect({ to: "/unlock" });
+    if (!(await isUnlocked())) throw redirect({ to: "/unlock" });
   },
   component: ZenvikAgentPage,
 });

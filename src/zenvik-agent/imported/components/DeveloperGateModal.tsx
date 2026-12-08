@@ -1,3 +1,4 @@
+import { unlockFullWorkspace } from '../../private-access';
 import React, { useState, useEffect } from 'react';
 import {
   ArrowRight,
@@ -41,7 +42,6 @@ interface DeveloperGateModalProps {
   guestExpiredReason?: string | null;
 }
 
-export const FULL_ACCESS_PASSCODE = '89056';
 export const CV_ONLY_PASSCODE = '00000';
 
 type AuthHubTab = 'login' | 'signup' | 'forgot' | 'passcode';
@@ -234,13 +234,12 @@ export const DeveloperGateModal: React.FC<DeveloperGateModalProps> = ({
     }
   };
 
-  const handlePasscodeSubmit = (e: React.FormEvent) => {
+  const handlePasscodeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const clean = passcode.trim();
 
-    if (clean === FULL_ACCESS_PASSCODE) {
-      localStorage.setItem('app_access_level_auth', 'full');
-      localStorage.setItem('app_dev_authorized_89056', 'true');
+    // Full access is granted only when the backend verifies the passcode for the signed-in account.
+    if (clean !== CV_ONLY_PASSCODE && (await unlockFullWorkspace(clean))) {
       setError(false);
       onAuthorize('full');
     } else if (clean === CV_ONLY_PASSCODE) {
