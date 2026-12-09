@@ -54,3 +54,7 @@ use the editor.
 - ZENVIK administrator authority comes only from issuer-verified Cloud tokens and protected user_roles; legacy header PINs and email claims never grant privileges.
 - Official certificate writes require an assigned admin at the API and database boundary; local records and unsigned QR payloads never establish issuance.
 - English exam results are graded server-side from selected answers against the shared canonical question bank; client aggregate scores are ignored.
+- ZENVIK Phase 1 relational tables use the `zenvik_*` prefix alongside legacy `zen_*` documents; do not cut over or copy existing data until ownership mapping is verified.
+- ZENVIK roles stay in protected `user_roles`; encrypted Gmail/Gemini columns, guest sessions and OAuth states are backend-only, while safe connection fields are column-granted to their owner.
+- New Cloud HTTP endpoints use TanStack server routes, never new Edge Functions; `/api/public/zenvik-health` uses Web Crypto and an atomic backend-only database probe to avoid touching user data.
+- ZENVIK guest expiry and OAuth state consumption are database-enforced; readiness reports must distinguish prepared storage/encryption from implemented workflows.

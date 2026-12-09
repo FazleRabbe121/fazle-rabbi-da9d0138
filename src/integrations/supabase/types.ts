@@ -1162,6 +1162,7 @@ export type Database = {
           source: string
           sponsorship_status: string
           title: string
+          user_id: string | null
           verification_status: string
         }
         ComputedFields: never
@@ -1183,6 +1184,7 @@ export type Database = {
           source: string
           sponsorship_status?: string
           title: string
+          user_id?: string | null
           verification_status?: string
         }
         Update: {
@@ -1203,6 +1205,7 @@ export type Database = {
           source?: string
           sponsorship_status?: string
           title?: string
+          user_id?: string | null
           verification_status?: string
         }
         Relationships: []
@@ -1320,6 +1323,22 @@ export type Database = {
           guest_id?: string
           last_active_at?: string
           status?: string
+        }
+        Relationships: []
+      }
+      zenvik_health_probes: {
+        Row: {
+          id: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          value: string
+        }
+        Update: {
+          id?: string
+          value?: string
         }
         Relationships: []
       }
@@ -1876,6 +1895,34 @@ export type Database = {
         Returns: boolean
       }
       unlock_private_area: { Args: { _code: string }; Returns: boolean }
+      zenvik_consume_oauth_state: {
+        Args: { _state_hash: string }
+        Returns: {
+          app_deep_link: string | null
+          created_at: string
+          expires_at: string
+          platform: string
+          redirect_uri: string
+          requested_scopes: NonNullable<Json>
+          state_hash: string
+          used_at: string | null
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "zenvik_oauth_states"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      zenvik_guest_session_valid: {
+        Args: { _client_fingerprint: string; _guest_id: string }
+        Returns: boolean
+      }
+      zenvik_health_probe: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "user"

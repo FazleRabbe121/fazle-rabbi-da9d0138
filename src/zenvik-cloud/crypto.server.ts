@@ -52,15 +52,17 @@ export async function encryptTokenAtRest(plaintext: string, secret = tokenEncryp
 }
 
 export async function decryptTokenAtRest(payload: EncryptedSecretPayload | null | undefined, secret = tokenEncryptionSecret()): Promise<string | null> {
-  if (!payload?.ciphertext || !payload.iv || !payload.authTag || !secret) return null;
+  if (!payload?.ciphertext || !payload.iv || !payload.authTag || !secret || payload.algorithm !== "aes-256-gcm" || payload.keyVersion !== 1) return null;
   try {
     const key = await deriveKey(secret);
     const body = fromBase64(payload.ciphertext);
     const tag = fromBase64(payload.authTag);
+    const iv = fromBase64(payload.iv);
+    if (iv.length !== 12 || tag.length !== TAG_BYTES) return null;
     const sealed = new Uint8Array(body.length + tag.length);
     sealed.set(body, 0);
     sealed.set(tag, body.length);
-    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(payload.iv) }, key, sealed);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, sealed);
     return new TextDecoder().decode(plain);
   } catch {
     return null;

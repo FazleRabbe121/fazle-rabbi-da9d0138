@@ -85,6 +85,20 @@
       "when": 1796732662337,
       "tag": "0011_zenvik_phase1_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796833215496,
+      "tag": "0012_zenvik_phase1_server_enforcement",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796833352300,
+      "tag": "0013_zenvik_phase1_explicit_privileges",
+      "breakpoints": true
     }
   ]
 }

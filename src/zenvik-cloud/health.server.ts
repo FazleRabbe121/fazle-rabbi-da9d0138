@@ -9,20 +9,20 @@ export const MAX_GUEST_EMAILS_PER_SESSION = 3;
 const has = (name: string) => Boolean(process.env[name]?.trim());
 
 export function guestDurationSeconds(): number {
-  const raw = Number(process.env["GUEST_SESSION_DURATION_SECONDS"] ?? 180);
-  return Number.isFinite(raw) && raw > 0 ? Math.max(120, Math.min(240, Math.floor(raw))) : 180;
+  // The database sets and enforces this exact duration, independently of browser input.
+  return 180;
 }
 
 async function checkDatabase() {
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const stamp = new Date().toISOString();
-    const write = await supabaseAdmin.from("zenvik_admin_settings").update({ last_health_check_at: stamp }).eq("id", true).select("*").maybeSingle();
-    if (write.error || !write.data) return { ok: false as const, settings: null, indexedJobs: 0 };
-    const read = await supabaseAdmin.from("zenvik_admin_settings").select("last_health_check_at").eq("id", true).maybeSingle();
-    const verified = !read.error && read.data?.last_health_check_at != null && new Date(read.data.last_health_check_at).getTime() === new Date(stamp).getTime();
+    // The RPC writes/reads/deletes a private probe atomically. Concurrent health checks
+    // cannot overwrite each other's marker, and no application records are changed.
+    const probe = await supabaseAdmin.rpc("zenvik_health_probe");
+    const read = await supabaseAdmin.from("zenvik_admin_settings").select("*").eq("id", true).maybeSingle();
+    const verified = !probe.error && probe.data === true && !read.error && read.data != null;
     const jobs = await supabaseAdmin.from("zenvik_discovered_jobs").select("id", { count: "exact", head: true });
-    return { ok: verified, settings: write.data, indexedJobs: jobs.count ?? 0 };
+    return { ok: verified && !jobs.error, settings: read.data, indexedJobs: jobs.count ?? 0 };
   } catch {
     return { ok: false as const, settings: null, indexedJobs: 0 };
   }
@@ -46,25 +46,31 @@ export async function buildHealthReport() {
       indexedJobsCount: db.indexedJobs,
     },
     oauth: {
-      configured: hasClientId && hasClientSecret,
+      configured: hasClientId && hasClientSecret && has("GOOGLE_REDIRECT_URI"),
+      ready: false,
+      reason: "OAuth handlers and consent are not part of Phase 1",
       hasClientId,
       hasClientSecret,
       redirectUri: process.env["GOOGLE_REDIRECT_URI"]?.trim() || null,
       minimumScope: GMAIL_SEND_ONLY_SCOPE,
     },
     guestMode: {
-      enabled: true,
+      enabled: false,
+      foundationReady: db.ok,
+      reason: "Guest session issuance and guest actions are not wired in Phase 1",
       durationSeconds: guestDurationSeconds(),
       maxEmailsPerSession: MAX_GUEST_EMAILS_PER_SESSION,
-      ownerGeminiConfigured: has("GEMINI_API_KEY") || lovableAi,
+      ownerGeminiConfigured: has("GEMINI_API_KEY"),
       ownerGmailConfigured: has("OWNER_GMAIL_REFRESH_TOKEN"),
     },
     aiProviders: {
       defaultProvider: settings?.default_provider ?? "Gemini",
-      byokSupported: true,
+      byokSupported: false,
+      byokEncryptionReady: encryptionVerified,
+      byokReason: "Per-user configuration handlers are not wired in Phase 1",
       supportedByokModels: SUPPORTED_GEMINI_BYOK_MODELS,
       lovableAi: { configured: lovableAi },
-      gemini: { enabled: settings?.gemini_enabled ?? true, configured: has("GEMINI_API_KEY") || lovableAi, model: settings?.gemini_model ?? "gemini-4-hydrogen" },
+      gemini: { enabled: settings?.gemini_enabled ?? true, configured: has("GEMINI_API_KEY"), model: settings?.gemini_model ?? "gemini-4-hydrogen", modelVerified: false },
       openai: { enabled: settings?.openai_enabled ?? false, configured: has("OPENAI_API_KEY"), model: settings?.openai_model ?? "" },
       grok: { enabled: settings?.grok_enabled ?? false, configured: has("XAI_API_KEY"), model: settings?.grok_model ?? "" },
     },
