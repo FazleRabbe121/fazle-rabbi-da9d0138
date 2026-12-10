@@ -6,8 +6,9 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 - [x] Create relational ZENVIK tables, protected roles, encrypted-token column grants and owner-only RLS
 - [x] Create private `user-cvs` storage and owner-folder policies
 - [x] Add server-enforced guest expiry and single-use OAuth state primitives
-- [ ] Verify live health, database/security rules, CV storage isolation and build checks
-- [ ] Save Phase 1 changes and report hosted-route deployment distinction (new Edge Functions are not supported in this stack)
+- [x] Verify live health, database/security rules, CV storage isolation and build checks (82 unit tests; 3 opt-in live rule tests)
+- [x] Save Phase 1 changes and report hosted-route deployment distinction (new Edge Functions are not supported in this stack)
+- [ ] Deploy and verify the health endpoint on the published origin
 
 ## Agent integrations (current request)
 - [ ] Configure OAuth, consent/login return flow, read-only recipe MCP and browser tools; verify and save

@@ -2,28 +2,14 @@
 // verified private-area account: ZENVIK_FOUNDATION_LIVE=1 bun run test -- --maxWorkers=2 src/zenvik-cloud/foundation.live.test.ts
 // All checks create their own UUID-tagged fixtures and delete only those fixtures.
 import { describe, expect, it } from "vitest";
-import { readFile } from "node:fs/promises";
-import { homedir } from "node:os";
-import { join } from "node:path";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { authenticate } from "./client.server";
 
-// The sandbox's auth-session command stores the approved session here. Read it
-// only inside the opt-in check, never print it or include it in test failures.
-function findAccessToken(value: unknown): string | undefined {
-  if (!value || typeof value !== "object") return undefined;
-  const record = value as Record<string, unknown>;
-  if (typeof record["access_token"] === "string") return record["access_token"];
-  for (const child of Object.values(record)) {
-    const found = findAccessToken(child);
-    if (found) return found;
-  }
-  return undefined;
-}
 
 describe.skipIf(process.env["ZENVIK_FOUNDATION_LIVE"] !== "1")("ZENVIK Phase 1 live rules", () => {
   it("hides another account's CV rows for reads, edits and deletes", async () => {
-    const token = process.env["LOVABLE_BROWSER_SUPABASE_ACCESS_TOKEN"] ?? findAccessToken(JSON.parse(await readFile(join(homedir(), ".cache/lovable-auth/session.json"), "utf8")));
+    // The browser check supplies its verified session in memory, not as a file or CLI argument.
+    const token = process.env["LOVABLE_BROWSER_SUPABASE_ACCESS_TOKEN"];
     if (!token) throw new Error("A verified test session is required");
     const ctx = await authenticate(new Request("http://localhost:8080", { headers: { Authorization: `Bearer ${token}` } }));
     const foreignOwner = crypto.randomUUID();
