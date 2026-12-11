@@ -83,6 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "fdk33-fjHuObCY5u3RaXBR5ntWnGi91PB9frhWnHE3M" },
       { title: "Fazle Rabbi — Bartender, Barista & Mixologist" },
       { name: "description", content: "Fazle Rabbi — Bartender, Barista and Mixologist based in Limassol Marina, Cyprus." },
       { name: "author", content: "Fazle Rabbi" },
