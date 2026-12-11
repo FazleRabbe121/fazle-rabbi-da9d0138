@@ -13,7 +13,7 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 ## Navigation polish & Google Search Console setup (current requests)
 - [x] Upgrade navigation bar to premium black + champagne-gold design and rename ZENVIK-AGENT to ZENVIK AI
 - [x] Verify desktop and mobile navigation in preview
-- [ ] Check Google Search Console connection, verify published site, and submit sitemap
+- [x] Check Google Search Console connection, verify published site, and submit sitemap
 
 ## Agent integrations (current request)
 - [ ] Configure OAuth, consent/login return flow, read-only recipe MCP and browser tools; verify and save
