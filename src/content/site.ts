@@ -201,7 +201,7 @@ export const site = {
     email: "Fazlerabbe905@gmail.com",
     phone: "+357 95502363",
     whatsapp: "https://wa.me/35795502363",
-    linkedin: "https://www.linkedin.com/in/fazle-rabbi-5785aa269",
+    linkedin: "https://www.linkedin.com/in/fazlerabbi-bartender",
     availability: "Based in Limassol Marina, Cyprus. Open to bartending, barista and mixology roles, and private events.",
   },
 } as const;
