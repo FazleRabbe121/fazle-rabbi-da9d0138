@@ -1,6 +1,13 @@
 # Roadmap — ZENVIK-AGENT migration to Lovable Cloud
 Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate from the Recipe Book.
 
+## Rebuild remaining ZENVIK AI backend on Lovable Cloud (current request; owner priority: jobs first)
+- [ ] Jobs: discovery sources, batch/advance, save/dismiss/expire, application records and history, status screens — verify in the running app
+- [ ] ZENVIK Recipe Book: CRUD, categories, search, photo-to-recipe, assistant, presentation image (pure logic already copied to src/zenvik-cloud/recipe-book-logic.ts, not wired yet)
+- [ ] Interview Center participant and admin routes
+- [ ] English course routes
+- [ ] Gmail sending — waits on the owner's Google authorization
+
 ## Requested Phase 1 — relational foundation
 - [x] Read the exported PostgreSQL schema and multi-user server without changing React UI
 - [x] Create relational ZENVIK tables, protected roles, encrypted-token column grants and owner-only RLS
