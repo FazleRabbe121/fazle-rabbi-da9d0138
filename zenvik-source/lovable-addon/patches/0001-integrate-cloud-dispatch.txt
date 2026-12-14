@@ -1,0 +1,34 @@
+PATCH 0001 — Connect the new engine to the existing authenticated Lovable Cloud API
+
+FILE: src/zenvik-cloud/api.server.ts
+
+A. Add this import immediately after the existing import:
+  import { discoverJobs,jobBatch } from './jobs.server';
+
+ADD:
+  import { handleZenvikAgentApi } from './agent-fleet.server';
+
+B. At the very beginning of `async function dispatch(...)`, immediately after its opening `{` and before the existing `/api/certificates/admin-access` check, add:
+
+  const zenvikFleetPaths = path.startsWith('/api/python-agent/') ||
+    path.startsWith('/api/agent-fleet/') ||
+    path === '/api/ai/jobs/search' ||
+    [
+      '/api/jobs/batch',
+      '/api/jobs/continuous-feed',
+      '/api/jobs/continuous-status',
+      '/api/jobs/scheduler-status',
+      '/api/jobs/trigger-search',
+      '/api/jobs/search-now',
+      '/api/jobs/discover',
+      '/api/jobs/trigger-scheduled-search',
+      '/api/jobs/ai-flexible-search',
+      '/api/jobs/advance-batch',
+      '/api/jobs/dismiss',
+      '/api/jobs/mark-expired',
+      '/api/jobs/update-state',
+      '/api/jobs/apply',
+    ].includes(path);
+  if (zenvikFleetPaths) return handleZenvikAgentApi(ctx, path, method, body, url);
+
+This early dispatch is required: it ensures the existing front-end API paths reach the Lovable-native TypeScript service before old legacy fallback handlers. Do not remove existing API branches for unrelated app features.

@@ -1,0 +1,72 @@
+ZENVIK LOVABLE CLOUD ADD-ON — EXACT INTEGRATION INSTRUCTION
+
+Target existing Lovable project: 844fa068-10bd-4677-a738-86f93b2715a1 (Fazle Rabbi)
+This is an additive integration into the existing project. Do NOT create a new project.
+
+IMPORTANT: Treat the attached ZIP `ZENVIK-LOVABLE-GEMINI-JOBHUNTER-ADDON.zip` as the implementation source. Extract/read its files and copy the supplied TypeScript and SQL specification exactly into the same paths. Do not replace these files with mock implementations, summaries, placeholders, or an independently invented architecture. If a file path already exists, merge carefully and preserve unrelated project code.
+
+NON-NEGOTIABLE PRESERVATION
+- Preserve the existing published portfolio, ZENVIK UI, layout, fonts, CSS, typography, images, routing, authentication, user data, CV Vault and every unrelated feature.
+- Do not redesign any screen, do not create a replacement app, do not migrate to a different auth provider and do not reset/replace the current database.
+- Follow `AGENTS.md` and the existing Lovable conventions: TanStack Start routes, authenticated `src/zenvik-cloud/api.server.ts`, Drizzle-managed migrations, existing Supabase Cloud and existing verified session/passcode flow.
+- Do not add a new Supabase Edge Function or external Python service.
+
+IMPLEMENTATION ORDER
+
+1) Copy supplied runtime files into the existing repo:
+   - `src/zenvik-cloud/agent-fleet.domain.ts`
+   - `src/zenvik-cloud/agent-fleet-sources.server.ts`
+   - `src/zenvik-cloud/agent-fleet.server.ts`
+   - `src/routes/api/zenvik-agent-scheduler.ts`
+   - `src/services/zenvikAgentFleetService.ts`
+   - `src/zenvik-agent/server/pythonJobHunterBridge.ts`
+   - both supplied `*.test.ts` files under `src/zenvik-cloud/`.
+   The compatibility shim must replace the active legacy Python bridge. It must not import or launch any Python runtime.
+
+2) Integrate `patches/0001-integrate-cloud-dispatch.txt` into the existing `src/zenvik-cloud/api.server.ts` exactly as specified. Add the import and early path dispatch before older legacy handlers. Do not remove unrelated API dispatch branches. The handler must use the existing `authenticate()` context and existing server-only service client. Do not create a second authentication mechanism.
+
+3) Apply the SQL specification from `db/0014_zenvik_agent_fleet.sql` through the repository's managed Drizzle migration workflow. The project currently has migration 0013. Create the next additive migration and update the Drizzle journal/snapshot/schema as required by the existing workflow. Preserve every existing table and record. The SQL defines 14 additive `zenvik_fleet_*` tables plus restricted RLS, service-only RPCs, budget limits, leases, worker profiles and one public starter feed. Do not run ad hoc production DDL outside the migration process. Do not disable RLS. If a migration tool reports a conflict, inspect/reconcile rather than force-resetting the database.
+
+4) Apply the exact safe UI/CV patches:
+   - `patches/0002-cv-metadata-only.txt` to both `src/zenvik-agent/services/cvStorage.ts` and `src/zenvik-agent/imported/services/cvStorage.ts`. Ensure the CV sync request sends metadata only; no PDF bytes/base64/private CV content leaves the existing CV Vault.
+   - `patches/0003-relabel-worker-panel.txt` to both panel copies. Preserve layout, class names, styles, fonts and unrelated component logic. Only make listed exact replacements. If an exact old text is absent, leave it unchanged rather than guessing.
+   - `patches/0004-route-feature-name.txt` to `src/routes/zenvik-agent.tsx`.
+   - `patches/0005-remove-legacy-python-runtime.txt` for active runtime imports/calls. The old `jobhunter-agent/` directory may remain as a clearly unreferenced archive for historical reference, but no Lovable route, build, client, server module or scheduled task may import or run it.
+
+5) Confirm backend endpoint mapping. The old UI compatibility URLs remain available through the existing authenticated Cloud API:
+   - `/api/python-agent/status|companies|discover|analyze|draft|sync-cv|queue-action|poll-inbox`
+   - `/api/agent-fleet/*`
+   - `/api/ai/jobs/search`
+   - the listed `/api/jobs/*` batch/search/state routes.
+   The new code must not use root `zenvik-server.ts` or Express as the Lovable published runtime entry.
+
+6) Verify all security and evidence rules:
+   - Gemini is the Chief Orchestrator. Use direct server-side `GEMINI_API_KEY` through the official `@google/genai` SDK. Never expose the key in client code or logs. Default model is `gemini-4-hydrogen`; do not silently substitute another provider/model.
+   - Workers are deterministic evidence collectors and validators only. They may fetch approved public feeds/ATS/career pages, parse, normalize and return evidence. They cannot decide sponsorship, create vacancies, invent dates/emails, send email or mark applications submitted.
+   - Only `approved_at` and enabled sources run. Respect source `next_allowed_at`, crawl delay, robots.txt, 12-second timeout, redirect limit and 2 MB response limit. Do not bypass login, CAPTCHA, paywall or anti-bot controls. Custom source URLs are added only by an authorized admin.
+   - Every vacancy must have an exact public job URL, employer, title and source URL. Employer/career directory records are not vacancies. Leads remain separate from vacancies.
+   - Unknown or implausible publication dates stay unknown and do not enter the fresh/recent public feed. Never replace unknown dates with today's date.
+   - Sponsorship must use a valid verbatim quote from the listing description. No quote means unknown/manual review; no country immigration rules or sponsor lists may be treated as proof that a particular vacancy offers sponsorship.
+   - All new records without valid Gemini review remain `pending_ai_review` and are excluded from public job lists.
+   - Only authenticated admin can add/approve sources, trigger research or change global controls. User job actions, CV pointers and application state remain user-scoped.
+   - The job research system does not send emails. Gmail inbox poll returns an explicit unavailable status until independently connected/authorized. No auto-send and no fabricated 'submitted' state.
+
+7) Check runtime integrity and avoid overclaiming:
+   - Search active Lovable runtime source for `child_process`, `spawn('python3')`, `PYTHONPATH`, Python bridge startup, Python daemon, Docker/Python worker startup and any import from `jobhunter-agent/`. There must be no active Lovable runtime reference. The legacy bridge file is a disabled shim only.
+   - Search for direct Gemini calls from browser code; there must be none.
+   - Verify `GEMINI_API_KEY` and `LOVABLE_CRON_SECRET` as server secrets. Do not ask the user to paste keys into source files or chat. If missing, show only the secret name needed.
+   - Run the project's actual build, typecheck, lint and Vitest suite. Fix all failures caused by this integration; do not hide errors or skip failing tests.
+   - Inspect the complete final diff and confirm unrelated frontend files and existing user data are unchanged.
+   - Confirm scheduler route is protected by the existing `LOVABLE_CRON_SECRET` helper. Do not claim recurring background jobs run until a supported schedule has actually been registered and tested. If no approved scheduler is available, say so plainly.
+
+8) Final report must distinguish:
+   - files copied/changed,
+   - migration status,
+   - tests/build/typecheck that actually passed,
+   - secrets that are missing (names only),
+   - whether scheduler was actually scheduled,
+   - which modules remain unimplemented.
+   Do not claim production-ready or 100% complete without a live deployed verification.
+
+ARCHITECTURE TARGET
+Gemini plans and reviews batches. Deterministic TypeScript workers collect evidence. Lovable Cloud persists records, queues, budgets, cache and telemetry. Gemini quota failure does not stop evidence collection, but it does block publication as verified. Preserve all existing visual UI and unrelated ZENVIK functionality.

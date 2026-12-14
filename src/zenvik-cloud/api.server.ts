@@ -4,6 +4,7 @@ import { authenticate,ApiError,readDoc,writeDoc,listDocs,deleteDoc,requireAdmin,
 import { apiBody,isAllowedOrigin,safeId,conversationId,jobPreferences,onboarding,savedJob } from './security';
 import { generateText } from './ai.server';
 import { discoverJobs,jobBatch } from './jobs.server';
+import { handleZenvikAgentApi } from './agent-fleet.server';
 const json=(v:unknown,status=200)=>Response.json(v,{status});
 const object=(v:unknown):Record<string,unknown>=>v && typeof v==='object' && !Array.isArray(v) ? v as Record<string,unknown> : {};
 const missing=(feature:string)=>new ApiError(501,`${feature} is not yet migrated. No external action has been performed.`);
@@ -43,6 +44,9 @@ async function chatRoutes(ctx:Context,path:string,method:string,body:Record<stri
  throw missing('Personal AI tool integration');
 }
 async function dispatch(ctx:Context,path:string,method:string,body:Record<string,unknown>,url:URL):Promise<Response>{
+ // Gemini-supervised job research (agent fleet) answers these paths before the older handlers below.
+ const zenvikFleetPaths=path.startsWith('/api/python-agent/')||path.startsWith('/api/agent-fleet/')||path==='/api/ai/jobs/search'||['/api/jobs/batch','/api/jobs/continuous-feed','/api/jobs/continuous-status','/api/jobs/scheduler-status','/api/jobs/trigger-search','/api/jobs/search-now','/api/jobs/discover','/api/jobs/trigger-scheduled-search','/api/jobs/ai-flexible-search','/api/jobs/advance-batch','/api/jobs/dismiss','/api/jobs/mark-expired','/api/jobs/update-state','/api/jobs/apply'].includes(path);
+ if(zenvikFleetPaths)return handleZenvikAgentApi(ctx,path,method,body,url);
  if(path==='/api/certificates/admin-access'){await requireAdmin(ctx);return json({authorized:true});}
  if(path.includes('/admin/')){await requireAdmin(ctx);throw missing('Administrator workflow');}
  if(path==='/api/health'||path==='/healthz'){const {error}=await ctx.client.from('zen_workspace_documents').select('id').limit(1);if(error)throw error;return json({ok:true,success:true,backend:'Lovable Cloud',database:'connected',authentication:'verified',providers:providers(),gmailConfigured:false,pythonProcessSupported:false});}

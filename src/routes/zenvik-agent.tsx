@@ -20,7 +20,7 @@ const FEATURE_NAMES: [prefix: string, name: string][] = [
   ["/api/agent", "AI agent"],
   ["/api/interview", "Interviews"],
   ["/api/recipe-book", "Recipe library sync"],
-  ["/api/python-agent", "Python job hunter"],
+  ["/api/python-agent", "Gemini-supervised job research"],
   ["/api/finance", "Finance sync"],
   ["/api/validate-recipient", "Email checks"],
 ];

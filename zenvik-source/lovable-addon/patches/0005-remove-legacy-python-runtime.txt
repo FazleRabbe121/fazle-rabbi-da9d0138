@@ -1,0 +1,7 @@
+PATCH 0005 — Remove Python from the active Lovable application runtime
+
+1. Replace `src/zenvik-agent/server/pythonJobHunterBridge.ts` with the compatibility shim shipped in this package. The shim retains the old exported symbol for the legacy local Express entry, but has no child_process, spawn, filesystem, python executable, or bridge execution.
+2. Do not import `jobhunter-agent/` from any Lovable route, server module, client component, build script, or runtime service. The old directory may be retained temporarily as an unreferenced archive to avoid deleting historical local SQLite data, but it must not be copied into or executed by the Lovable runtime.
+3. Remove any active `child_process`, `spawn('python3')`, `PYTHONPATH`, Python bridge startup, Python daemon, Docker/Python worker startup, or `requirements.txt` runtime dependency if found. Preserve unrelated Docker/Android assets unless they are demonstrably Python-only.
+4. Update both imported and non-imported CV storage copies using PATCH 0002 so no CV base64 payload is sent to any research worker.
+5. Verify the Lovable route code is TypeScript-only and no server route imports `zenvik-server.ts` or `jobhunter-agent/`.

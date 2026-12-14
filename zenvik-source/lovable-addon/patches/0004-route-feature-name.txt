@@ -1,0 +1,11 @@
+PATCH 0004 — Remove the obsolete Python label from the feature-unavailable notice
+
+FILE: src/routes/zenvik-agent.tsx
+
+Replace:
+  ["/api/python-agent", "Python job hunter"],
+
+With:
+  ["/api/python-agent", "Gemini-supervised job research"],
+
+Do not change the route URL; it remains a compatibility endpoint and does not invoke Python.

@@ -1,0 +1,27 @@
+PATCH 0003 — Preserve the current panel design but make the feature truthful and Lovable-native
+
+Apply identical replacements to BOTH files:
+- src/zenvik-agent/components/PythonHybridAgentPanel.tsx
+- src/zenvik-agent/imported/components/PythonHybridAgentPanel.tsx
+
+Exact replacements:
+1. `id: number;` inside interface PythonCompany -> `id: string;`
+2. `useState<number | null>(null)` for expandedCompanyId -> `useState<string | null>(null)`
+3. `Python-First + Gemini Hybrid Engine` -> `Gemini-Supervised Cloud Research`
+4. `SQLite Persistent Queue Active` -> `Lovable Cloud Research Store`
+5. `International Hospitality Sponsorship & 4-Score Matching Engine` -> `Hospitality Employer Lead Directory`
+6. `Python Engine Discovery Complete: ${res.companies?.length || 0} hospitality employers scored across Priority Groups 1 & 2.` -> `Research run finished: ${res.saved || 0} vacancy records saved; ${res.pending_ai_review || 0} awaiting Gemini review. Only evidence-reviewed vacancies appear in Job Search.`
+7. `Synced active CV "${activeCvObj?.title || 'CV'}" to Python Agent.` -> `Registered active CV "${activeCvObj?.title || 'CV'}" with the research engine. The file stayed in CV Vault.`
+8. `SQLite Cache Hits` -> `Gemini Cache Hits (24h)`
+9. `Python-First Active` -> a dynamic status: `{engineStatus.gemini_configured ? 'Gemini key configured' : 'Gemini API key required'}`
+10. `Loading Python-First Hybrid Engine companies and 4-score evaluations...` -> `Loading employer leads and research engine status...`
+11. `No employers match the current filter. Click "Verify Priority Employers" to populate.` -> `No employer leads are indexed yet. Employer leads are separate from vacancies; only exact evidence-reviewed job listings appear in Job Search.`
+12. `View Python Draft & Permit Rules` -> `View Evidence & Permit Notes`
+13. `Verify Priority Employers` -> `Run Vacancy Research`
+14. `Scoring Employers...` -> `Collecting vacancy evidence...`
+15. In the 4 score cards, replace each `{c.<score_field>}%` display with a dash when the value is zero or missing, for these fields: `job_suitability_score`, `sponsorship_evidence_score`, `work_permit_feasibility_score`, `overall_priority_score`. Use `{c.job_suitability_score > 0 ? `${c.job_suitability_score}%` : '—'}` (and the corresponding field for each card). The current backend does not fabricate numeric scores.
+16. Change the "Cat A & B Verified" card title to `Sponsorship Evidence Records` and its number expression to `{engineStatus.stats?.sponsorship_evidence_count || 0}`. Keep the note `Explicit listing evidence only`.
+17. Change the "Daily Send Cap" card title to `Email Safety`, its numeric value to `No auto-send`, and its subtext to `Gmail OAuth and mail sending are not part of this research engine.` The fleet does not send mail.
+18. Change the "Application Drafts" card title to `Application Drafting`; display `On demand` rather than fabricated draft/queued totals; subtext `Generated only from reviewed vacancy records.`
+
+Keep the current routes `/api/python-agent/...` unchanged: they are compatibility URLs now served by the TypeScript Lovable Cloud API. Do not alter CSS, layout, fonts, or unrelated panel functionality. If any exact old phrase is absent in one of the two copies, leave that copy unchanged for that phrase; do not make approximate replacements.

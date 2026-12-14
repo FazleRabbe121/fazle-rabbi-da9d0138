@@ -23,7 +23,7 @@ import {
 import { syncActiveCVToPythonAgent, getActiveCVId, loadCVLibrary } from '../services/cvStorage';
 
 interface PythonCompany {
-  id: number;
+  id: string;
   name: string;
   website: string;
   domain: string;
@@ -102,7 +102,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
   const [filterCountry, setFilterCountry] = useState<string>('ALL');
   const [filterCategory, setFilterCategory] = useState<string>('ALL');
   const [filterRole, setFilterRole] = useState<string>('all');
-  const [expandedCompanyId, setExpandedCompanyId] = useState<number | null>(null);
+  const [expandedCompanyId, setExpandedCompanyId] = useState<string | null>(null);
 
   const notify = (msg: string) => {
     if (onShowToast) onShowToast(msg);
@@ -157,7 +157,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
 
       if (res?.ok) {
         notify(
-          `Python Engine Discovery Complete: ${res.companies?.length || 0} hospitality employers scored across Priority Groups 1 & 2.`
+          `Research run finished: ${res.saved || 0} vacancy records saved; ${res.pending_ai_review || 0} awaiting Gemini review. Only evidence-reviewed vacancies appear in Job Search.`
         );
         await fetchPythonData();
       }
@@ -209,17 +209,17 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-black uppercase tracking-wider">
-              Python-First + Gemini Hybrid Engine
+              Gemini-Supervised Cloud Research
             </span>
             <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">
-              SQLite Persistent Queue Active
+              Lovable Cloud Research Store
             </span>
             <span className="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">
               CV Gallery Synced: {activeCvObj?.title || 'Fazle Rabbi CV'}
             </span>
           </div>
           <h2 className="text-base sm:text-lg font-extrabold text-white">
-            International Hospitality Sponsorship & 4-Score Matching Engine
+            Hospitality Employer Lead Directory
           </h2>
           <p className="text-xs text-slate-400">
             Priority Group 1 (Poland, Portugal, Croatia, Netherlands, Malta, Spain, Luxembourg) & Priority Group 2 (UK — England, UK — Scotland, Australia, New Zealand) • 14 Hospitality Roles
@@ -231,7 +231,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
             type="button"
             onClick={() => {
               syncActiveCVToPythonAgent(selectedCvId || getActiveCVId());
-              notify(`Synced active CV "${activeCvObj?.title || 'CV'}" to Python Agent.`);
+              notify(`Registered active CV "${activeCvObj?.title || 'CV'}" with the research engine. The file stayed in CV Vault.`);
               fetchPythonData();
             }}
             className="px-3 py-2 rounded-xl border border-amber-500/40 hover:bg-amber-500/10 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition"
@@ -247,7 +247,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
             className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${discovering ? 'animate-spin' : ''}`} />
-            <span>{discovering ? 'Scoring Employers...' : 'Verify Priority Employers'}</span>
+            <span>{discovering ? 'Collecting vacancy evidence...' : 'Run Vacancy Research'}</span>
           </button>
 
           {engineStatus?.config?.paused ? (
@@ -284,20 +284,19 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div className="text-[10px] text-slate-400 uppercase font-bold">Cat A & B Verified</div>
+            <div className="text-[10px] text-slate-400 uppercase font-bold">Sponsorship Evidence Records</div>
             <div className="text-lg font-extrabold text-emerald-400 mt-0.5">
-              {(engineStatus.stats?.sponsorship_categories?.A || 0) +
-                (engineStatus.stats?.sponsorship_categories?.B || 0)}
+              {engineStatus.stats?.sponsorship_evidence_count || 0}
             </div>
-            <div className="text-[10px] text-slate-400">Evidence-Backed</div>
+            <div className="text-[10px] text-slate-400">Explicit listing evidence only</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div className="text-[10px] text-slate-400 uppercase font-bold">Application Drafts</div>
+            <div className="text-[10px] text-slate-400 uppercase font-bold">Application Drafting</div>
             <div className="text-lg font-extrabold text-indigo-300 mt-0.5">
-              {engineStatus.stats?.outbox?.draft || 0} Drafts / {engineStatus.stats?.outbox?.approved || 0} Queued
+              On demand
             </div>
-            <div className="text-[10px] text-slate-400">Mode: {engineStatus.config?.mode || 'approve'}</div>
+            <div className="text-[10px] text-slate-400">Generated only from reviewed vacancy records.</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
@@ -307,24 +306,24 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
               {engineStatus.gemini_telemetry?.daily_calls_limit || 300} Calls
             </div>
             <div className="text-[10px] text-emerald-400">
-              {engineStatus.gemini_telemetry?.cache_hits_today || 0} SQLite Cache Hits
+              {engineStatus.gemini_telemetry?.cache_hits_today || 0} Gemini Cache Hits (24h)
             </div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
             <div className="text-[10px] text-slate-400 uppercase font-bold">Fallback Resilience</div>
-            <div className="text-sm font-extrabold text-emerald-300 mt-0.5">Python-First Active</div>
+            <div className="text-sm font-extrabold text-emerald-300 mt-0.5">{engineStatus.gemini_configured ? 'Gemini key configured' : 'Gemini API key required'}</div>
             <div className="text-[10px] text-slate-400">
               Pending AI Queue: {engineStatus.gemini_telemetry?.pending_ai_queue_count || 0}
             </div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <div className="text-[10px] text-slate-400 uppercase font-bold">Daily Send Cap</div>
+            <div className="text-[10px] text-slate-400 uppercase font-bold">Email Safety</div>
             <div className="text-sm font-extrabold text-amber-300 mt-0.5">
-              {engineStatus.config?.sent_today || 0} / {engineStatus.config?.daily_cap || 40} Sent
+              No auto-send
             </div>
-            <div className="text-[10px] text-slate-400">Warm-up & MX Protected</div>
+            <div className="text-[10px] text-slate-400">Gmail OAuth and mail sending are not part of this research engine.</div>
           </div>
         </div>
       )}
@@ -416,11 +415,11 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
       <div className="space-y-3">
         {loading ? (
           <div className="p-6 text-center text-xs text-slate-400">
-            Loading Python-First Hybrid Engine companies and 4-score evaluations...
+            Loading employer leads and research engine status...
           </div>
         ) : companies.length === 0 ? (
           <div className="p-6 text-center text-xs text-slate-400">
-            No employers match the current filter. Click "Verify Priority Employers" to populate.
+            No employer leads are indexed yet. Employer leads are separate from vacancies; only exact evidence-reviewed job listings appear in Job Search.
           </div>
         ) : (
           companies.map((c) => {
@@ -484,19 +483,19 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
                   <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 shrink-0 min-w-[270px]">
                     <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
                       <div className="text-[9px] text-slate-400 uppercase font-bold">1. Job Suitability</div>
-                      <div className="text-sm font-black text-blue-400">{c.job_suitability_score}%</div>
+                      <div className="text-sm font-black text-blue-400">{c.job_suitability_score > 0 ? `${c.job_suitability_score}%` : '—'}</div>
                     </div>
                     <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
                       <div className="text-[9px] text-slate-400 uppercase font-bold">2. Sponsorship Evid.</div>
-                      <div className="text-sm font-black text-emerald-400">{c.sponsorship_evidence_score}%</div>
+                      <div className="text-sm font-black text-emerald-400">{c.sponsorship_evidence_score > 0 ? `${c.sponsorship_evidence_score}%` : '—'}</div>
                     </div>
                     <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
                       <div className="text-[9px] text-slate-400 uppercase font-bold">3. Permit Feasibility</div>
-                      <div className="text-sm font-black text-amber-400">{c.work_permit_feasibility_score}%</div>
+                      <div className="text-sm font-black text-amber-400">{c.work_permit_feasibility_score > 0 ? `${c.work_permit_feasibility_score}%` : '—'}</div>
                     </div>
                     <div className="p-2 rounded-xl bg-indigo-950/60 border border-indigo-500/40 text-center">
                       <div className="text-[9px] text-indigo-300 uppercase font-bold">4. Overall Priority</div>
-                      <div className="text-sm font-black text-white">{c.overall_priority_score}%</div>
+                      <div className="text-sm font-black text-white">{c.overall_priority_score > 0 ? `${c.overall_priority_score}%` : '—'}</div>
                     </div>
                   </div>
                 </div>
@@ -526,7 +525,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
                       onClick={() => setExpandedCompanyId(isExpanded ? null : c.id)}
                       className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold"
                     >
-                      {isExpanded ? 'Hide Draft & Details' : 'View Python Draft & Permit Rules'}
+                      {isExpanded ? 'Hide Draft & Details' : 'View Evidence & Permit Notes'}
                     </button>
 
                     {c.outbox && c.outbox.status === 'draft' && (

@@ -19,6 +19,7 @@ import { Route as ZenvikAgentRouteImport } from './routes/zenvik-agent'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicZenvikAgentSchedulerRouteImport } from './routes/api/public/zenvik-agent-scheduler'
 import { Route as ApiPublicZenvikHealthRouteImport } from './routes/api/public/zenvik-health'
 import { Route as ApiPublicZenvikSplatRouteImport } from './routes/api/public/zenvik/$'
 
@@ -72,6 +73,12 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicZenvikAgentSchedulerRoute =
+  ApiPublicZenvikAgentSchedulerRouteImport.update({
+    id: '/api/public/zenvik-agent-scheduler',
+    path: '/api/public/zenvik-agent-scheduler',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicZenvikHealthRoute = ApiPublicZenvikHealthRouteImport.update({
   id: '/api/public/zenvik-health',
   path: '/api/public/zenvik-health',
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/zenvik-agent-scheduler': typeof ApiPublicZenvikAgentSchedulerRoute
   '/api/public/zenvik-health': typeof ApiPublicZenvikHealthRoute
   '/api/public/zenvik/$': typeof ApiPublicZenvikSplatRoute
 }
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/zenvik-agent-scheduler': typeof ApiPublicZenvikAgentSchedulerRoute
   '/api/public/zenvik-health': typeof ApiPublicZenvikHealthRoute
   '/api/public/zenvik/$': typeof ApiPublicZenvikSplatRoute
 }
@@ -121,6 +130,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/zenvik-agent-scheduler': typeof ApiPublicZenvikAgentSchedulerRoute
   '/api/public/zenvik-health': typeof ApiPublicZenvikHealthRoute
   '/api/public/zenvik/$': typeof ApiPublicZenvikSplatRoute
 }
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/.lovable/oauth/consent'
+    | '/api/public/zenvik-agent-scheduler'
     | '/api/public/zenvik-health'
     | '/api/public/zenvik/$'
   fileRoutesByTo: FileRoutesByTo
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/.lovable/oauth/consent'
+    | '/api/public/zenvik-agent-scheduler'
     | '/api/public/zenvik-health'
     | '/api/public/zenvik/$'
   id:
@@ -163,6 +175,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/dashboard'
     | '/.lovable/oauth/consent'
+    | '/api/public/zenvik-agent-scheduler'
     | '/api/public/zenvik-health'
     | '/api/public/zenvik/$'
   fileRoutesById: FileRoutesById
@@ -177,6 +190,7 @@ export interface RootRouteChildren {
   ZenvikAgentRoute: typeof ZenvikAgentRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicZenvikAgentSchedulerRoute: typeof ApiPublicZenvikAgentSchedulerRoute
   ApiPublicZenvikHealthRoute: typeof ApiPublicZenvikHealthRoute
   ApiPublicZenvikSplatRoute: typeof ApiPublicZenvikSplatRoute
 }
@@ -253,6 +267,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/zenvik-agent-scheduler': {
+      id: '/api/public/zenvik-agent-scheduler'
+      path: '/api/public/zenvik-agent-scheduler'
+      fullPath: '/api/public/zenvik-agent-scheduler'
+      preLoaderRoute: typeof ApiPublicZenvikAgentSchedulerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/zenvik-health': {
       id: '/api/public/zenvik-health'
       path: '/api/public/zenvik-health'
@@ -292,6 +313,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicZenvikAgentSchedulerRoute: ApiPublicZenvikAgentSchedulerRoute,
   ApiPublicZenvikHealthRoute: ApiPublicZenvikHealthRoute,
   ApiPublicZenvikSplatRoute: ApiPublicZenvikSplatRoute,
 }

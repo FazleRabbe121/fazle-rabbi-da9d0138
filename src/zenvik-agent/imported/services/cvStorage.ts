@@ -682,23 +682,23 @@ export function getActiveCVId(): string {
 export function syncActiveCVToPythonAgent(cvId?: string): void {
   if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
   try {
-    const payload = getCVAttachmentPayload(cvId);
-    if (!payload || !payload.base64) return;
-    const docItem = payload.cvDocument;
+    const selectedId = cvId || getActiveCVId();
+    const docItem = loadCVLibrary().find(item => item.id === selectedId);
+    if (!docItem) return;
+    // Register a metadata pointer only. CV bytes remain in the existing private CV Vault.
     fetch('/api/python-agent/sync-cv', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        cv_id: docItem?.id || cvId || 'cv-bartender-primary',
-        title: docItem?.title || payload.filename,
-        filename: payload.filename,
-        role_target: docItem?.roleSubtitle || docItem?.data?.professionalTitle || 'Bartender, Barista, Waiter',
-        base64_data: payload.base64,
+        cv_id: docItem.id,
+        title: docItem.title || docItem.fileName || 'CV',
+        filename: docItem.fileName || 'CV.pdf',
+        role_target: docItem.roleSubtitle || docItem.data?.professionalTitle || 'Bartender, Barista, Waiter',
         is_active: true,
       }),
     }).catch(() => {});
   } catch {
-    // non-blocking background sync
+    // Non-blocking metadata registration; no file bytes are sent.
   }
 }
 

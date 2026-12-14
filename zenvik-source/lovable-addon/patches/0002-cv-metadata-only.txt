@@ -1,0 +1,32 @@
+PATCH 0002 — Keep CV Vault as the single source of truth; never transfer CV bytes to the research worker
+
+Apply to BOTH files (the imported copy is the copy mounted by ZenvikAgentApp):
+- src/zenvik-agent/services/cvStorage.ts
+- src/zenvik-agent/imported/services/cvStorage.ts
+
+Replace the complete existing `export function syncActiveCVToPythonAgent(cvId?: string): void { ... }` function with:
+
+export function syncActiveCVToPythonAgent(cvId?: string): void {
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
+  try {
+    const selectedId = cvId || getActiveCVId();
+    const docItem = loadCVLibrary().find(item => item.id === selectedId);
+    if (!docItem) return;
+    // Register a metadata pointer only. CV bytes remain in the existing private CV Vault.
+    fetch('/api/python-agent/sync-cv', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        cv_id: docItem.id,
+        title: docItem.title || docItem.fileName || 'CV',
+        filename: docItem.fileName || 'CV.pdf',
+        role_target: docItem.roleSubtitle || docItem.data?.professionalTitle || 'Bartender, Barista, Waiter',
+        is_active: true,
+      }),
+    }).catch(() => {});
+  } catch {
+    // Non-blocking metadata registration; no file bytes are sent.
+  }
+}
+
+Do not call getCVAttachmentPayload() from this function. Do not send base64_data, dataUrl, PDF bytes, or private CV content to the research engine.
