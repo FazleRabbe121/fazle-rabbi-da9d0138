@@ -40,8 +40,8 @@ export interface VerifiedEmailResolution {
   verificationDate: string;
   confidence: ContactConfidenceLevel;
   contactStatus: 'Verified Hiring Contact' | 'Unverified' | 'No verified hiring contact found';
-  officialPortalUrl?: string;
-  bouncePreventionNote?: string;
+  officialPortalUrl?: string | undefined;
+  bouncePreventionNote?: string | undefined;
   isNonHiringAliasRejected?: boolean;
 }
 
