@@ -28,10 +28,10 @@ describe('ZENVIK public source parsers', () => {
     </channel></rss>`;
     const jobs = parseXmlFeed(xml, 'https://feed.example/jobs.xml');
     expect(jobs).toHaveLength(1);
-    expect(jobs[0].title).toBe('Bartender');
-    expect(jobs[0].employerName).toBe('Hotel Example');
-    expect(jobs[0].jobUrl).toBe('https://hotel.example/jobs/42');
-    expect(jobs[0].publishedAt).toContain('2026-12-12');
+    expect(jobs[0]?.title).toBe('Bartender');
+    expect(jobs[0]?.employerName).toBe('Hotel Example');
+    expect(jobs[0]?.jobUrl).toBe('https://hotel.example/jobs/42');
+    expect(jobs[0]?.publishedAt).toContain('2026-12-12');
   });
 
   it('extracts exact JobPosting JSON-LD URLs and country codes without inventing fields', () => {
@@ -47,10 +47,10 @@ describe('ZENVIK public source parsers', () => {
     })}</script></html>`;
     const jobs = jsonLdJobs(html, source);
     expect(jobs).toHaveLength(1);
-    expect(jobs[0].title).toBe('Bartender');
-    expect(jobs[0].countryCode).toBe('CY');
-    expect(jobs[0].countryName).toBe('Cyprus');
-    expect(jobs[0].jobUrl).toBe('https://hotel.example/jobs/42');
+    expect(jobs[0]?.title).toBe('Bartender');
+    expect(jobs[0]?.countryCode).toBe('CY');
+    expect(jobs[0]?.countryName).toBe('Cyprus');
+    expect(jobs[0]?.jobUrl).toBe('https://hotel.example/jobs/42');
   });
 
   it('does not turn a career landing page into a vacancy without JobPosting structured data', () => {

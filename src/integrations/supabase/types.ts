@@ -1283,6 +1283,734 @@ export type Database = {
         }
         Relationships: []
       }
+      zenvik_fleet_ai_cache: {
+        Row: {
+          cache_key: string
+          created_at: string
+          expires_at: string
+          operation: string
+          response_json: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cache_key: string
+          created_at?: string
+          expires_at: string
+          operation: string
+          response_json: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          cache_key?: string
+          created_at?: string
+          expires_at?: string
+          operation?: string
+          response_json?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      zenvik_fleet_ai_usage: {
+        Row: {
+          created_at: string
+          duration_ms: number
+          error_message: string | null
+          estimated_input_chars: number
+          estimated_input_tokens: number
+          estimated_output_chars: number
+          estimated_output_tokens: number
+          id: number
+          operation: string
+          provider: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          duration_ms?: number
+          error_message?: string | null
+          estimated_input_chars?: number
+          estimated_input_tokens?: number
+          estimated_output_chars?: number
+          estimated_output_tokens?: number
+          id?: never
+          operation: string
+          provider?: string
+          status: string
+        }
+        Update: {
+          created_at?: string
+          duration_ms?: number
+          error_message?: string | null
+          estimated_input_chars?: number
+          estimated_input_tokens?: number
+          estimated_output_chars?: number
+          estimated_output_tokens?: number
+          id?: never
+          operation?: string
+          provider?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      zenvik_fleet_control: {
+        Row: {
+          daily_fetch_limit: number
+          daily_gemini_call_limit: number
+          id: boolean
+          max_sources_per_run: number
+          paused: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          daily_fetch_limit?: number
+          daily_gemini_call_limit?: number
+          id?: boolean
+          max_sources_per_run?: number
+          paused?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          daily_fetch_limit?: number
+          daily_gemini_call_limit?: number
+          id?: boolean
+          max_sources_per_run?: number
+          paused?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      zenvik_fleet_daily_budgets: {
+        Row: {
+          budget_date: string
+          fetch_requests_used: number
+          gemini_calls_used: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget_date?: string
+          fetch_requests_used?: number
+          gemini_calls_used?: number
+          updated_at?: string
+        }
+        Update: {
+          budget_date?: string
+          fetch_requests_used?: number
+          gemini_calls_used?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      zenvik_fleet_employer_leads: {
+        Row: {
+          careers_url: string | null
+          city: string | null
+          company_name: string
+          contact_email_candidates: NonNullable<Json>
+          contact_email_status: string
+          country_code: string | null
+          country_name: string | null
+          created_at: string
+          discovered_by_worker: string | null
+          discovery_source: string
+          id: string
+          industry_tags: string[]
+          last_checked_at: string | null
+          lead_status: string
+          lead_type: string
+          next_check_at: string
+          region_key: string
+          stable_key: string
+          updated_at: string
+          website_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          careers_url?: string | null
+          city?: string | null
+          company_name: string
+          contact_email_candidates?: NonNullable<Json>
+          contact_email_status?: string
+          country_code?: string | null
+          country_name?: string | null
+          created_at?: string
+          discovered_by_worker?: string | null
+          discovery_source: string
+          id?: string
+          industry_tags?: string[]
+          last_checked_at?: string | null
+          lead_status?: string
+          lead_type: string
+          next_check_at?: string
+          region_key: string
+          stable_key: string
+          updated_at?: string
+          website_url: string
+        }
+        Update: {
+          careers_url?: string | null
+          city?: string | null
+          company_name?: string
+          contact_email_candidates?: NonNullable<Json>
+          contact_email_status?: string
+          country_code?: string | null
+          country_name?: string | null
+          created_at?: string
+          discovered_by_worker?: string | null
+          discovery_source?: string
+          id?: string
+          industry_tags?: string[]
+          last_checked_at?: string | null
+          lead_status?: string
+          lead_type?: string
+          next_check_at?: string
+          region_key?: string
+          stable_key?: string
+          updated_at?: string
+          website_url?: string
+        }
+        Relationships: []
+      }
+      zenvik_fleet_events: {
+        Row: {
+          created_at: string
+          details: NonNullable<Json>
+          event_type: string
+          id: number
+          level: string
+          message: string
+          source_key: string | null
+          worker_key: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: NonNullable<Json>
+          event_type: string
+          id?: never
+          level: string
+          message: string
+          source_key?: string | null
+          worker_key?: string | null
+        }
+        Update: {
+          created_at?: string
+          details?: NonNullable<Json>
+          event_type?: string
+          id?: never
+          level?: string
+          message?: string
+          source_key?: string | null
+          worker_key?: string | null
+        }
+        Relationships: []
+      }
+      zenvik_fleet_jobs: {
+        Row: {
+          ai_relevance_score: number | null
+          ai_review_reason: string | null
+          ai_review_status: string
+          ai_reviewed_at: string | null
+          city: string | null
+          country_code: string | null
+          country_name: string | null
+          created_at: string
+          description_text: string
+          employer_name: string
+          employment_type: string | null
+          external_id: string
+          first_seen_at: string
+          freshness_status: string
+          id: string
+          job_url: string
+          last_seen_at: string
+          last_verified_at: string | null
+          location_text: string | null
+          next_verify_at: string
+          profession_tags: string[]
+          published_at: string | null
+          published_date_status: string
+          raw_payload: NonNullable<Json>
+          raw_source_hash: string | null
+          region_key: string
+          salary_text: string | null
+          source_id: string | null
+          source_key: string
+          source_name: string
+          source_provider: string
+          source_status: string
+          source_url: string
+          sponsorship_evidence: NonNullable<Json>
+          sponsorship_reason: string | null
+          sponsorship_status: string
+          stable_key: string
+          title: string
+          updated_at: string
+          valid_through: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_relevance_score?: number | null
+          ai_review_reason?: string | null
+          ai_review_status?: string
+          ai_reviewed_at?: string | null
+          city?: string | null
+          country_code?: string | null
+          country_name?: string | null
+          created_at?: string
+          description_text?: string
+          employer_name: string
+          employment_type?: string | null
+          external_id: string
+          first_seen_at?: string
+          freshness_status?: string
+          id?: string
+          job_url: string
+          last_seen_at?: string
+          last_verified_at?: string | null
+          location_text?: string | null
+          next_verify_at?: string
+          profession_tags?: string[]
+          published_at?: string | null
+          published_date_status?: string
+          raw_payload?: NonNullable<Json>
+          raw_source_hash?: string | null
+          region_key: string
+          salary_text?: string | null
+          source_id?: string | null
+          source_key: string
+          source_name: string
+          source_provider: string
+          source_status?: string
+          source_url: string
+          sponsorship_evidence?: NonNullable<Json>
+          sponsorship_reason?: string | null
+          sponsorship_status?: string
+          stable_key: string
+          title: string
+          updated_at?: string
+          valid_through?: string | null
+        }
+        Update: {
+          ai_relevance_score?: number | null
+          ai_review_reason?: string | null
+          ai_review_status?: string
+          ai_reviewed_at?: string | null
+          city?: string | null
+          country_code?: string | null
+          country_name?: string | null
+          created_at?: string
+          description_text?: string
+          employer_name?: string
+          employment_type?: string | null
+          external_id?: string
+          first_seen_at?: string
+          freshness_status?: string
+          id?: string
+          job_url?: string
+          last_seen_at?: string
+          last_verified_at?: string | null
+          location_text?: string | null
+          next_verify_at?: string
+          profession_tags?: string[]
+          published_at?: string | null
+          published_date_status?: string
+          raw_payload?: NonNullable<Json>
+          raw_source_hash?: string | null
+          region_key?: string
+          salary_text?: string | null
+          source_id?: string | null
+          source_key?: string
+          source_name?: string
+          source_provider?: string
+          source_status?: string
+          source_url?: string
+          sponsorship_evidence?: NonNullable<Json>
+          sponsorship_reason?: string | null
+          sponsorship_status?: string
+          stable_key?: string
+          title?: string
+          updated_at?: string
+          valid_through?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zenvik_fleet_jobs_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "zenvik_fleet_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      zenvik_fleet_leases: {
+        Row: {
+          expires_at: string
+          lease_key: string
+          lease_token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string
+          lease_key: string
+          lease_token: string
+          updated_at?: string
+        }
+        Update: {
+          expires_at?: string
+          lease_key?: string
+          lease_token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      zenvik_fleet_runs: {
+        Row: {
+          finished_at: string | null
+          id: string
+          pending_ai_review: number
+          planner_error: string | null
+          planner_status: string
+          raw_items_seen: number
+          requested_country_codes: string[]
+          requested_roles: string[]
+          run_metadata: NonNullable<Json>
+          source_errors: NonNullable<Json>
+          sources_fetched: number
+          sources_planned: number
+          started_at: string
+          status: string
+          trigger_type: string
+          triggered_by: string | null
+          vacancies_rejected: number
+          vacancies_saved: number
+        }
+        ComputedFields: never
+        Insert: {
+          finished_at?: string | null
+          id?: string
+          pending_ai_review?: number
+          planner_error?: string | null
+          planner_status?: string
+          raw_items_seen?: number
+          requested_country_codes?: string[]
+          requested_roles?: string[]
+          run_metadata?: NonNullable<Json>
+          source_errors?: NonNullable<Json>
+          sources_fetched?: number
+          sources_planned?: number
+          started_at?: string
+          status?: string
+          trigger_type: string
+          triggered_by?: string | null
+          vacancies_rejected?: number
+          vacancies_saved?: number
+        }
+        Update: {
+          finished_at?: string | null
+          id?: string
+          pending_ai_review?: number
+          planner_error?: string | null
+          planner_status?: string
+          raw_items_seen?: number
+          requested_country_codes?: string[]
+          requested_roles?: string[]
+          run_metadata?: NonNullable<Json>
+          source_errors?: NonNullable<Json>
+          sources_fetched?: number
+          sources_planned?: number
+          started_at?: string
+          status?: string
+          trigger_type?: string
+          triggered_by?: string | null
+          vacancies_rejected?: number
+          vacancies_saved?: number
+        }
+        Relationships: []
+      }
+      zenvik_fleet_sources: {
+        Row: {
+          approved_at: string | null
+          board_identifier: string | null
+          country_codes: string[]
+          crawl_delay_seconds: number
+          created_at: string
+          employer_name: string | null
+          enabled: boolean
+          failure_streak: number
+          id: string
+          last_error: string | null
+          last_failure_at: string | null
+          last_http_status: number | null
+          last_success_at: string | null
+          next_allowed_at: string
+          profession_tags: string[]
+          provider_key: string
+          region_key: string
+          robots_required: boolean
+          source_key: string
+          source_metadata: NonNullable<Json>
+          source_name: string
+          source_url: string
+          trust_level: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          board_identifier?: string | null
+          country_codes?: string[]
+          crawl_delay_seconds?: number
+          created_at?: string
+          employer_name?: string | null
+          enabled?: boolean
+          failure_streak?: number
+          id?: string
+          last_error?: string | null
+          last_failure_at?: string | null
+          last_http_status?: number | null
+          last_success_at?: string | null
+          next_allowed_at?: string
+          profession_tags?: string[]
+          provider_key: string
+          region_key: string
+          robots_required?: boolean
+          source_key: string
+          source_metadata?: NonNullable<Json>
+          source_name: string
+          source_url: string
+          trust_level?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          board_identifier?: string | null
+          country_codes?: string[]
+          crawl_delay_seconds?: number
+          created_at?: string
+          employer_name?: string | null
+          enabled?: boolean
+          failure_streak?: number
+          id?: string
+          last_error?: string | null
+          last_failure_at?: string | null
+          last_http_status?: number | null
+          last_success_at?: string | null
+          next_allowed_at?: string
+          profession_tags?: string[]
+          provider_key?: string
+          region_key?: string
+          robots_required?: boolean
+          source_key?: string
+          source_metadata?: NonNullable<Json>
+          source_name?: string
+          source_url?: string
+          trust_level?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      zenvik_fleet_user_cv_refs: {
+        Row: {
+          created_at: string
+          cv_id: string
+          filename: string | null
+          id: string
+          is_active: boolean
+          role_target: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          cv_id: string
+          filename?: string | null
+          id?: string
+          is_active?: boolean
+          role_target?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          cv_id?: string
+          filename?: string | null
+          id?: string
+          is_active?: boolean
+          role_target?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zenvik_fleet_user_job_actions: {
+        Row: {
+          action_metadata: NonNullable<Json>
+          action_type: string
+          application_id: string | null
+          created_at: string
+          id: string
+          job_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action_metadata?: NonNullable<Json>
+          action_type: string
+          application_id?: string | null
+          created_at?: string
+          id?: string
+          job_id: string
+          user_id: string
+        }
+        Update: {
+          action_metadata?: NonNullable<Json>
+          action_type?: string
+          application_id?: string | null
+          created_at?: string
+          id?: string
+          job_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zenvik_fleet_user_job_actions_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "zenvik_fleet_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      zenvik_fleet_worker_runs: {
+        Row: {
+          error_message: string | null
+          finished_at: string | null
+          id: string
+          items_seen: number
+          jobs_upserted: number
+          run_id: string | null
+          run_metadata: NonNullable<Json>
+          source_count: number
+          source_key: string | null
+          started_at: string
+          status: string
+          worker_key: string
+          worker_kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          error_message?: string | null
+          finished_at?: string | null
+          id?: string
+          items_seen?: number
+          jobs_upserted?: number
+          run_id?: string | null
+          run_metadata?: NonNullable<Json>
+          source_count?: number
+          source_key?: string | null
+          started_at?: string
+          status: string
+          worker_key: string
+          worker_kind: string
+        }
+        Update: {
+          error_message?: string | null
+          finished_at?: string | null
+          id?: string
+          items_seen?: number
+          jobs_upserted?: number
+          run_id?: string | null
+          run_metadata?: NonNullable<Json>
+          source_count?: number
+          source_key?: string | null
+          started_at?: string
+          status?: string
+          worker_key?: string
+          worker_kind?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zenvik_fleet_worker_runs_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "zenvik_fleet_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      zenvik_fleet_workers: {
+        Row: {
+          cadence_seconds: number
+          consecutive_failures: number
+          created_at: string
+          enabled: boolean
+          id: string
+          last_error: string | null
+          last_run_at: string | null
+          next_run_at: string
+          profession_key: string
+          region_key: string
+          status: string
+          total_runs: number
+          updated_at: string
+          worker_config: NonNullable<Json>
+          worker_key: string
+          worker_kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          cadence_seconds?: number
+          consecutive_failures?: number
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_error?: string | null
+          last_run_at?: string | null
+          next_run_at?: string
+          profession_key?: string
+          region_key: string
+          status?: string
+          total_runs?: number
+          updated_at?: string
+          worker_config?: NonNullable<Json>
+          worker_key: string
+          worker_kind: string
+        }
+        Update: {
+          cadence_seconds?: number
+          consecutive_failures?: number
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_error?: string | null
+          last_run_at?: string | null
+          next_run_at?: string
+          profession_key?: string
+          region_key?: string
+          status?: string
+          total_runs?: number
+          updated_at?: string
+          worker_config?: NonNullable<Json>
+          worker_key?: string
+          worker_kind?: string
+        }
+        Relationships: []
+      }
       zenvik_guest_sessions: {
         Row: {
           ai_requests_count: number
@@ -1914,6 +2642,18 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      zenvik_fleet_acquire_lease: {
+        Args: { p_lease_key: string; p_ttl_seconds?: number }
+        Returns: string
+      }
+      zenvik_fleet_release_lease: {
+        Args: { p_lease_key: string; p_lease_token: string }
+        Returns: boolean
+      }
+      zenvik_fleet_reserve_budget: {
+        Args: { p_kind: string; p_units?: number }
+        Returns: Json
       }
       zenvik_guest_session_valid: {
         Args: { _client_fingerprint: string; _guest_id: string }

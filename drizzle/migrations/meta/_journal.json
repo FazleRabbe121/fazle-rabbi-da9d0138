@@ -99,6 +99,20 @@
       "when": 1796833352300,
       "tag": "0013_zenvik_phase1_explicit_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797337756108,
+      "tag": "0014_zenvik_agent_fleet",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797337852128,
+      "tag": "0015_fleet_action_integrity",
+      "breakpoints": true
     }
   ]
 }

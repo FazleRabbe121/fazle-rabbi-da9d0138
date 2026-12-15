@@ -1,0 +1,5 @@
+CREATE INDEX IF NOT EXISTS zenvik_fleet_worker_runs_run_id_idx ON public.zenvik_fleet_worker_runs(run_id);
+CREATE INDEX IF NOT EXISTS zenvik_fleet_jobs_source_id_idx ON public.zenvik_fleet_jobs(source_id);
+CREATE INDEX IF NOT EXISTS zenvik_fleet_user_job_actions_job_id_idx ON public.zenvik_fleet_user_job_actions(job_id);
+CREATE OR REPLACE FUNCTION public.zenvik_fleet_action_guard() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN IF NEW.action_type = 'applied' THEN RAISE EXCEPTION 'A verified submission workflow is required; research actions cannot establish a sent application'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER zenvik_fleet_actions_guard BEFORE INSERT OR UPDATE ON public.zenvik_fleet_user_job_actions FOR EACH ROW EXECUTE FUNCTION public.zenvik_fleet_action_guard();

@@ -1,6 +1,13 @@
 # Roadmap — ZENVIK-AGENT migration to Lovable Cloud
 Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate from the Recipe Book.
 
+## Master ZIP Gemini JobHunter integration
+- [x] Merge TypeScript fleet, authenticated dispatcher, CV metadata and existing panel patches
+- [x] Inspect migration history and apply additive fleet migration with private-area RLS
+- [ ] Verify typecheck, targeted tests, routes, authenticated screens and mobile layout
+- [ ] Live Gemini review — requires GEMINI_API_KEY
+- [ ] Recurring scheduler — not registered; no always-on workers or auto-send
+
 ## Rebuild remaining ZENVIK AI backend on Lovable Cloud (current request; owner priority: jobs first)
 - [ ] Jobs: discovery sources, batch/advance, save/dismiss/expire, application records and history, status screens — verify in the running app
 - [ ] ZENVIK Recipe Book: CRUD, categories, search, photo-to-recipe, assistant, presentation image (pure logic already copied to src/zenvik-cloud/recipe-book-logic.ts, not wired yet)

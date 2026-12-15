@@ -58,3 +58,7 @@ use the editor.
 - ZENVIK roles stay in protected `user_roles`; encrypted Gmail/Gemini columns, guest sessions and OAuth states are backend-only, while safe connection fields are column-granted to their owner.
 - New Cloud HTTP endpoints use TanStack server routes, never new Edge Functions; `/api/public/zenvik-health` uses Web Crypto and an atomic backend-only database probe to avoid touching user data.
 - ZENVIK guest expiry and OAuth state consumption are database-enforced; readiness reports must distinguish prepared storage/encryption from implemented workflows.
+
+- ZENVIK fleet routes merge through the authenticated compatibility dispatcher; privileged collection/configuration requires protected admin roles, while bounded reviewed-job reads preserve the private-area gate.
+- Fleet research uses the owner-requested server-side Gemini SDK/key and configurable model; deterministic source evidence and exact sponsorship quotes gate results, never model memory or employer leads.
+- Fleet scheduler lives under /api/public/zenvik-agent-scheduler with managed cron authentication; installed endpoints never imply a registered recurring schedule.

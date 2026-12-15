@@ -113,7 +113,7 @@ function parseXmlValue(block: string, names: string[]): string {
   for (const name of names) {
     const regex = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i');
     const match = regex.exec(block);
-    if (match) return cleanText(match[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').replace(/<[^>]+>/g, ' '), 2_000)
+    if (match?.[1]) return cleanText(match[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').replace(/<[^>]+>/g, ' '), 2_000)
       .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
   }
   return '';
@@ -197,82 +197,82 @@ function countryCodeFromValue(value: unknown): string | null {
 
 
 function normalizeArbeitnow(row: Record<string, any>, source: RegisteredJobSource): RawJobCandidate | null {
-  const jobUrl = safeHttpsUrl(row.url);
+  const jobUrl = safeHttpsUrl(row['url']);
   if (!jobUrl) return null;
-  const locationText = getString(row.location, 300);
+  const locationText = getString(row['location'], 300);
   const location = countryFromLocation(locationText);
   return {
-    externalId: getString(row.slug || row.id || jobUrl, 300),
-    title: getString(row.title, 300),
-    employerName: getString(row.company_name, 300),
+    externalId: getString(row['slug'] || row['id'] || jobUrl, 300),
+    title: getString(row['title'], 300),
+    employerName: getString(row['company_name'], 300),
     city: location.city, countryCode: location.code, countryName: location.name,
     locationText,
-    descriptionText: stripHtml(row.description, 12_000),
+    descriptionText: stripHtml(row['description'], 12_000),
     jobUrl, sourceUrl: source.source_url,
-    publishedAt: parseSourceDate(row.created_at),
+    publishedAt: parseSourceDate(row['created_at']),
     validThrough: null,
-    employmentType: getString(asArray(row.job_types).join(', '), 200) || null,
+    employmentType: getString(asArray(row['job_types']).join(', '), 200) || null,
     salaryText: null,
-    tags: safeTagArray(row.tags),
+    tags: safeTagArray(row['tags']),
     rawPayload: row,
   };
 }
 
 function normalizeGreenhouse(row: Record<string, any>, source: RegisteredJobSource): RawJobCandidate | null {
-  const jobUrl = safeHttpsUrl(row.absolute_url);
+  const jobUrl = safeHttpsUrl(row['absolute_url']);
   if (!jobUrl) return null;
-  const offices = asArray(row.offices).map(x => asObject(x));
-  const locationText = getString(offices.map(x => x.location || x.name).filter(Boolean).join(' · ') || asObject(row.location).name, 500);
+  const offices = asArray(row['offices']).map(x => asObject(x));
+  const locationText = getString(offices.map(x => x['location'] || x['name']).filter(Boolean).join(' · ') || asObject(row['location'])['name'], 500);
   const location = countryFromLocation(locationText);
   return {
-    externalId: getString(row.id || jobUrl, 300), title: getString(row.title, 300),
+    externalId: getString(row['id'] || jobUrl, 300), title: getString(row['title'], 300),
     employerName: source.employer_name || getString(source.source_metadata['employer_name'], 300),
     city: location.city, countryCode: location.code, countryName: location.name, locationText,
-    descriptionText: stripHtml(row.content, 12_000), jobUrl, sourceUrl: source.source_url,
+    descriptionText: stripHtml(row['content'], 12_000), jobUrl, sourceUrl: source.source_url,
     // Greenhouse's updated_at is not assumed to be publication date.
-    publishedAt: parseSourceDate(row.first_published || row.first_published_at),
+    publishedAt: parseSourceDate(row['first_published'] || row['first_published_at']),
     validThrough: null, employmentType: null, salaryText: null,
-    tags: [getString(row.departments?.[0]?.name, 100), getString(row.offices?.[0]?.name, 100)].filter(Boolean), rawPayload: row,
+    tags: [getString(row['departments']?.[0]?.name, 100), getString(row['offices']?.[0]?.name, 100)].filter(Boolean), rawPayload: row,
   };
 }
 
 function normalizeLever(row: Record<string, any>, source: RegisteredJobSource): RawJobCandidate | null {
-  const jobUrl = safeHttpsUrl(row.hostedUrl || row.applyUrl);
+  const jobUrl = safeHttpsUrl(row['hostedUrl'] || row['applyUrl']);
   if (!jobUrl) return null;
-  const categories = asObject(row.categories);
-  const locationText = getString(categories.location || categories.allLocations, 500);
+  const categories = asObject(row['categories']);
+  const locationText = getString(categories['location'] || categories['allLocations'], 500);
   const location = countryFromLocation(locationText);
   return {
-    externalId: getString(row.id || jobUrl, 300), title: getString(row.text, 300),
+    externalId: getString(row['id'] || jobUrl, 300), title: getString(row['text'], 300),
     employerName: source.employer_name || getString(source.source_metadata['employer_name'], 300),
     city: location.city, countryCode: location.code, countryName: location.name,
     locationText,
-    descriptionText: stripHtml([row.descriptionPlain, row.description, row.additionalPlain, row.additional].filter(Boolean).join('\n'), 12_000),
+    descriptionText: stripHtml([row['descriptionPlain'], row['description'], row['additionalPlain'], row['additional']].filter(Boolean).join('\n'), 12_000),
     jobUrl, sourceUrl: source.source_url,
-    publishedAt: parseSourceDate(row.createdAt), validThrough: null,
-    employmentType: getString(categories.commitment, 200) || null,
-    salaryText: null, tags: [categories.team, categories.department].map((v: unknown) => getString(v, 100)).filter(Boolean), rawPayload: row,
+    publishedAt: parseSourceDate(row['createdAt']), validThrough: null,
+    employmentType: getString(categories['commitment'], 200) || null,
+    salaryText: null, tags: [categories['team'], categories['department']].map((v: unknown) => getString(v, 100)).filter(Boolean), rawPayload: row,
   };
 }
 
 function normalizeAshby(row: Record<string, any>, source: RegisteredJobSource): RawJobCandidate | null {
-  if (row.isListed === false) return null;
-  const jobUrl = safeHttpsUrl(row.jobUrl || row.applyUrl);
+  if (row['isListed'] === false) return null;
+  const jobUrl = safeHttpsUrl(row['jobUrl'] || row['applyUrl']);
   if (!jobUrl) return null;
-  const address = asObject(asObject(row.address).postalAddress);
-  const countryName = getString(address.addressCountry, 100) || null;
-  const countryCode = countryCodeFromValue(address.addressCountry);
+  const address = asObject(asObject(row['address'])['postalAddress']);
+  const countryName = getString(address['addressCountry'], 100) || null;
+  const countryCode = countryCodeFromValue(address['addressCountry']);
   return {
-    externalId: getString(row.id || jobUrl, 300), title: getString(row.title, 300),
+    externalId: getString(row['id'] || jobUrl, 300), title: getString(row['title'], 300),
     employerName: source.employer_name || getString(source.source_metadata['employer_name'], 300),
-    city: getString(address.addressLocality, 150), countryCode, countryName,
-    locationText: getString(row.location || row.locationName || countryName, 500),
-    descriptionText: stripHtml(row.descriptionPlain || row.descriptionHtml || row.description, 12_000),
+    city: getString(address['addressLocality'], 150), countryCode, countryName,
+    locationText: getString(row['location'] || row['locationName'] || countryName, 500),
+    descriptionText: stripHtml(row['descriptionPlain'] || row['descriptionHtml'] || row['description'], 12_000),
     jobUrl, sourceUrl: source.source_url,
-    publishedAt: parseSourceDate(row.publishedDate || row.publishedAt), validThrough: null,
-    employmentType: getString(row.employmentType, 200) || null,
-    salaryText: getString(asObject(row.compensation).scrapeableCompensationSalarySummary, 300) || null,
-    tags: [row.department, row.team].map((v: unknown) => getString(v, 100)).filter(Boolean), rawPayload: row,
+    publishedAt: parseSourceDate(row['publishedDate'] || row['publishedAt']), validThrough: null,
+    employmentType: getString(row['employmentType'], 200) || null,
+    salaryText: getString(asObject(row['compensation'])['scrapeableCompensationSalarySummary'], 300) || null,
+    tags: [row['department'], row['team']].map((v: unknown) => getString(v, 100)).filter(Boolean), rawPayload: row,
   };
 }
 
@@ -300,25 +300,25 @@ export function jsonLdJobs(html: string, source: RegisteredJobSource): RawJobCan
     try {
       const parsed = JSON.parse(content) as unknown;
       for (const row of parseJobPostingNodes(parsed)) {
-        const employer = asObject(row.hiringOrganization);
-        const locations = asArray(row.jobLocation).map(x => asObject(asObject(x).address));
+        const employer = asObject(row['hiringOrganization']);
+        const locations = asArray(row['jobLocation']).map(x => asObject(asObject(x)['address']));
         const address = locations[0] || {};
-        const title = getString(row.title, 300);
-        const url = safeHttpsUrl(row.url || row.mainEntityOfPage?.['@id']);
+        const title = getString(row['title'], 300);
+        const url = safeHttpsUrl(row['url'] || row['mainEntityOfPage']?.['@id']);
         if (!title || !url) continue;
-        const validThrough = parseSourceDate(row.validThrough);
+        const validThrough = parseSourceDate(row['validThrough']);
         candidates.push({
-          externalId: getString(row.identifier?.value || row.identifier || url, 300), title,
-          employerName: getString(employer.name || source.employer_name, 300),
-          city: getString(address.addressLocality, 150),
-          countryCode: countryCodeFromValue(address.addressCountry),
-          countryName: getString(address.addressCountry, 100) || null,
-          locationText: getString([address.addressLocality, address.addressRegion, address.addressCountry].filter(Boolean).join(', '), 500),
-          descriptionText: stripHtml(row.description, 12_000), jobUrl: url, sourceUrl: source.source_url,
-          publishedAt: parseSourceDate(row.datePosted), validThrough,
-          employmentType: getString(row.employmentType, 200) || null,
-          salaryText: getString(asObject(row.baseSalary).value?.value || asObject(row.baseSalary).value, 300) || null,
-          tags: safeTagArray(row.qualifications), rawPayload: row,
+          externalId: getString(row['identifier']?.value || row['identifier'] || url, 300), title,
+          employerName: getString(employer['name'] || source.employer_name, 300),
+          city: getString(address['addressLocality'], 150),
+          countryCode: countryCodeFromValue(address['addressCountry']),
+          countryName: getString(address['addressCountry'], 100) || null,
+          locationText: getString([address['addressLocality'], address['addressRegion'], address['addressCountry']].filter(Boolean).join(', '), 500),
+          descriptionText: stripHtml(row['description'], 12_000), jobUrl: url, sourceUrl: source.source_url,
+          publishedAt: parseSourceDate(row['datePosted']), validThrough,
+          employmentType: getString(row['employmentType'], 200) || null,
+          salaryText: getString(asObject(row['baseSalary'])['value']?.value || asObject(row['baseSalary'])['value'], 300) || null,
+          tags: safeTagArray(row['qualifications']), rawPayload: row,
         });
       }
     } catch { /* malformed JSON-LD block is ignored; no vacancy inferred from page title alone */ }
@@ -394,26 +394,26 @@ export async function collectSourceJobs(source: RegisteredJobSource): Promise<{ 
     } else if (source.provider_key === 'lever') {
       jobs = getArrayFromJson(data).map(row => normalizeLever(asObject(row), source)).filter((row): row is RawJobCandidate => Boolean(row));
     } else if (source.provider_key === 'ashby') {
-      jobs = getArrayFromJson(asObject(data).jobs).map(row => normalizeAshby(asObject(row), source)).filter((row): row is RawJobCandidate => Boolean(row));
+      jobs = getArrayFromJson(asObject(data)['jobs']).map(row => normalizeAshby(asObject(row), source)).filter((row): row is RawJobCandidate => Boolean(row));
     } else if (source.provider_key === 'json_feed') {
       jobs = getArrayFromJson(data).map(row => {
         const obj = asObject(row);
-        const jobUrl = safeHttpsUrl(obj.job_url || obj.url || obj.apply_url || obj.applyUrl);
+        const jobUrl = safeHttpsUrl(obj['job_url'] || obj['url'] || obj['apply_url'] || obj['applyUrl']);
         if (!jobUrl) return null;
         return {
-          externalId: getString(obj.id || obj.slug || jobUrl, 300),
-          title: getString(obj.title || obj.name, 300),
-          employerName: getString(obj.company_name || obj.company || source.employer_name, 300),
-          city: getString(obj.city, 150), countryCode: countryCodeFromValue(obj.country_code || obj.country_name || obj.country),
-          countryName: getString(obj.country_name || obj.country, 100) || null,
-          locationText: getString(obj.location, 500),
-          descriptionText: stripHtml(obj.description || obj.description_html, 12_000),
+          externalId: getString(obj['id'] || obj['slug'] || jobUrl, 300),
+          title: getString(obj['title'] || obj['name'], 300),
+          employerName: getString(obj['company_name'] || obj['company'] || source.employer_name, 300),
+          city: getString(obj['city'], 150), countryCode: countryCodeFromValue(obj['country_code'] || obj['country_name'] || obj['country']),
+          countryName: getString(obj['country_name'] || obj['country'], 100) || null,
+          locationText: getString(obj['location'], 500),
+          descriptionText: stripHtml(obj['description'] || obj['description_html'], 12_000),
           jobUrl, sourceUrl: source.source_url,
-          publishedAt: parseSourceDate(obj.published_at || obj.date_posted || obj.created_at || obj.datePosted),
-          validThrough: parseSourceDate(obj.valid_through || obj.validThrough),
-          employmentType: getString(obj.employment_type || obj.employmentType, 200) || null,
-          salaryText: getString(obj.salary || obj.salary_text, 300) || null,
-          tags: Array.isArray(obj.tags) ? safeTagArray(obj.tags) : [], rawPayload: obj,
+          publishedAt: parseSourceDate(obj['published_at'] || obj['date_posted'] || obj['created_at'] || obj['datePosted']),
+          validThrough: parseSourceDate(obj['valid_through'] || obj['validThrough']),
+          employmentType: getString(obj['employment_type'] || obj['employmentType'], 200) || null,
+          salaryText: getString(obj['salary'] || obj['salary_text'], 300) || null,
+          tags: Array.isArray(obj['tags']) ? safeTagArray(obj['tags']) : [], rawPayload: obj,
         } satisfies RawJobCandidate;
       }).filter((row): row is RawJobCandidate => Boolean(row));
     }

@@ -1,3 +1,4 @@
+import { zenvikAgentFleetService } from '../services/zenvikAgentFleetService';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   ShieldCheck,
@@ -119,15 +120,15 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
       params.set('limit', '100');
 
       const [statusRes, compRes] = await Promise.all([
-        fetch('/api/python-agent/status').then((r) => r.json()),
-        fetch(`/api/python-agent/companies?${params.toString()}`).then((r) => r.json()),
+        zenvikAgentFleetService.status(),
+        zenvikAgentFleetService.employerLeads(Object.fromEntries(params)),
       ]);
       if (statusRes?.ok) setEngineStatus(statusRes);
       if (compRes?.ok && Array.isArray(compRes.companies)) {
         setCompanies(compRes.companies);
       }
     } catch (e: any) {
-      console.warn('Failed to load Python hybrid agent data:', e);
+      notify(`Research status error: ${e.message || 'Unable to load'} `);
     } finally {
       setLoading(false);
     }
@@ -155,6 +156,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
         }),
       }).then((r) => r.json());
 
+      if (!res?.ok) throw new Error(res?.error || res?.message || 'Research run failed.');
       if (res?.ok) {
         notify(
           `Research run finished: ${res.saved || 0} vacancy records saved; ${res.pending_ai_review || 0} awaiting Gemini review. Only evidence-reviewed vacancies appear in Job Search.`
@@ -303,7 +305,7 @@ export const PythonHybridAgentPanel: React.FC<PythonHybridAgentPanelProps> = ({
             <div className="text-[10px] text-slate-400 uppercase font-bold">Gemini Quota & Cache</div>
             <div className="text-sm font-extrabold text-purple-300 mt-0.5">
               {engineStatus.gemini_telemetry?.daily_calls_used || 0}/
-              {engineStatus.gemini_telemetry?.daily_calls_limit || 300} Calls
+              {engineStatus.gemini_telemetry?.daily_calls_limit || 30} Calls
             </div>
             <div className="text-[10px] text-emerald-400">
               {engineStatus.gemini_telemetry?.cache_hits_today || 0} Gemini Cache Hits (24h)

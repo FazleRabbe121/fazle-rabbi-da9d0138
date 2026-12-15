@@ -84,7 +84,7 @@ export function robotsPathAllowed(robotsText: string, pathname: string, userAgen
     groupRules = [];
   };
   for (const raw of robotsText.split(/\r?\n/)) {
-    const line = raw.split('#')[0].trim();
+    const line = (raw.split('#')[0] ?? '').trim();
     if (!line) {
       if (groupRules.length) flushGroup();
       continue;
@@ -219,13 +219,13 @@ export function roleMatches(title: string, description: string, professionKeys: 
 }
 
 export function isPrivateOrReservedIp(address: string): boolean {
-  const ip = address.toLowerCase().split('%')[0];
+  const ip = address.toLowerCase().split('%')[0] ?? '';
   // IPv4: reject unspecified, private, loopback, link-local, carrier NAT, benchmark, multicast and reserved ranges.
   const ipv4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
   if (ipv4) {
     const octets = ipv4.slice(1).map(Number);
     if (octets.some(n => n < 0 || n > 255)) return true;
-    const [a, b] = octets;
+    const a = octets[0] ?? -1, b = octets[1] ?? -1;
     return a === 0 || a === 10 || a === 127 || a >= 224 ||
       (a === 100 && b >= 64 && b <= 127) ||
       (a === 169 && b === 254) ||
