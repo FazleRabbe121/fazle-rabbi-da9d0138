@@ -4,7 +4,8 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 ## Master ZIP Gemini JobHunter integration
 - [x] Merge TypeScript fleet, authenticated dispatcher, CV metadata and existing panel patches
 - [x] Inspect migration history and apply additive fleet migration with private-area RLS
-- [ ] Verify typecheck, targeted tests, routes, authenticated screens and mobile layout
+- [x] Verify typecheck, 104 tests, authenticated status/batch, non-admin rejection, scheduler rejection, desktop/phone panel and real Arbeitnow fetch
+- [x] Record lint outcome: full-project lint stopped after timeout; added modules retain imported explicit-any/style-rule findings (not compilation failures)
 - [ ] Live Gemini review — requires GEMINI_API_KEY
 - [ ] Recurring scheduler — not registered; no always-on workers or auto-send
 
