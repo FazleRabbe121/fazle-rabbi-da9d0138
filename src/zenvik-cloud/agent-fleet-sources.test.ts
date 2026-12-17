@@ -82,6 +82,46 @@ describe("bounded live-source contract", () => {
     expect(result.httpStatus).toBe(200);
     expect(result.jobs).toEqual([]);
   });
+  it("accepts bounded Greenhouse content and upgrades only its official HTTP listing URLs", async () => {
+    const body = JSON.stringify({
+      jobs: [
+        {
+          id: 4981458101,
+          title: "Bartender (m/f/d) - New Opening",
+          absolute_url: "http://job-boards.eu.greenhouse.io/rubyhotels/jobs/4981458101",
+          location: { name: "Valletta" },
+          content: "Prepare drinks. " + "x".repeat(2_050_000),
+        },
+        {
+          id: 42,
+          title: "Bartender",
+          absolute_url: "http://jobs.example.com/bartender",
+          location: { name: "Valletta" },
+          content: "Prepare drinks.",
+        },
+      ],
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(new Response("User-agent: *\nAllow: /"))
+        .mockResolvedValueOnce(new Response(body)),
+    );
+    const result = await collectSourceJobs({
+      ...source,
+      provider_key: "greenhouse",
+      employer_name: "Ruby Hotels",
+      source_url: "https://boards-api.greenhouse.io/v1/boards/rubyhotels/jobs?content=true",
+      board_identifier: "rubyhotels",
+    });
+    expect(result.jobs).toHaveLength(1);
+    expect(result.jobs[0]?.jobUrl).toBe(
+      "https://job-boards.eu.greenhouse.io/rubyhotels/jobs/4981458101",
+    );
+    expect(result.jobs[0]?.countryCode).toBe("MT");
+    expect(result.jobs[0]?.city).toBe("Valletta");
+  });
   it("rejects an oversized custom feed rather than reading it without a bound", async () => {
     vi.stubGlobal(
       "fetch",

@@ -265,6 +265,23 @@ const COUNTRY_HINTS: Array<[string, string, string]> = [
   ["turkey", "TR", "Türkiye"],
   ["türkiye", "TR", "Türkiye"],
 ];
+
+// Greenhouse often supplies only a city. These exact, unambiguous city mappings retain its
+// country evidence without asking AI to invent a location; unknown or ambiguous cities stay null.
+const CITY_COUNTRY_HINTS: Record<string, [string, string]> = {
+  valletta: ["MT", "Malta"],
+  rotterdam: ["NL", "Netherlands"],
+  amsterdam: ["NL", "Netherlands"],
+  budapest: ["HU", "Hungary"],
+  munich: ["DE", "Germany"],
+  frankfurt: ["DE", "Germany"],
+  berlin: ["DE", "Germany"],
+  vienna: ["AT", "Austria"],
+  paris: ["FR", "France"],
+  stockholm: ["SE", "Sweden"],
+  dublin: ["IE", "Ireland"],
+};
+
 function countryFromLocation(value: string): {
   code: string | null;
   name: string | null;
@@ -277,8 +294,13 @@ function countryFromLocation(value: string): {
       lower,
     ),
   );
-  if (!match) return { code: null, name: null, city: "" };
   const city = text.split(/[·,|]/)[0]?.trim() || "";
+  if (!match) {
+    const cityMatch = CITY_COUNTRY_HINTS[city.toLowerCase()];
+    return cityMatch
+      ? { code: cityMatch[0], name: cityMatch[1], city }
+      : { code: null, name: null, city };
+  }
   return { code: match[1], name: match[2], city: city.toLowerCase() === match[0] ? "" : city };
 }
 
@@ -325,7 +347,25 @@ function normalizeGreenhouse(
   row: Record<string, any>,
   source: RegisteredJobSource,
 ): RawJobCandidate | null {
-  const jobUrl = safeHttpsUrl(row["absolute_url"]);
+  let absoluteUrl = getString(row["absolute_url"], 2_048);
+  if (absoluteUrl.startsWith("http://")) {
+    try {
+      const parsed = new URL(absoluteUrl);
+      const officialHosts = new Set([
+        "boards.greenhouse.io",
+        "boards.eu.greenhouse.io",
+        "job-boards.greenhouse.io",
+        "job-boards.eu.greenhouse.io",
+      ]);
+      if (officialHosts.has(parsed.hostname.toLowerCase())) {
+        parsed.protocol = "https:";
+        absoluteUrl = parsed.toString();
+      }
+    } catch {
+      return null;
+    }
+  }
+  const jobUrl = safeHttpsUrl(absoluteUrl);
   if (!jobUrl) return null;
   const offices = asArray(row["offices"]).map((x) => asObject(x));
   const locationText = getString(
@@ -564,8 +604,8 @@ export async function collectSourceJobs(
   const { response, finalUrl, text } = await boundedFetch(
     fetchUrl,
     false,
-    source.provider_key === "arbeitnow" ? 4_000_000 : MAX_BYTES,
-  ); // Arbeitnow serves 300 listings/page (observed 2.24 MB); other sources keep the 2 MB cap.
+    ["arbeitnow", "greenhouse"].includes(source.provider_key) ? 4_000_000 : MAX_BYTES,
+  ); // Arbeitnow (2.24 MB) and Greenhouse content feeds (observed 2.9 MB) can exceed 2 MB; other sources keep that cap.
   const fetchedAt = new Date().toISOString();
   let jobs: RawJobCandidate[] = [];
   if (source.provider_key === "rss") {
