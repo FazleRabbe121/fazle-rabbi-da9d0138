@@ -1343,7 +1343,7 @@ Fazle Rabbi Boyati`;
         <div className="mt-4 p-3.5 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5 flex-wrap">
             <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold text-[10px] uppercase">
-              Primary AI: Gemini Active
+              Primary AI: Gemini
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 text-[10px]">
               OpenAI & Grok: Preserved (Inactive)

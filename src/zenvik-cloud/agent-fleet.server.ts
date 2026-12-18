@@ -832,6 +832,7 @@ async function executeDiscovery(
           run_metadata: {
             final_url: collected.finalUrl,
             role_filter: roleKeys,
+            candidates_matched: deduped.size,
             planner_cached: planCached,
             gemini_run_brief:
               plan?.run_brief ||
@@ -954,6 +955,7 @@ async function executeDiscovery(
     sources_selected: selectedSources.length,
     sources_fetched: sourcesFetched,
     raw_items_seen: rawCount,
+    candidates_matched: reviewItems.length,
     saved: savedCount,
     rejected: rejectedCount,
     pending_ai_review: pendingCount,

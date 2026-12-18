@@ -368,11 +368,18 @@ function normalizeGreenhouse(
   const jobUrl = safeHttpsUrl(absoluteUrl);
   if (!jobUrl) return null;
   const offices = asArray(row["offices"]).map((x) => asObject(x));
+  // Greenhouse's listing location is geographic; an office name can be only a hotel brand/property
+  // name (for example "Ruby Flora Hotel & Bar") and must not replace the supplied city.
   const locationText = getString(
-    offices
-      .map((x) => x["location"] || x["name"])
-      .filter(Boolean)
-      .join(" · ") || asObject(row["location"])["name"],
+    asObject(row["location"])["name"] ||
+      offices
+        .map((x) => x["location"])
+        .filter(Boolean)
+        .join(" · ") ||
+      offices
+        .map((x) => x["name"])
+        .filter(Boolean)
+        .join(" · "),
     500,
   );
   const location = countryFromLocation(locationText);

@@ -90,6 +90,7 @@ describe("bounded live-source contract", () => {
           title: "Bartender (m/f/d) - New Opening",
           absolute_url: "http://job-boards.eu.greenhouse.io/rubyhotels/jobs/4981458101",
           location: { name: "Valletta" },
+          offices: [{ name: "Ruby Flora Hotel & Bar", location: null }],
           content: "Prepare drinks. " + "x".repeat(2_050_000),
         },
         {

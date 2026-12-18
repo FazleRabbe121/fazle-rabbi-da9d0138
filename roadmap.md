@@ -6,7 +6,9 @@ Decisions: crawler/Python simplified onto Cloud; ZENVIK recipes stay separate fr
 - [x] Inspect migration history and apply additive fleet migration with private-area RLS
 - [x] Verify typecheck, 104 tests, authenticated status/batch, non-admin rejection, scheduler rejection, desktop/phone panel and real Arbeitnow fetch
 - [x] Record lint outcome: full-project lint stopped after timeout; added modules retain imported explicit-any/style-rule findings (not compilation failures)
-- [ ] Live Gemini review — requires GEMINI_API_KEY
+- [x] Restore owner administrator access and verify authenticated fleet/research endpoints
+- [x] Add official Ruby Hotels and Soho House Greenhouse sources; fix bounded feeds, HTTPS links and city/country parsing; verify two real bartender vacancies saved pending review
+- [ ] Live Gemini review — requires GEMINI_API_KEY; two verified source vacancies are pending and remain unlisted until review
 - [ ] Recurring scheduler — not registered; no always-on workers or auto-send
 
 ## Rebuild remaining ZENVIK AI backend on Lovable Cloud (current request; owner priority: jobs first)
